@@ -63,11 +63,13 @@ export async function POST(request: NextRequest) {
         metadata: { role: admin.role },
     });
 
-    const destination = getDefaultRouteForRole(admin.role);
+    const needsAuthenticatorSetup = admin.role === 'SUPERADMIN' && !admin.totpEnabled;
+    const destination = needsAuthenticatorSetup ? '/security/2fa' : getDefaultRouteForRole(admin.role);
     const response = NextResponse.json({
         success: true,
         role: admin.role,
         redirectUrl: destination,
+        needsAuthenticatorSetup,
     });
 
     response.cookies.set({

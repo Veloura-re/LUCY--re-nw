@@ -146,7 +146,7 @@ export const StudentDossierPrint = forwardRef<HTMLDivElement, StudentDossierPrin
                     }
                 `}</style>
 
-                <div style={{ fontFamily: "Arial, Helvetica, sans-serif", color: "#111", background: "#fff", width: "100%", fontSize: "9pt", lineHeight: 1.45 }}>
+                <div style={{ fontFamily: "'SF Pro Text', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", color: "#111", background: "#fff", width: "100%", fontSize: "9pt", lineHeight: 1.45 }}>
 
                     {/* ── HEADER ── */}
                     <div className="no-break" style={{ background: "#09090b", color: "#fff", padding: "8mm 10mm", display: "flex", alignItems: "center", gap: "6mm", marginBottom: "5mm" }}>

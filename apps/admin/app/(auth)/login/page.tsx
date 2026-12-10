@@ -24,6 +24,9 @@ function AdminLoginForm() {
     const [step, setStep] = useState<'credentials' | 'otp'>('credentials');
     const [challengeId, setChallengeId] = useState('');
     const [maskedEmail, setMaskedEmail] = useState('');
+    const [totpEnabled, setTotpEnabled] = useState(false);
+    const [emailBackupAvailable, setEmailBackupAvailable] = useState(false);
+    const [useEmailBackup, setUseEmailBackup] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [loading, setLoading] = useState(false);
 
@@ -49,6 +52,9 @@ function AdminLoginForm() {
             if (data.requiresOtp && data.challengeId) {
                 setChallengeId(data.challengeId);
                 setMaskedEmail(data.maskedEmail || email);
+                setTotpEnabled(Boolean(data.totpEnabled));
+                setEmailBackupAvailable(Boolean(data.emailBackupAvailable));
+                setUseEmailBackup(false);
                 setStep('otp');
             }
         } catch {
@@ -78,7 +84,7 @@ function AdminLoginForm() {
             }
 
             // Success: navigate to role destination
-            const target = from || data.redirectUrl || '/';
+            const target = data.needsAuthenticatorSetup ? '/security/2fa' : (from || data.redirectUrl || '/');
             router.push(target);
         } catch {
             setError('Verification request failed. Please retry.');
@@ -170,12 +176,20 @@ function AdminLoginForm() {
                     <form onSubmit={handleOtpSubmit} className="space-y-5">
                         <div className="p-3.5 rounded-lg bg-zinc-900/80 border border-zinc-800 text-xs text-zinc-300">
                             <span className="font-semibold text-emerald-400 block mb-1">Mandatory 2FA Challenge</span>
-                            Enter the 6-digit code sent to <span className="font-mono text-zinc-100">{maskedEmail}</span>. Code expires in 10 minutes.
+                            {totpEnabled && !useEmailBackup
+                                ? 'Enter the current 6-digit code from your authenticator app.'
+                                : <>Enter the 6-digit code sent to <span className="font-mono text-zinc-100">{maskedEmail}</span>. Code expires in 10 minutes.</>}
                         </div>
+
+                        {totpEnabled && emailBackupAvailable && (
+                            <button type="button" onClick={() => { setUseEmailBackup(!useEmailBackup); setOtpCode(''); setError(null); }} className="text-xs text-emerald-400 underline">
+                                {useEmailBackup ? 'Use authenticator app' : 'Use email backup code'}
+                            </button>
+                        )}
 
                         <div>
                             <label className="block text-xs font-mono text-zinc-400 mb-1.5 text-center">
-                                6-Digit Verification Code
+                                {totpEnabled && !useEmailBackup ? 'Authenticator Code' : 'Email Verification Code'}
                             </label>
                             <input
                                 type="text"

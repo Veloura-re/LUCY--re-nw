@@ -6,8 +6,12 @@ export const MAX_LOGIN_ATTEMPTS = 5;
 export const LOCKOUT_DURATION_MS = 15 * 60 * 1000; // 15 minutes lockout
 
 function getHmacSecret(): string {
-    const secret = process.env.ADMIN_SESSION_SECRET || process.env.OTP_HMAC_SECRET || 'lucy-admin-fallback-hmac-secret-change-in-prod';
-    return secret;
+    const secret = process.env.ADMIN_SESSION_SECRET || process.env.OTP_HMAC_SECRET;
+    if (secret && secret.length >= 32) return secret;
+    if (process.env.NODE_ENV === 'production') {
+        throw new Error('ADMIN_SESSION_SECRET or OTP_HMAC_SECRET must contain at least 32 characters.');
+    }
+    return 'local-development-only-session-secret';
 }
 
 const toHex = (buf: ArrayBuffer) => Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -36,6 +40,7 @@ export interface AdminAuthContext {
     name: string;
     role: AdminRole;
     sessionId: string;
+    totpEnabled: boolean;
 }
 
 /**

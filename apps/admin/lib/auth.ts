@@ -111,6 +111,7 @@ export async function getAuthenticatedAdmin(cookieValue?: string | null): Promis
         name: session.admin.name,
         role: session.admin.role,
         sessionId: session.id,
+        totpEnabled: session.admin.totpEnabled,
     };
 }
 

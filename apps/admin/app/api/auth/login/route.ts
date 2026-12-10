@@ -100,7 +100,11 @@ export async function POST(request: NextRequest) {
 
     // Create mandatory 2FA OTP challenge
     const { challengeId, code } = await createOtpChallenge(admin.id);
-    await sendAdminOtpEmail(admin.email, code, admin.name);
+    const emailSent = await sendAdminOtpEmail(admin.email, code, admin.name);
+    if (!emailSent && !admin.totpEnabled) {
+        await prisma.adminOtpChallenge.delete({ where: { id: challengeId } });
+        return NextResponse.json({ error: 'Verification email could not be sent. Please contact an administrator.' }, { status: 503 });
+    }
 
     await logAdminAction({
         adminId: admin.id,
@@ -114,6 +118,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
         success: true,
         requiresOtp: true,
+        totpEnabled: admin.totpEnabled,
+        emailBackupAvailable: emailSent,
         challengeId,
         maskedEmail: admin.email.replace(/(?<=.{2}).(?=.*@)/g, '*'),
     });

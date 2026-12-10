@@ -6,10 +6,12 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --font-sans: 'Space Grotesk', sans-serif;
-  --font-heading: 'Space Grotesk', sans-serif;
-  --font-body: 'Space Grotesk', sans-serif;
-  --font-vintage: 'Cinzel', 'Permanent Marker', cursive, serif;
+  --font-sans: 'SF Pro Text', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-heading: 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: var(--font-sans);
+  --font-vintage: var(--font-heading);
+  --font-mono: var(--font-sans);
+  --font-serif: var(--font-sans);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -276,7 +278,7 @@ h6 {
 }
 
 .backlit-badge {
-  font-family: monospace;
+  font-family: var(--font-sans);
   font-size: 10px;
   letter-spacing: 0.1em;
   text-transform: uppercase;

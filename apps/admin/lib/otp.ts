@@ -1,5 +1,6 @@
 import { prisma } from './prisma';
 import { hmacSha256 } from './auth';
+import { decryptTotpSecret, verifyTotpCode } from './totp';
 
 export const OTP_TTL_MS = 10 * 60 * 1000; // 10 minutes
 export const MAX_OTP_ATTEMPTS = 5;
@@ -76,6 +77,14 @@ export async function verifyOtpChallenge(
         return { valid: false, reason: 'Maximum code attempts exceeded. Please login again.' };
     }
 
+    if (challenge.admin.totpEnabled && challenge.admin.totpSecret) {
+        const secret = decryptTotpSecret(challenge.admin.totpSecret);
+        if (verifyTotpCode(secret, submittedCode.trim())) {
+            await prisma.adminOtpChallenge.delete({ where: { id: challengeId } });
+            return { valid: true, adminId: challenge.adminId };
+        }
+    }
+
     const expectedHash = await hmacSha256(`otp:${challengeId}:${submittedCode.trim()}`);
     if (expectedHash !== challenge.codeHash) {
         await prisma.adminOtpChallenge.update({
@@ -100,6 +109,7 @@ export async function sendAdminOtpEmail(toEmail: string, code: string, adminName
     const from = process.env.RESEND_FROM || process.env.RESEND_FROM_EMAIL || 'LUCY Security <noreply@5-cn.net>';
 
     if (!apiKey) {
+        if (process.env.NODE_ENV === 'production') return false;
         // In local development or test without API key, log to console
         console.warn(`[Admin OTP Dev] Generated code for ${toEmail}: ${code}`);
         return true;
@@ -118,7 +128,7 @@ export async function sendAdminOtpEmail(toEmail: string, code: string, adminName
                 subject: 'LUCY Admin Portal: Your 2FA Verification Code',
                 text: `Hello ${adminName},\n\nYour one-time authentication code for the LUCY OS Admin Portal is: ${code}\n\nThis code will expire in 10 minutes. If you did not initiate this request, notify the security team immediately.`,
                 html: `
-                    <div style="font-family: sans-serif; background: #070709; color: #f4f4f5; padding: 32px; border-radius: 8px;">
+                    <div style="font-family: 'SF Pro Text', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #070709; color: #f4f4f5; padding: 32px; border-radius: 8px;">
                         <h2 style="color: #10b981; margin-bottom: 8px;">LUCY Admin Portal Verification</h2>
                         <p style="color: #a1a1aa;">Hello ${adminName},</p>
                         <p style="color: #d4d4d8;">Enter the following 6-digit one-time code to complete your administrator sign-in:</p>

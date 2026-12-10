@@ -20,7 +20,7 @@ function buildEmail(schoolName: string, daysLeft: number, endDate: Date, etbAmou
     return {
         subject: `${schoolName}: LUCY access ends ${when}`,
         html: `
-            <div style="font-family: sans-serif; max-width: 560px; margin: 0 auto; padding: 24px; color: #111;">
+            <div style="font-family: 'SF Pro Text', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 560px; margin: 0 auto; padding: 24px; color: #111;">
                 <h2 style="margin: 0 0 12px;">Your LUCY access ends ${escapeHtml(when)}</h2>
                 <p>Access for <strong>${escapeHtml(schoolName)}</strong> ends on ${escapeHtml(endDate.toUTCString().slice(0, 16))}.
                 After that, teachers, parents and students are locked out until the plan is renewed.</p>

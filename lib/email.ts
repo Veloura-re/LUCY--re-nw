@@ -144,7 +144,7 @@ export async function sendInviteEmail(toEmail: string, inviteUrl: string, school
     const article = /^[AEIOU]/.test(roleLabel) ? 'an' : 'a';
 
     const html = `
-        <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 40px; color: #101314; background-color: #ffffff; border-radius: 24px; border: 1px solid #f0f0f0;">
+        <div style="font-family: 'SF Pro Text', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; padding: 40px; color: #101314; background-color: #ffffff; border-radius: 24px; border: 1px solid #f0f0f0;">
             <div style="margin-bottom: 32px; text-align: center;">
                 <h1 style="color: #147A52; margin-top: 16px; font-weight: 900; letter-spacing: -0.05em;">LUCY</h1>
             </div>
@@ -154,7 +154,7 @@ export async function sendInviteEmail(toEmail: string, inviteUrl: string, school
             
             <div style="background-color: #f8faf9; padding: 24px; border-radius: 16px; margin: 32px 0; border: 1px solid #eef2f0;">
                 <p style="margin: 0; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #6E7377;">Access Key</p>
-                <p style="margin: 12px 0 0 0; font-family: ui-monospace, monospace; font-size: 28px; font-weight: 800; color: #147A52; letter-spacing: 0.1em;">${token}</p>
+                <p style="margin: 12px 0 0 0; font-family: 'SF Pro Text', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 28px; font-weight: 800; color: #147A52; letter-spacing: 0.1em;">${token}</p>
             </div>
 
             <div style="text-align: center; margin: 40px 0;">
@@ -196,7 +196,7 @@ export async function sendAssessmentReportEmail(
     const percentage = ((score / totalScore) * 100).toFixed(1);
 
     const html = `
-        <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 40px; color: #101314; background-color: #ffffff; border-radius: 24px; border: 1px solid #f0f0f0;">
+        <div style="font-family: 'SF Pro Text', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; padding: 40px; color: #101314; background-color: #ffffff; border-radius: 24px; border: 1px solid #f0f0f0;">
             <div style="margin-bottom: 32px; text-align: center;">
                 <h1 style="color: #147A52; margin-top: 16px; font-weight: 900; letter-spacing: -0.05em;">LUCY ACADEMIC</h1>
             </div>
@@ -268,7 +268,7 @@ export async function sendAssessmentAssignedEmail(
     const replyTo = config?.replyTo || "";
 
     const html = `
-        <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 40px; color: #101314; background-color: #ffffff; border-radius: 24px; border: 1px solid #f0f0f0;">
+        <div style="font-family: 'SF Pro Text', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; padding: 40px; color: #101314; background-color: #ffffff; border-radius: 24px; border: 1px solid #f0f0f0;">
             <div style="margin-bottom: 32px; text-align: center;">
                 <h1 style="color: #147A52; margin-top: 16px; font-weight: 900; letter-spacing: -0.05em;">LUCY ACADEMIC</h1>
             </div>
@@ -328,7 +328,7 @@ export async function sendInvoiceNotificationEmail(
     const replyTo = config?.replyTo || "";
 
     const html = `
-        <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 40px; color: #101314; background-color: #ffffff; border-radius: 24px; border: 1px solid #f0f0f0;">
+        <div style="font-family: 'SF Pro Text', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; padding: 40px; color: #101314; background-color: #ffffff; border-radius: 24px; border: 1px solid #f0f0f0;">
             <div style="margin-bottom: 32px; text-align: center;">
                 <h1 style="color: #147A52; margin-top: 16px; font-weight: 900; letter-spacing: -0.05em;">LUCY FINANCE</h1>
             </div>
@@ -387,7 +387,7 @@ export async function sendLatenessNotificationEmail(
     const isThresholdAlert = totalLates >= 3;
 
     const html = `
-        <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 40px; color: #101314; background-color: #ffffff; border-radius: 24px; border: 1px solid #f0f0f0;">
+        <div style="font-family: 'SF Pro Text', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; padding: 40px; color: #101314; background-color: #ffffff; border-radius: 24px; border: 1px solid #f0f0f0;">
             <div style="margin-bottom: 32px; text-align: center;">
                 <h1 style="color: #D14343; margin-top: 16px; font-weight: 900; letter-spacing: -0.05em;">LUCY ATTENDANCE</h1>
             </div>
@@ -443,7 +443,7 @@ export async function sendLatenessNotificationEmail(
 
 export async function sendRecoveryEmail(toEmail: string, resetUrl: string) {
     const html = `
-        <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 40px; color: #101314; background-color: #ffffff; border-radius: 24px; border: 1px solid #f0f0f0;">
+        <div style="font-family: 'SF Pro Text', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; padding: 40px; color: #101314; background-color: #ffffff; border-radius: 24px; border: 1px solid #f0f0f0;">
             <div style="margin-bottom: 32px; text-align: center;">
                 <h1 style="color: #147A52; margin-top: 16px; font-weight: 900; letter-spacing: -0.05em;">LUCY</h1>
             </div>
@@ -470,7 +470,7 @@ export async function sendRecoveryEmail(toEmail: string, resetUrl: string) {
 
 export async function sendLoginCodeEmail(toEmail: string, code: string) {
     const html = `
-        <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 40px; color: #101314; background-color: #ffffff; border-radius: 24px; border: 1px solid #f0f0f0;">
+        <div style="font-family: 'SF Pro Text', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; padding: 40px; color: #101314; background-color: #ffffff; border-radius: 24px; border: 1px solid #f0f0f0;">
             <div style="margin-bottom: 32px; text-align: center;">
                 <h1 style="color: #147A52; margin-top: 16px; font-weight: 900; letter-spacing: -0.05em;">LUCY</h1>
             </div>
@@ -479,7 +479,7 @@ export async function sendLoginCodeEmail(toEmail: string, code: string) {
             <p style="font-size: 16px; line-height: 1.6; color: #4A4E52;">Enter this code to finish signing in to your LUCY account. It expires in 10 minutes and works once.</p>
 
             <div style="text-align: center; margin: 32px 0;">
-                <span style="font-family: monospace; font-size: 36px; font-weight: 800; letter-spacing: 0.4em; color: #147A52; background-color: #f4faf7; padding: 16px 24px; border-radius: 14px; display: inline-block;">${code}</span>
+                <span style="font-family: 'SF Pro Text', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 36px; font-weight: 800; letter-spacing: 0.4em; color: #147A52; background-color: #f4faf7; padding: 16px 24px; border-radius: 14px; display: inline-block;">${code}</span>
             </div>
 
             <p style="font-size: 12px; line-height: 1.6; color: #6E7377; margin-top: 32px;">If you did not try to sign in, change your password now. Nobody at LUCY will ever ask you for this code.</p>
@@ -527,7 +527,7 @@ export async function sendWelcomeEmail({
     const recipientName = name?.trim() || formattedRole;
 
     const html = `
-        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 40px 24px; color: #101314; background-color: #ffffff; border-radius: 24px; border: 1px solid #eef2f0; box-shadow: 0 4px 24px rgba(0,0,0,0.04);">
+        <div style="font-family: 'SF Pro Text', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; padding: 40px 24px; color: #101314; background-color: #ffffff; border-radius: 24px; border: 1px solid #eef2f0; box-shadow: 0 4px 24px rgba(0,0,0,0.04);">
             <div style="margin-bottom: 32px; text-align: center;">
                 <div style="display: inline-block; padding: 12px; border-radius: 16px; background-color: #f0fdf4; border: 1px solid #dcfce7; margin-bottom: 12px;">
                     <span style="font-size: 36px; line-height: 1;"></span>

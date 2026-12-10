@@ -53,7 +53,7 @@ export async function POST(req: Request) {
                 to: "security@5-cn.net",
                 subject: `SECURITY ALERT: ${severity} - ${vulnerabilityType} reported by ${email}`,
                 html: `
-                    <div style="font-family: sans-serif; padding: 24px; background: #0a0a0a; color: #fff; border-radius: 8px;">
+                    <div style="font-family: 'SF Pro Text', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; padding: 24px; background: #0a0a0a; color: #fff; border-radius: 8px;">
                         <h2 style="color: #f97316;">VULNERABILITY DISCLOSURE RECEIVED</h2>
                         <p><strong>Severity:</strong> ${escapeHtml(severity)}</p>
                         <p><strong>Type:</strong> ${escapeHtml(vulnerabilityType)}</p>

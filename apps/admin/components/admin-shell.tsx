@@ -79,6 +79,12 @@ export function AdminShell({ admin, children }: AdminShellProps) {
             visible: admin.role === AdminRole.SECURITY || admin.role === AdminRole.SUPERADMIN,
         },
         {
+            label: 'Authenticator Setup',
+            href: '/security/2fa',
+            icon: Shield,
+            visible: admin.role === AdminRole.SUPERADMIN,
+        },
+        {
             label: 'System Logs & Health',
             href: '/logs',
             icon: Terminal,

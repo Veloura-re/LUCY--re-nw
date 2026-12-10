@@ -1,7 +1,4 @@
 import type { Metadata } from "next";
-import "@fontsource/space-grotesk";
-import "@fontsource/cinzel";
-import "@fontsource/permanent-marker";
 import "./globals.css";
 import { AttributionCapture } from "@/components/public/attribution-capture";
 
@@ -93,7 +90,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="font-space-grotesk antialiased bg-slate-50 dark:bg-[#070709] text-slate-900 dark:text-zinc-100 transition-colors duration-300" suppressHydrationWarning>
+      <body className="font-sans antialiased bg-slate-50 dark:bg-[#070709] text-slate-900 dark:text-zinc-100 transition-colors duration-300" suppressHydrationWarning>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

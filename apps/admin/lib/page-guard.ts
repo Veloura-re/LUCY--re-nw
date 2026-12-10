@@ -24,5 +24,9 @@ export async function protectAdminPage(
         redirect('/unauthorized');
     }
 
+    if (admin.role === AdminRole.SUPERADMIN && currentPath !== '/security/2fa') {
+        if (!admin.totpEnabled) redirect('/security/2fa');
+    }
+
     return admin;
 }

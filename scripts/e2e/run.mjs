@@ -33,7 +33,7 @@ const OUT = process.env.E2E_OUT || '/tmp';
 const report = new Report();
 const mail = startMockResend(MAIL_PORT);
 
-const pool = new pg.Pool({ connectionString: env.DATABASE_URL || env.DIRECT_URL, ssl: { rejectUnauthorized: false }, max: 3, statement_timeout: 10000, query_timeout: 10000, connectionTimeoutMillis: 10000 });
+const pool = new pg.Pool({ connectionString: env.DATABASE_URL || env.DIRECT_URL, ssl: { rejectUnauthorized: false }, max: 1, statement_timeout: 30000, query_timeout: 30000, connectionTimeoutMillis: 30000 });
 const prisma = new PrismaClient({ adapter: new PrismaPg(pool) });
 const admin = createClient(env.NEXT_PUBLIC_SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
@@ -471,12 +471,12 @@ async function groupBusiness() {
     }
     r = await s.owner.get('/api/school/billing/receipt');
     report.check('privacy', 'the owner can list subscription receipts', st(r) === 200, `status ${st(r)}`);
-    for (const k of ['owner', 'principal']) {
+    // Platform audit logs moved to the separately authenticated admin portal.
+    // The school-facing app must not expose the former endpoint to any role.
+    for (const k of ['owner', 'principal', 'superadmin']) {
         r = await s[k].get('/api/admin/security/audit-logs');
-        report.check('privacy', `a school ${k} cannot read the platform-wide sign-in log`, st(r) === 403, `status ${st(r)}`);
+        report.check('privacy', `the school-facing app does not expose platform audit logs to ${k}`, st(r) === 404, `status ${st(r)}`);
     }
-    r = await s.superadmin.get('/api/admin/security/audit-logs');
-    report.check('privacy', 'the platform superadmin can read the sign-in log', st(r) === 200, `status ${st(r)}`);
 
     // Student codes need the date of birth.
     r = await s.parent.post('/api/parent/link-student', { studentCode: S.a2Code, confirm: false });
@@ -591,26 +591,76 @@ async function groupHardening() {
 async function cleanup() {
     const notes = [];
     try {
-        // Let the platform's own purge delete each school (also exercises that route), as the test superadmin.
-        const sa = sessions.superadmin;
-        for (const id of created.schoolIds) {
-            const r = sa ? await sa.del(`/api/admin/schools/${id}`) : { status: 0 };
-            notes.push(`purge school ${id.slice(0, 8)} -> ${r.status}`);
+        // The platform school-purge route no longer exists. Remove only records linked to
+        // schools created by this run, in FK order, then verify those schools are absent.
+        const client = await pool.connect();
+        try {
+            await client.query('BEGIN');
+            const refs = await client.query(`
+                SELECT n.nspname AS schema_name, t.relname AS table_name, a.attname AS column_name
+                FROM pg_constraint c
+                JOIN pg_class t ON t.oid = c.conrelid
+                JOIN pg_namespace n ON n.oid = t.relnamespace
+                JOIN pg_attribute a ON a.attrelid = c.conrelid AND a.attnum = ANY(c.conkey)
+                WHERE c.contype = 'f' AND c.confrelid = '"School"'::regclass
+                  AND n.nspname = 'public' AND t.relname <> 'User'
+            `);
+            const quote = (value) => `"${value.replaceAll('"', '""')}"`;
+            let pending = refs.rows;
+            for (let pass = 0; pending.length && pass < refs.rows.length + 1; pass++) {
+                const blocked = [];
+                for (const ref of pending) {
+                    await client.query('SAVEPOINT cleanup_step');
+                    try {
+                        await client.query(
+                            `DELETE FROM ${quote(ref.schema_name)}.${quote(ref.table_name)} WHERE ${quote(ref.column_name)} = ANY($1)`,
+                            [created.schoolIds],
+                        );
+                    } catch (error) {
+                        await client.query('ROLLBACK TO SAVEPOINT cleanup_step');
+                        if (error.code !== '23503') throw error;
+                        blocked.push(ref);
+                    }
+                    await client.query('RELEASE SAVEPOINT cleanup_step');
+                }
+                if (blocked.length === pending.length) throw new Error(`FK cleanup blocked for ${blocked.map((r) => r.table_name).join(', ')}`);
+                pending = blocked;
+            }
+            const removed = await client.query('DELETE FROM "School" WHERE id = ANY($1)', [created.schoolIds]);
+            await client.query('COMMIT');
+            notes.push(`removed ${removed.rowCount} tagged schools`);
+        } catch (error) {
+            await client.query('ROLLBACK');
+            throw error;
+        } finally {
+            client.release();
         }
-        report.check('cleanup', 'platform purge of both test schools succeeded', created.schoolIds.length > 0 && notes.every((n) => /-> 200$/.test(n)), notes.join('; '));
+        const remaining = await prisma.school.count({ where: { id: { in: created.schoolIds } } });
+        report.check('cleanup', 'all schools created by the test were removed', created.schoolIds.length === 2 && remaining === 0, notes.join('; '));
     } catch (e) { notes.push('purge error ' + e.message); }
 
     await prisma.$executeRawUnsafe(`DELETE FROM auth_audit_logs WHERE email LIKE '%${tag}%'`).catch(() => {});
+    await prisma.inviteToken.deleteMany({ where: { email: { contains: tag } } });
     await deleteUsersEverywhere(prisma, created.userIds);
     // Users the app itself created from hostile input (placeholders for invited staff, for example).
     const strays = await prisma.user.findMany({ where: { OR: [{ email: { contains: tag } }, { name: { contains: tag } }] }, select: { id: true } });
     await deleteUsersEverywhere(prisma, strays.map((u) => u.id));
-    for (const id of created.authIds) await admin.auth.admin.deleteUser(id).catch(() => {});
+    const { data: authUsers, error: authListError } = await admin.auth.admin.listUsers({ perPage: 1000 });
+    if (authListError) throw authListError;
+    for (const user of authUsers?.users || []) {
+        if (!(user.email || '').includes(tag)) continue;
+        const { error } = await admin.auth.admin.deleteUser(user.id);
+        if (error) throw error;
+    }
     const removeTree = async (bucket, prefix) => {
-        const { data } = await admin.storage.from(bucket).list(prefix, { limit: 1000 }).catch(() => ({ data: [] }));
+        const { data, error } = await admin.storage.from(bucket).list(prefix, { limit: 1000 });
+        if (error) throw error;
         for (const item of data || []) {
             const full = `${prefix}/${item.name}`;
-            if (item.id) await admin.storage.from(bucket).remove([full]).catch(() => {});
+            if (item.id) {
+                const { error: removeError } = await admin.storage.from(bucket).remove([full]);
+                if (removeError) throw removeError;
+            }
             else await removeTree(bucket, full);
         }
     };
@@ -664,8 +714,15 @@ async function main() {
     } catch (e) {
         report.check('run', 'run completed without an unexpected error', false, e.stack || e.message);
     } finally {
-        try { await cleanup(); } catch (e) { report.check('cleanup', 'cleanup ran', false, e.message); }
+        // Cleanup uses direct database access, so stop the app and release its pool first.
         app?.child.kill();
+        if (app?.child && app.child.exitCode === null) {
+            await Promise.race([
+                new Promise((resolve) => app.child.once('exit', resolve)),
+                new Promise((resolve) => setTimeout(resolve, 3000)),
+            ]);
+        }
+        try { await cleanup(); } catch (e) { report.check('cleanup', 'cleanup ran', false, e.message); }
         mail.close();
         await prisma.$disconnect();
         await pool.end().catch(() => {});

@@ -291,7 +291,7 @@ export async function downloadDeckAsPPTX() {
       w: 8.5,
       h: 0.35,
       fontSize: 11,
-      fontFace: "Arial",
+      fontFace: "SF Pro Display",
       bold: true,
       color: EMERALD,
       charSpacing: 3
@@ -304,7 +304,7 @@ export async function downloadDeckAsPPTX() {
       w: 11.5,
       h: 0.7,
       fontSize: 26,
-      fontFace: "Arial",
+      fontFace: "SF Pro Display",
       bold: true,
       color: TEXT_WHITE
     });
@@ -316,7 +316,7 @@ export async function downloadDeckAsPPTX() {
       w: 11.5,
       h: 0.65,
       fontSize: 13,
-      fontFace: "Arial",
+      fontFace: "SF Pro Display",
       color: TEXT_MUTED,
       lineSpacing: 18
     });

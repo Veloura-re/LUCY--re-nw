@@ -5,7 +5,8 @@ import { getValidatedClientIp } from './client-ip';
 
 export async function requireAdmin(
     request: NextRequest,
-    allowedRoles: AdminRole[]
+    allowedRoles: AdminRole[],
+    allowPendingTotp = false
 ): Promise<{ admin: AdminAuthContext; ip: string; userAgent: string | null } | NextResponse> {
     const rawCookie = request.cookies.get(ADMIN_SESSION_COOKIE)?.value;
     const admin = await getAuthenticatedAdmin(rawCookie);
@@ -22,6 +23,12 @@ export async function requireAdmin(
             { error: `Forbidden: Admin role '${admin.role}' does not have clearance for this operation.` },
             { status: 403 }
         );
+    }
+
+    if (admin.role === AdminRole.SUPERADMIN && !allowPendingTotp) {
+        if (!admin.totpEnabled) {
+            return NextResponse.json({ error: 'Complete authenticator setup before accessing this resource.' }, { status: 403 });
+        }
     }
 
     return {

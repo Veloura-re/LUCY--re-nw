@@ -24,6 +24,7 @@ function applySecurityHeaders(response: NextResponse) {
 export async function middleware(request: NextRequest) {
     const path = request.nextUrl.pathname;
     const isAuthRoute = path === '/login' || path === '/login/verify-otp' || path.startsWith('/api/auth');
+    const isLoginRoute = path === '/login' || path === '/login/verify-otp' || path === '/api/auth/login' || path === '/api/auth/verify-otp';
     const isUnauthorizedPage = path === '/unauthorized';
     const isApiRoute = path.startsWith('/api');
 
@@ -31,7 +32,7 @@ export async function middleware(request: NextRequest) {
     const session = await verifySessionCookieFast(rawCookie);
 
     // 1. Authenticated user attempting to visit login page -> redirect to their section
-    if (session && isAuthRoute && !path.startsWith('/api/auth/logout')) {
+    if (session && isLoginRoute) {
         const dest = getDefaultRouteForRole(session.role);
         const res = NextResponse.redirect(new URL(dest, request.url));
         applySecurityHeaders(res);
