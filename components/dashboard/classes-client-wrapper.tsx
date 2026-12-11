@@ -169,7 +169,7 @@ export default function ClassesClientWrapper({ initialGrades, initialSubjects, i
                     <h1 className="text-2xl sm:text-4xl md:text-5xl font-medium tracking-tighter text-zinc-900 dark:text-white">
                         Academic <span className="text-eduGreen-500 italic">Architecture</span>
                     </h1>
-                    <p className="text-zinc-600 font-medium uppercase tracking-[0.15em] sm:tracking-[0.2em] text-[8px] sm:text-xs mt-1 sm:mt-3">Institutional Cohorts & Curriculum Registry</p>
+                    <p className="text-zinc-600 font-medium uppercase tracking-[0.15em] sm:tracking-[0.2em] text-[8px] sm:text-xs mt-1 sm:mt-3">Classes and subjects</p>
                 </div>
             </div>
 
@@ -198,7 +198,7 @@ export default function ClassesClientWrapper({ initialGrades, initialSubjects, i
                                 <div className="p-3.5 sm:p-6 md:p-10 bg-zinc-200 dark:bg-white/50 dark:bg-zinc-950/50 border-b border-zinc-200 dark:border-zinc-900 animate-in slide-in-from-top-4 duration-300">
                                     {loading ? (
                                         <div className="py-4 flex justify-center items-center scale-75">
-                                            <SpringingLoader message="Deploying Academic Layer" />
+                                            <SpringingLoader message="Adding grade" />
                                         </div>
                                     ) : (
                                         <form onSubmit={handleCreateGrade} className="flex flex-col sm:flex-row gap-3 sm:gap-6 items-end max-w-2xl">
@@ -391,14 +391,14 @@ export default function ClassesClientWrapper({ initialGrades, initialSubjects, i
                                     <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                                 </Button>
                             </div>
-                            <CardDescription className="text-zinc-600 font-medium uppercase tracking-widest text-[8px] sm:text-[9px]">Academic Subject Registry</CardDescription>
+                            <CardDescription className="text-zinc-600 font-medium uppercase tracking-widest text-[8px] sm:text-[9px]">Subjects</CardDescription>
                         </CardHeader>
                         <CardContent className="p-0">
                             {isAddingSubject && (
                                 <div className="p-3.5 sm:p-6 bg-zinc-200 dark:bg-white/50 dark:bg-zinc-950/50 border-b border-zinc-200 dark:border-zinc-900 animate-in slide-in-from-top-4 duration-300">
                                     {loading ? (
                                         <div className="py-2 flex justify-center items-center scale-75">
-                                            <SpringingLoader message="Deploying Academic Subject" />
+                                            <SpringingLoader message="Adding subject" />
                                         </div>
                                     ) : (
                                         <form onSubmit={handleCreateSubject} className="flex gap-2">
@@ -452,14 +452,14 @@ export default function ClassesClientWrapper({ initialGrades, initialSubjects, i
                 isLoading={loading}
                 title={
                     deleteConfig.type === 'GRADE' ? "Delete Academic Year / Grade" :
-                        deleteConfig.type === 'CLASS' ? "Decommission Cohort" : "Expunge Discipline"
+                        deleteConfig.type === 'CLASS' ? "Delete class" : "Delete subject"
                 }
                 description={
                     deleteConfig.type === 'GRADE'
                         ? "This will permanently delete this academic year along with all its classes. Students linked to this year will have their class association removed."
                         : deleteConfig.type === 'CLASS'
-                            ? "Are you sure you want to decommission this class? All associated student assignments will be archived."
-                            : "Executing this action will remove the subject from the institutional registry."
+                            ? "Delete this class? Its student assignments will be archived."
+                            : "This will remove the subject from your school."
                 }
                 confirmText="Delete"
                 variant="danger"

@@ -55,7 +55,7 @@ export function StudentView({ user }: StudentProps) {
     if (isLoading) {
         return (
             <div className="min-h-[60vh] flex flex-col items-center justify-center">
-                <SpringingLoader message="Initializing High-Bandwidth Interface" />
+                <SpringingLoader message="Loading student dashboard" />
             </div>
         );
     }
@@ -72,7 +72,7 @@ export function StudentView({ user }: StudentProps) {
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-6 border-b border-zinc-200 dark:border-zinc-900 pb-3 sm:pb-6 md:pb-10">
                 <div>
                     <h1 className="text-xl sm:text-3xl md:text-5xl font-medium tracking-tighter text-zinc-900 dark:text-white">
-                        Scholarly <span className="text-eduGreen-500 italic capitalize">Sanctum</span>
+                        Student <span className="text-eduGreen-500 italic capitalize">dashboard</span>
                     </h1>
                     <p className="text-zinc-600 font-medium uppercase tracking-[0.2em] text-[8px] sm:text-[10px] mt-1 sm:mt-3">Student Portal & Active Connection</p>
                 </div>
@@ -106,7 +106,7 @@ export function StudentView({ user }: StudentProps) {
                             <div className="text-base sm:text-3xl md:text-4xl font-medium text-zinc-900 dark:text-white mb-0.5 sm:mb-2 tracking-tighter">{stat.value}</div>
                             <div className="text-[7px] sm:text-[9px] font-medium text-zinc-700 uppercase tracking-widest flex items-center gap-1 sm:gap-2">
                                 <span className={cn(stat.trend.startsWith('+') ? "text-emerald-500" : "text-zinc-700")}>{stat.trend}</span>
-                                <span className="hidden sm:inline text-[7px]">Institutional Sync Active</span>
+                                <span className="hidden sm:inline text-[7px]">Up to date</span>
                             </div>
                         </CardContent>
                     </Card>
@@ -125,7 +125,7 @@ export function StudentView({ user }: StudentProps) {
                                         <BookOpen className="w-4 h-4 sm:w-6 sm:h-6 text-eduGreen-500" />
                                     </div>
                                     <div>
-                                        <CardTitle className="text-sm sm:text-2xl font-medium text-zinc-900 dark:text-white tracking-tight leading-none">Intelligence Metrics</CardTitle>
+                                        <CardTitle className="text-sm sm:text-2xl font-medium text-zinc-900 dark:text-white tracking-tight leading-none">Your progress</CardTitle>
                                         <CardDescription className="text-[8px] sm:text-[9px] font-medium uppercase tracking-widest text-zinc-600 mt-1 sm:mt-2">Active Subject Enrollment</CardDescription>
                                     </div>
                                 </div>

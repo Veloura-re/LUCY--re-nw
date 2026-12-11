@@ -45,7 +45,7 @@ export default async function DeveloperLogsPage() {
                 <div>
                     <h1 className="text-xl font-bold font-mono text-zinc-100 flex items-center gap-2">
                         <Terminal className="w-5 h-5 text-purple-400" />
-                        SYSTEM HEALTH, TELEMETRY & ERROR LOGS
+                        System status and error logs
                     </h1>
                     <p className="text-xs font-mono text-zinc-400 mt-1">
                         Restricted Access: Developer Administrator Clearance
@@ -101,7 +101,7 @@ export default async function DeveloperLogsPage() {
                     <div className="px-6 py-4 border-b border-zinc-800 flex justify-between items-center">
                         <h2 className="text-sm font-bold font-mono text-zinc-100 flex items-center gap-2">
                             <AlertTriangle className="w-4 h-4 text-amber-400" />
-                            APPLICATION ERROR & EXCEPTION TELEMETRY STREAM
+                            Recent application errors
                         </h2>
                         <span className="text-xs font-mono text-zinc-500">Live operational events</span>
                     </div>

@@ -28,9 +28,9 @@ export default async function AssignmentsHubPage() {
                     <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-zinc-200 dark:border-zinc-900 pb-10">
                         <div>
                             <h1 className="text-5xl font-medium tracking-tighter text-zinc-900 dark:text-white uppercase italic">
-                                Scholastic <span className="text-eduGreen-500 not-italic">System</span>
+                                Assignment <span className="text-eduGreen-500 not-italic">overview</span>
                             </h1>
-                            <p className="text-zinc-600 font-medium uppercase tracking-[0.2em] text-xs mt-3">Institutional Oversight & Task Analytics</p>
+                            <p className="text-zinc-600 font-medium uppercase tracking-[0.2em] text-xs mt-3">Assignments and progress</p>
                         </div>
                     </div>
                     
@@ -73,7 +73,7 @@ function HubLoadingFallback() {
                     <Activity className="w-6 h-6 text-zinc-900 dark:text-white animate-pulse" />
                 </div>
             </div>
-            <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-zinc-600 italic">Synchronizing Institutional Node...</p>
+            <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-zinc-600 italic">Loading assignments…</p>
         </div>
     );
 }

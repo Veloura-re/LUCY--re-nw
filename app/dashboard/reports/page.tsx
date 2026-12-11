@@ -67,7 +67,7 @@ export default function ReportsPage() {
     if (loading) {
         return (
             <div className="min-h-[60vh] flex items-center justify-center">
-                <SpringingLoader message="Synthesizing Institutional Intelligence" />
+                <SpringingLoader message="Loading dashboard" />
             </div>
         );
     }
@@ -79,7 +79,7 @@ export default function ReportsPage() {
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-zinc-200 dark:border-zinc-900 pb-10">
                     <div>
                         <h1 className="text-4xl md:text-5xl font-medium tracking-tighter text-zinc-900 dark:text-white uppercase italic">
-                            Scholar <span className="text-eduGreen-500 not-italic">Reports</span>
+                            Student <span className="text-eduGreen-500 not-italic">reports</span>
                         </h1>
                         <p className="text-zinc-600 font-medium uppercase tracking-[0.2em] text-xs mt-3">Family Performance Synthesis & Report Cards</p>
                     </div>
@@ -88,7 +88,7 @@ export default function ReportsPage() {
                 {data.students?.length === 0 ? (
                     <div className="py-24 text-center bg-white/20 dark:bg-zinc-950/20 rounded-[3rem] border border-dashed border-zinc-200 dark:border-zinc-900">
                         <UserCircle className="w-16 h-16 text-zinc-800 dark:text-zinc-200 mx-auto mb-6" />
-                        <p className="text-zinc-700 font-medium uppercase tracking-[0.3em] text-[10px]">No Student Profiles Linked to Terminal</p>
+                        <p className="text-zinc-700 font-medium uppercase tracking-[0.3em] text-[10px]">No student profiles found</p>
                     </div>
                 ) : (
                     <div className="grid md:grid-cols-2 gap-6">
@@ -119,7 +119,7 @@ export default function ReportsPage() {
                                         <div className="flex items-center gap-2">
                                             <Link href={`/dashboard/students/${student.id}`}>
                                                 <Button variant="outline" className="h-10 px-3.5 rounded-xl font-semibold text-[10px] uppercase tracking-wider border-zinc-200 dark:border-zinc-800 hover:border-eduGreen-500 hover:text-eduGreen-500">
-                                                    <UserCircle className="w-3.5 h-3.5 mr-1.5" /> Dossier
+                                                    <UserCircle className="w-3.5 h-3.5 mr-1.5" /> Profile
                                                 </Button>
                                             </Link>
                                             <Link href={`/dashboard/reports/${student.id}`}>
@@ -155,7 +155,7 @@ export default function ReportsPage() {
                     <h1 className="text-4xl md:text-5xl font-medium tracking-tighter text-zinc-900 dark:text-white">
                         Predictive <span className="text-eduGreen-500 italic">Analytics</span>
                     </h1>
-                    <p className="text-zinc-600 font-medium uppercase tracking-[0.2em] text-xs mt-3">Institutional Intelligence & Performance Synthesis</p>
+                    <p className="text-zinc-600 font-medium uppercase tracking-[0.2em] text-xs mt-3">School reports and performance</p>
                 </div>
             </div>
 
@@ -215,24 +215,24 @@ export default function ReportsPage() {
                 </Card>
             </div>
 
-            {/* Scholar Profiles & Direct Dossiers Section */}
+            {/* Student profiles & Direct Dossiers Section */}
             <div className="space-y-6 pt-2">
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-zinc-200 dark:border-zinc-900 pb-6">
                     <div>
                         <div className="flex items-center gap-2 mb-1">
                             <GraduationCap className="w-5 h-5 text-eduGreen-500" />
-                            <span className="text-[10px] font-bold text-eduGreen-500 uppercase tracking-widest">Dossier Profiles</span>
+                            <span className="text-[10px] font-bold text-eduGreen-500 uppercase tracking-widest">Student profiles</span>
                         </div>
                         <h2 className="text-2xl md:text-3xl font-medium tracking-tight text-zinc-900 dark:text-white">
-                            Student Profiles &amp; Report Dossiers
+                            Student profiles and reports
                         </h2>
                         <p className="text-zinc-600 dark:text-zinc-500 text-xs mt-1">
-                            Directly inspect individual scholar dossiers, transcripts, and official terminal report cards.
+                            View student profiles, grades, and term reports.
                         </p>
                     </div>
                     <Link href="/dashboard/reports/students" prefetch={false}>
                         <Button variant="outline" className="rounded-xl text-xs font-semibold uppercase tracking-wider px-4 border-zinc-300 dark:border-zinc-800 hover:border-eduGreen-500 hover:text-eduGreen-500">
-                            Open Full Scholar Registry ({students.length}) <ChevronRight className="w-4 h-4 ml-1" />
+                            View all students ({students.length}) <ChevronRight className="w-4 h-4 ml-1" />
                         </Button>
                     </Link>
                 </div>
@@ -243,7 +243,7 @@ export default function ReportsPage() {
                         <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
                         <input
                             type="text"
-                            placeholder="Search scholars by name or student ID..."
+                            placeholder="Search by student name or ID…"
                             value={studentSearch}
                             onChange={e => setStudentSearch(e.target.value)}
                             className="h-11 bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-900 rounded-2xl pl-10 pr-4 text-zinc-900 dark:text-white text-xs focus:outline-none focus:ring-1 focus:ring-eduGreen-500 w-full transition-all"
@@ -267,12 +267,12 @@ export default function ReportsPage() {
                 {/* Students Cards Grid */}
                 {loadingStudents ? (
                     <div className="py-16 text-center">
-                        <SpringingLoader message="Retrieving Student Profiles" />
+                        <SpringingLoader message="Loading student profiles" />
                     </div>
                 ) : filteredStudents.length === 0 ? (
                     <div className="py-16 text-center bg-white/20 dark:bg-zinc-950/20 rounded-[2.5rem] border border-dashed border-zinc-200 dark:border-zinc-900">
                         <UserCircle className="w-12 h-12 text-zinc-600 dark:text-zinc-400 mx-auto mb-3 opacity-40" />
-                        <p className="text-zinc-600 font-medium uppercase tracking-widest text-xs">No Scholars Matching Query</p>
+                        <p className="text-zinc-600 font-medium uppercase tracking-widest text-xs">No students match your search</p>
                     </div>
                 ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -310,7 +310,7 @@ export default function ReportsPage() {
                                             size="sm" 
                                             className="w-full rounded-xl text-[10px] font-bold uppercase tracking-wider h-9 border-zinc-300 dark:border-zinc-800 hover:border-eduGreen-500 hover:text-eduGreen-500"
                                         >
-                                            <UserCircle className="w-3.5 h-3.5 mr-1" /> Dossier
+                                            <UserCircle className="w-3.5 h-3.5 mr-1" /> Profile
                                         </Button>
                                     </Link>
                                     <Link href={`/dashboard/reports/${s.id}`} className="flex-1">
@@ -363,7 +363,7 @@ export default function ReportsPage() {
                                 Financial Synthesis
                                 <span className="text-[9px] font-medium text-emerald-500 bg-emerald-500/10 px-3 py-1 rounded-full uppercase tracking-widest">Admin</span>
                             </CardTitle>
-                            <CardDescription className="text-zinc-600 font-medium uppercase tracking-widest text-[9px] mt-1">Institutional revenue flows</CardDescription>
+                            <CardDescription className="text-zinc-600 font-medium uppercase tracking-widest text-[9px] mt-1">School revenue</CardDescription>
                         </CardHeader>
                         <CardContent className="p-6 md:p-10 space-y-10 relative z-10">
                             <div>
@@ -389,7 +389,7 @@ export default function ReportsPage() {
                 ) : (
                     <Card className="bg-white/40 dark:bg-zinc-950/40 backdrop-blur-xl border-zinc-200 dark:border-zinc-900 rounded-[3rem] border-t-zinc-800/20 shadow-2xl flex flex-col">
                          <CardHeader className="p-6 md:p-10 border-b border-zinc-200 dark:border-zinc-900/50">
-                            <CardTitle className="text-2xl font-medium text-zinc-900 dark:text-white tracking-tight">Institutional Action Stream</CardTitle>
+                            <CardTitle className="text-2xl font-medium text-zinc-900 dark:text-white tracking-tight">School activity</CardTitle>
                             <CardDescription className="text-zinc-600 font-medium uppercase tracking-widest text-[9px] mt-1">Real-time systemic updates</CardDescription>
                         </CardHeader>
                         <CardContent className="p-6 md:p-10 flex-1 overflow-y-auto max-h-[300px] space-y-4">
@@ -430,10 +430,10 @@ export default function ReportsPage() {
                             <>
                                 AI-driven correlation identifies that <span className="text-zinc-900 dark:text-white">
                                     {data.performanceBySubject.reduce((min: any, s: any) => (s.avg < min.avg ? s : min), data.performanceBySubject[0]).name}
-                                </span> shows high variance this cycle. Institutional resource reallocation is suggested to stabilize performance.
+                                </span> shows high variance this cycle. Review staffing and resources for this area.
                             </>
                         ) : (
-                            "Institutional grid synchronization active. Real-time predictive metrics will appear once sufficient academic records are aggregated."
+                            "Insights will appear when there are enough school records."
                         )}
                     </p>
                 </div>
@@ -444,7 +444,7 @@ export default function ReportsPage() {
                 <div className="p-6 md:p-10 bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-900 rounded-[3rem] flex flex-col md:flex-row md:items-center justify-between gap-6 hover:border-eduGreen-900/50 transition-all">
                     <div>
                         <h2 className="text-2xl font-medium text-zinc-900 dark:text-white tracking-tight">Full Student Report Cards Directory</h2>
-                        <p className="text-zinc-600 font-medium uppercase tracking-[0.2em] text-[9px] mt-1">Browse all student marks, exam vitals & official grade transcripts</p>
+                        <p className="text-zinc-600 font-medium uppercase tracking-[0.2em] text-[9px] mt-1">Browse grades, exam results, and reports.</p>
                     </div>
                     <div className="w-12 h-12 rounded-full bg-zinc-100 dark:bg-zinc-900 flex items-center justify-center shrink-0 group-hover:bg-eduGreen-600 transition-colors">
                         <ChevronRight className="w-5 h-5 text-zinc-900 dark:text-white" />

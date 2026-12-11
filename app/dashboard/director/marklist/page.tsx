@@ -93,7 +93,7 @@ export default function MarklistManagerPage() {
             <div className="flex flex-col md:flex-row items-end justify-between gap-6 border-b border-zinc-200 dark:border-zinc-900 pb-10">
                 <div className="space-y-4">
                     <h1 className="text-5xl font-medium tracking-tighter text-zinc-900 dark:text-white">
-                        Marklist <span className="text-eduGreen-500 italic">Registry</span>
+                        Marklists
                     </h1>
                     <p className="text-zinc-600 dark:text-zinc-500 font-medium text-sm mt-1 uppercase tracking-widest max-w-xl">
                         Manage academic configuration parameters & operational logic across the institution.

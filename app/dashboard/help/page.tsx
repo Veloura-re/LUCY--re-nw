@@ -73,7 +73,7 @@ const TEACHER_SECTIONS = [
         title: "Teacher Workspace",
         content: (
             <div className="space-y-4 text-zinc-700 dark:text-zinc-300 leading-relaxed text-sm">
-                <p>Welcome to your <strong>LUCY Workspace</strong>. This interface allows you to manage the specific subjects and cohorts you have been assigned by the administration.</p>
+                <p>Welcome to your <strong>LUCY Workspace</strong>. Manage the subjects and classes assigned to you.</p>
                 <h4 className="text-zinc-900 dark:text-white font-bold text-base mt-4 border-b border-zinc-300 dark:border-white/10 pb-2">The Dashboard</h4>
                 <p>Your overview page will display your classes, upcoming assignments, and your personal timetable.</p>
             </div>
@@ -97,11 +97,11 @@ const TEACHER_SECTIONS = [
     {
         id: "attendance",
         icon: ShieldCheck,
-        title: "Daily Attendance Protocols",
+        title: "Daily attendance",
         content: (
             <div className="space-y-4 text-zinc-700 dark:text-zinc-300 leading-relaxed text-sm">
                 <p>If you are designated as a <strong>Homeroom Teacher</strong>, you are responsible for the primary daily roll call at the start of the day.</p>
-                <p>Additionally, you may track period-based attendance for your specific subjects depending on your school's protocols.</p>
+                <p>Additionally, you may track period-based attendance for your specific subjects depending on your school's settings.</p>
             </div>
         )
     }
@@ -161,7 +161,7 @@ export default async function HelpCenterPage() {
                             The Guideline Book
                         </h1>
                         <p className="text-zinc-600 dark:text-zinc-400 text-sm md:text-base max-w-xl font-medium">
-                            Comprehensive operational protocols tailored for your clearance level: <strong className="text-eduGreen-400 uppercase tracking-widest text-[10px] bg-eduGreen-900/30 px-2 py-1 rounded-md ml-1">{dbUser.role}</strong>
+                            Help for your role: <strong className="text-eduGreen-400 uppercase tracking-widest text-[10px] bg-eduGreen-900/30 px-2 py-1 rounded-md ml-1">{dbUser.role}</strong>
                         </p>
                     </div>
                     <div className="hidden md:flex w-32 h-32 rounded-3xl bg-white/[0.05] border border-zinc-300 dark:border-white/20 items-center justify-center backdrop-blur-2xl shadow-[0_8px_32px_0_rgba(0,0,0,0.36)] rotate-3 group-hover:rotate-6 transition-transform duration-700">

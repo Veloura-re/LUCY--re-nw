@@ -100,7 +100,7 @@ async function DashboardContent({ dbUser }: { dbUser: any }) {
         console.error('[DashboardContent] Rendering fallback caught:', err);
         return (
             <div className="p-8 text-center text-zinc-600 dark:text-zinc-400">
-                <p className="text-xs uppercase tracking-widest font-mono">Institutional telemetry active. Synchronizing workspace...</p>
+                <p className="text-xs uppercase tracking-widest font-mono">Loading your dashboard…</p>
             </div>
         );
     }

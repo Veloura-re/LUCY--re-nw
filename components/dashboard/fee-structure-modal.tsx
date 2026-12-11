@@ -30,7 +30,7 @@ export function FeeStructureModal({ isOpen, onClose, onSuccess, grades }: FeeStr
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!formData.name || !formData.amount) {
-            toast.error("Please provide both structure name and amount quantum.");
+            toast.error("Enter a fee name and amount.");
             return;
         }
 
@@ -48,7 +48,7 @@ export function FeeStructureModal({ isOpen, onClose, onSuccess, grades }: FeeStr
                 return;
             }
 
-            toast.success("Institutional fee structure established.");
+            toast.success("Fee structure saved.");
             onSuccess(data);
             setFormData({
                 name: "",
@@ -98,7 +98,7 @@ export function FeeStructureModal({ isOpen, onClose, onSuccess, grades }: FeeStr
                                     Establish Fee Structure
                                 </h3>
                                 <p className="text-[9px] sm:text-[10px] text-zinc-500 uppercase tracking-widest mt-0.5">
-                                    Institutional Billing Matrix & Quantum
+                                    Set up school fees
                                 </p>
                             </div>
                         </div>
@@ -128,7 +128,7 @@ export function FeeStructureModal({ isOpen, onClose, onSuccess, grades }: FeeStr
 
                             <div className="space-y-1.5">
                                 <label className="text-[9px] font-mono font-bold text-zinc-500 uppercase tracking-widest">
-                                    Quantum Amount ($ USD) *
+                                    Amount (USD) *
                                 </label>
                                 <div className="relative">
                                     <DollarSign className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />

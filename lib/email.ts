@@ -149,7 +149,7 @@ export async function sendInviteEmail(toEmail: string, inviteUrl: string, school
                 <h1 style="color: #147A52; margin-top: 16px; font-weight: 900; letter-spacing: -0.05em;">LUCY</h1>
             </div>
             
-            <h2 style="font-size: 24px; font-weight: 800; color: #101314; margin-bottom: 16px;">Institutional Invitation</h2>
+            <h2 style="font-size: 24px; font-weight: 800; color: #101314; margin-bottom: 16px;">Your school invitation</h2>
             <p style="font-size: 16px; line-height: 1.6; color: #4A4E52;">You have been invited to join <strong>${schoolName}</strong> on the LUCY School Management Platform as ${article} <strong>${roleLabel}</strong>.</p>
             
             <div style="background-color: #f8faf9; padding: 24px; border-radius: 16px; margin: 32px 0; border: 1px solid #eef2f0;">
@@ -333,7 +333,7 @@ export async function sendInvoiceNotificationEmail(
                 <h1 style="color: #147A52; margin-top: 16px; font-weight: 900; letter-spacing: -0.05em;">LUCY FINANCE</h1>
             </div>
             
-            <h2 style="font-size: 24px; font-weight: 800; color: #101314; margin-bottom: 8px;">Institutional Invoice Generated</h2>
+            <h2 style="font-size: 24px; font-weight: 800; color: #101314; margin-bottom: 8px;">New school invoice</h2>
             <p style="font-size: 14px; font-weight: 600; color: #6E7377; margin-bottom: 32px; text-transform: uppercase; letter-spacing: 0.1em;">Official Billing Statement</p>
             
             <div style="background-color: #f8faf9; padding: 32px; border-radius: 20px; border: 1px solid #eef2f0; margin-bottom: 32px;">
@@ -364,7 +364,7 @@ export async function sendInvoiceNotificationEmail(
         </div>
     `;
 
-    return sendEmail({ to: toEmail, subject: `Institutional Statement: ${studentName} - ${term}`, html, replyTo });
+    return sendEmail({ to: toEmail, subject: `School statement: ${studentName} - ${term}`, html, replyTo });
 }
 
 export async function sendLatenessNotificationEmail(
@@ -393,7 +393,7 @@ export async function sendLatenessNotificationEmail(
             </div>
             
             <h2 style="font-size: 24px; font-weight: 800; color: #101314; margin-bottom: 8px;">Attendance Alert: Lateness</h2>
-            <p style="font-size: 14px; font-weight: 600; color: #6E7377; margin-bottom: 32px; text-transform: uppercase; letter-spacing: 0.1em;">Institutional Punctuality Protocol</p>
+            <p style="font-size: 14px; font-weight: 600; color: #6E7377; margin-bottom: 32px; text-transform: uppercase; letter-spacing: 0.1em;">Late arrival notice</p>
             
             <div style="background-color: ${isThresholdAlert ? '#FFF5F5' : '#f8faf9'}; padding: 32px; border-radius: 20px; border: 1px solid ${isThresholdAlert ? '#FED7D7' : '#eef2f0'}; margin-bottom: 32px;">
                 <div style="margin-bottom: 24px;">
@@ -550,7 +550,7 @@ export async function sendWelcomeEmail({
                 </div>
                 ${schoolName ? `
                 <div style="display: flex; justify-content: space-between;">
-                    <span style="font-size: 12px; font-weight: 700; color: #6E7377; text-transform: uppercase; letter-spacing: 0.05em;">Institutional Node</span>
+                    <span style="font-size: 12px; font-weight: 700; color: #6E7377; text-transform: uppercase; letter-spacing: 0.05em;">School</span>
                     <span style="font-size: 12px; font-weight: 800; color: #101314;">${schoolName}</span>
                 </div>
                 ` : ''}
@@ -575,7 +575,7 @@ export async function sendWelcomeEmail({
 
     return sendEmail({
         to: toEmail,
-        subject: `Welcome to LUCY OS - Your Institutional Academic Interface`,
+        subject: `Welcome to LUCY OS`,
         html,
         replyTo
     });

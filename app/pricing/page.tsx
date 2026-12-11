@@ -10,12 +10,9 @@ import { ScanLines, CustomCursor, AnimatedGrid, Reveal, PageFooter, SystemRain, 
 import { Logo } from "@/components/ui/logo";
 
 const terminalLines = [
-    "> pricing_engine: operational",
-    "> tier_config: ACTIVE",
-    "> rate_cards: COMPILED_AND_VERIFIED",
-    "> sla_system: DEPLOYED",
-    "> billing_currency: USD",
-    "> status: SECURE_CONNECTION_READY",
+    "Compare plans",
+    "Choose the features your school needs",
+    "Contact us with questions",
 ];
 
 export default function Pricing() {
@@ -96,7 +93,7 @@ export default function Pricing() {
                                 tier: "Core Plan",
                                 price: "$49",
                                 period: "/ month",
-                                desc: "Production-grade deployment for full-scale institutional management.",
+                                desc: "School management for your whole team.",
                                 features: ["unlimited students", "all roles", "parent portal", "priority support", "99.9% uptime SLA"],
                                 highlight: true,
                                 href: "/contact?plan=core",

@@ -100,10 +100,10 @@ export function AuthorizationRequestModal({ isOpen, onClose, studentId: initialS
                 if (onSuccess) onSuccess();
             } else {
                 const data = await res.json() as any;
-                toast.error(data?.error || "Smart link synchronization failure");
+                toast.error(data?.error || "Could not send the request.");
             }
         } catch (error) {
-            toast.error("Quantum bridge error detected");
+            toast.error("Could not send the request. Please try again.");
         } finally {
             setIsSubmitting(false);
         }
@@ -196,12 +196,12 @@ export function AuthorizationRequestModal({ isOpen, onClose, studentId: initialS
                     <div className="space-y-3">
                         <div className="flex justify-between items-center ml-2">
                             <label className="text-[10px] font-medium text-slate-500 dark:text-zinc-600 uppercase tracking-[0.2em]">Context / Justification</label>
-                            <span className="text-[8px] font-medium text-slate-400 dark:text-zinc-800 uppercase tracking-widest italic leading-none">Internal Protocol Only</span>
+                            <span className="text-[8px] font-medium text-slate-400 dark:text-zinc-800 uppercase tracking-widest italic leading-none">Visible to school staff</span>
                         </div>
                         <Textarea
                             value={reason}
                             onChange={(e) => setReason(e.target.value)}
-                            placeholder="Detail the cause for institutional absence / leave system..."
+                            placeholder="Explain the absence or leave request…"
                             className="min-h-[140px] bg-slate-50 dark:bg-zinc-900/40 border border-slate-200 dark:border-white/5 rounded-[2rem] text-slate-900 dark:text-white font-medium text-sm focus:ring-2 focus:ring-eduGreen-500/20 focus:border-eduGreen-500/30 resize-none p-6 placeholder:text-slate-400 dark:placeholder:text-zinc-800 dark:text-zinc-200 transition-all"
                             required
                         />
@@ -217,17 +217,17 @@ export function AuthorizationRequestModal({ isOpen, onClose, studentId: initialS
                             {isSubmitting ? (
                                 <div className="flex items-center gap-3">
                                     <Loader2 className="w-5 h-5 animate-spin text-white dark:text-black" />
-                                    Synchronizing...
+                                    Saving…
                                 </div>
                             ) : (
                                 <div className="flex items-center gap-3">
                                     <Globe className="w-4 h-4" />
-                                    Synchronize Protocol
+                                    Submit request
                                 </div>
                             )}
                         </Button>
                         <p className="text-center text-[8px] font-medium text-slate-400 dark:text-zinc-800 uppercase tracking-[0.3em] italic">
-                            Authorization pending institutional overlord verification
+                            Waiting for school approval
                         </p>
                     </div>
                 </form>

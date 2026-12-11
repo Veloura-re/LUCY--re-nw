@@ -77,7 +77,7 @@ export function InviteForm({ token, email, schoolName, role, prefilledName }: { 
             userId = authData.user.id;
         }
 
-        setStatusText("Synchronizing with institutional records...");
+        setStatusText("Checking your invitation…");
 
         // 2. Call API to link User, School, and Burn Token
         const res = await fetch('/api/dir/register', {
@@ -224,7 +224,7 @@ export function InviteForm({ token, email, schoolName, role, prefilledName }: { 
                 </Button>
                 
                 <p className="text-center text-[10px] text-zinc-600 dark:text-zinc-500 uppercase tracking-widest font-medium mt-6">
-                    Protected by Institutional Access Control
+                    Your account is protected
                 </p>
             </form>
         </div>

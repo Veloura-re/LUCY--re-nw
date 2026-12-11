@@ -76,7 +76,7 @@ export function RevenueView({ user, school, grades }: RevenueViewProps) {
     const triggerPrint = (inv: any, student: any) => {
         const targetStudent = student || inv.student || {
             firstName: "Enrolled",
-            lastName: "Scholar",
+            lastName: "Student",
             studentCode: "N/A"
         };
         setPrintInvoice(inv);
@@ -162,7 +162,7 @@ export function RevenueView({ user, school, grades }: RevenueViewProps) {
                 method: 'DELETE'
             });
             if (res.ok) {
-                toast.success("Fee structure decommissioned.");
+                toast.success("Fee structure deleted.");
                 setFees(fees.filter(f => f.id !== deleteId));
                 setDeleteId(null);
             } else {
@@ -223,7 +223,7 @@ export function RevenueView({ user, school, grades }: RevenueViewProps) {
     if (loading && fees.length === 0 && invoices.length === 0) {
         return (
             <div className="min-h-[60vh] flex items-center justify-center">
-                <SpringingLoader message="Initializing Institutional Revenue Hub..." />
+                <SpringingLoader message="Loading revenue" />
             </div>
         );
     }
@@ -239,10 +239,10 @@ export function RevenueView({ user, school, grades }: RevenueViewProps) {
                         </div>
                         <div>
                             <h1 className="text-xl sm:text-3xl font-black text-zinc-900 dark:text-white uppercase tracking-tight">
-                                Institutional Revenue Hub
+                                Revenue
                             </h1>
                             <p className="text-[10px] sm:text-xs text-zinc-500 uppercase tracking-widest mt-0.5">
-                                Invoices, Payment Settlement Verification & Ledger Auditing
+                                Invoices, payment checks, and records
                             </p>
                         </div>
                     </div>
@@ -289,7 +289,7 @@ export function RevenueView({ user, school, grades }: RevenueViewProps) {
                         ${(financialAnalytics?.summary?.totalInvoiced || 0).toLocaleString()}
                     </div>
                     <div className="text-[10px] text-zinc-400 mt-2 flex items-center gap-1.5">
-                        <Calculator className="w-3.5 h-3.5 text-eduGreen-500" /> Total tuition quantum
+                        <Calculator className="w-3.5 h-3.5 text-eduGreen-500" /> Total tuition
                     </div>
                 </Card>
 
@@ -325,7 +325,7 @@ export function RevenueView({ user, school, grades }: RevenueViewProps) {
                         {fees.length}
                     </div>
                     <div className="text-[10px] text-zinc-400 mt-2 flex items-center gap-1.5">
-                        <Users className="w-3.5 h-3.5 text-zinc-400" /> Active Fee Protocols
+                        <Users className="w-3.5 h-3.5 text-zinc-400" /> Active fees
                     </div>
                 </Card>
             </div>
@@ -410,7 +410,7 @@ export function RevenueView({ user, school, grades }: RevenueViewProps) {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="flex items-center gap-2">
                         <h2 className="text-sm font-black text-zinc-900 dark:text-white uppercase tracking-widest">
-                            Institutional Invoices Ledger
+                            Invoices
                         </h2>
                         {loadingInvoices && (
                             <Loader2 className="w-3.5 h-3.5 text-eduGreen-500 animate-spin" />
@@ -421,7 +421,7 @@ export function RevenueView({ user, school, grades }: RevenueViewProps) {
                         <div className="relative min-w-[200px]">
                             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400" />
                             <Input
-                                placeholder="Search scholar / student code..."
+                                placeholder="Search student name or ID…"
                                 value={searchQuery}
                                 onChange={e => {
                                     setSearchQuery(e.target.value);
@@ -462,11 +462,11 @@ export function RevenueView({ user, school, grades }: RevenueViewProps) {
                         <table className="w-full text-left border-collapse">
                             <thead>
                                 <tr className="border-b border-zinc-100 dark:border-zinc-900 bg-zinc-50/50 dark:bg-zinc-900/30 text-[9px] font-mono font-bold text-zinc-500 uppercase tracking-widest">
-                                    <th className="p-4">Scholar</th>
+                                    <th className="p-4">Student</th>
                                     <th className="p-4">Grade</th>
                                     <th className="p-4">Term</th>
                                     <th className="p-4">Total Amount</th>
-                                    <th className="p-4">Paid Quantum</th>
+                                    <th className="p-4">Amount paid</th>
                                     <th className="p-4">Status</th>
                                     <th className="p-4 text-right">Actions</th>
                                 </tr>

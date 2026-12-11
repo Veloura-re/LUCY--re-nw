@@ -42,7 +42,7 @@ const quarters = [
         label: "Q3 2026 — vision", done: false,
         items: [
             { title: "On-premise deployment toolkit", done: false },
-            { title: "Automated institutional data vault & snapshots", done: true },
+            { title: "Automatic school data backups", done: true },
             { title: "Predictive dropout risk scoring", done: false },
             { title: "High-concurrency edge node clusters", done: false },
         ]

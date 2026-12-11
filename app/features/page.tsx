@@ -10,23 +10,23 @@ import { ScanLines, CustomCursor, AnimatedGrid, TiltCard, ParticleField, Interac
 import { Logo } from "@/components/ui/logo";
 
 const specs = [
-    { icon: Users, title: "Role Configuration", id: "0x01", desc: "Assign cryptographic access tokens separating Director, Admin, Faculty, Scholar, and Parent (Observer) domains — each scoped to their own data silo." },
-    { icon: Database, title: "Data Ingestion", id: "0x02", desc: "Process attendance records, grades, timetables, and behavioral metadata via synchronized API clusters with full audit trail." },
-    { icon: Calendar, title: "Temporal Phasing", id: "0x03", desc: "Algorithmic generation of complex scheduling matrices. Optimize resource allocation across subjects, rooms, and temporal constraints." },
-    { icon: Shield, title: "AES-256 Vault", id: "0x04", desc: "End-to-end payload encryption for all scholar data. TLS 1.3 in transit. Isolated schemas per institution." },
-    { icon: Network, title: "Isolated Infrastructure", id: "0x05", desc: "Single-tenant deployment architecture with clean API boundaries. No shared infrastructure between institutional clients." },
-    { icon: Command, title: "Command Interface", id: "0x06", desc: "Direct administrative oversight via role-specific dashboards. Every UI element maps to a secured API endpoint." },
-    { icon: Activity, title: "Live Analytics", id: "0x07", desc: "Real-time attendance ingestion with parent notification dispatch. Configurable late thresholds and automated email alerts." },
-    { icon: Search, title: "Deep Audit", id: "0x08", desc: "Cryptographically signed append-only ledger of every data mutation. Full actor + timestamp + IP traceability." },
+    { icon: Users, title: "Accounts and roles", id: "0x01", desc: "Give directors, staff, students, and parents access to the tools they need." },
+    { icon: Database, title: "School records", id: "0x02", desc: "Manage attendance, grades, timetables, and student information." },
+    { icon: Calendar, title: "Timetable planning", id: "0x03", desc: "Build timetables around teachers, subjects, rooms, and available times." },
+    { icon: Shield, title: "Protected school data", id: "0x04", desc: "Access to school records is limited by account role." },
+    { icon: Network, title: "Separate school data", id: "0x05", desc: "Each school has its own data environment." },
+    { icon: Command, title: "Role dashboards", id: "0x06", desc: "Each role has a dashboard for its daily tasks." },
+    { icon: Activity, title: "Attendance updates", id: "0x07", desc: "Record attendance and send parent alerts based on school settings." },
+    { icon: Search, title: "Activity records", id: "0x08", desc: "See who changed records and when." },
 ];
 
 const logLines = [
-    "[system_log] server_01_initiate...",
-    "[auth] crypt_handshake: success",
-    "[attendance] ingest_vector: class_047",
-    "[vault] hash_check: 4f8s...2x9 [OK]",
-    "[audit] write_record: teacher_id_07",
-    "[system_log] listening_on_port: 443_",
+    "School records",
+    "Class timetables",
+    "Student attendance",
+    "Grades and reports",
+    "Parent messages",
+    "Billing and payments",
 ];
 
 export default function Features() {
@@ -109,7 +109,7 @@ export default function Features() {
                             <div className="space-y-6">
                                 <h2 className="text-3xl font-bold uppercase tracking-tighter text-slate-900 dark:text-white">Cryptographic Transparency</h2>
                                 <p className="text-slate-500 dark:text-zinc-500 text-sm leading-relaxed">
-                                    every action within lucy_os is recorded on a cryptographically verifiable ledger. audits can be performed in real-time without compromising the integrity of the scholar vault.
+                                    LUCY records changes to school data so administrators can review them.
                                 </p>
                                 <div className="space-y-3">
                                     {["audit_integrity", "encryption_coverage", "api_uptime"].map((label, i) => (

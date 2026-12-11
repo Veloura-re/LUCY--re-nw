@@ -35,7 +35,7 @@ export default function TeacherLessonsPage() {
         ]).then(([lessonData, classData]) => {
             setLessons(lessonData.lessons || []);
             setClasses(classData.classes || []);
-        }).catch(() => toast.error("Failed to sync lesson ledger"))
+        }).catch(() => toast.error("Could not load lessons."))
             .finally(() => setLoading(false));
     }, []);
 
@@ -92,7 +92,7 @@ export default function TeacherLessonsPage() {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-zinc-200 dark:border-zinc-900 pb-10">
                 <div>
                     <h1 className="text-4xl md:text-5xl font-medium tracking-tighter text-zinc-900 dark:text-white">
-                        Lesson <span className="text-eduGreen-500 italic">Ledger</span>
+                        Lesson <span className="text-eduGreen-500 italic">history</span>
                     </h1>
                     <p className="text-zinc-600 font-medium uppercase tracking-[0.2em] text-xs mt-3">
                         Faculty teaching log — {lessons.length} entries recorded
@@ -179,7 +179,7 @@ export default function TeacherLessonsPage() {
                         <div className="text-center py-24 border-2 border-dashed border-zinc-200 dark:border-zinc-900 rounded-[3rem]">
                             <FileText className="w-12 h-12 text-zinc-900 dark:text-white mx-auto mb-6" />
                             <div className="text-zinc-700 font-bold uppercase tracking-[0.5em] text-sm">No Entries Found</div>
-                            <p className="text-zinc-800 dark:text-zinc-200 mt-2 text-xs uppercase tracking-widest">Log a lesson to begin populating the ledger.</p>
+                            <p className="text-zinc-800 dark:text-zinc-200 mt-2 text-xs uppercase tracking-widest">Add a lesson to get started.</p>
                             <Button onClick={() => setShowModal(true)} variant="ghost" className="mt-8 text-eduGreen-500 hover:text-eduGreen-400 hover:bg-eduGreen-500/5 font-bold uppercase tracking-widest text-[10px] h-12 px-8 rounded-2xl border border-eduGreen-500/20">
                                 Log First Lesson
                             </Button>

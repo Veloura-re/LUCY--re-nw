@@ -69,9 +69,9 @@ const docSections: DocSection[] = [
             {
                 name: "Homeroom Teacher Handbook",
                 badge: "Section Shepherd",
-                description: "Manage assigned class section, terminal conduct remarks, internal student notes, and parent absence notes.",
+                description: "Manage your class, student notes, and parent absence requests.",
                 howTo: [
-                    "Record terminal conduct and effort remarks on student report cards.",
+                    "Add conduct and effort notes to term reports.",
                     "Review and approve absence excuse permits submitted by parents.",
                     "Maintain confidential internal student notes for behavioral counseling.",
                     "Consolidate section grade totals before principal report printing."
@@ -79,7 +79,7 @@ const docSections: DocSection[] = [
                 link: "/guidelines?role=HOMEROOM"
             },
             {
-                name: "Student / Scholar Handbook",
+                name: "Student handbook",
                 badge: "Learners",
                 description: "Weekly timetable schedule, taking timed digital exams, downloading lesson packs, and The Sanctuary peer chat.",
                 howTo: [
@@ -109,7 +109,7 @@ const docSections: DocSection[] = [
                 howTo: [
                     "Configure academic terms (active vs concluded) at /dashboard/director/marklist.",
                     "Build weekly timetable schedules with automated collision detection at /dashboard/timetable.",
-                    "Enroll new scholars and generate student admission codes and QR badges.",
+                    "Add students and create registration codes and ID cards.",
                     "Lock concluded term marklists to prevent post-deadline grade tampering."
                 ],
                 link: "/guidelines?role=PRINCIPAL"
@@ -117,7 +117,7 @@ const docSections: DocSection[] = [
             {
                 name: "School Owner & Executive Governance",
                 badge: "Ownership",
-                description: "Real-time fee collection telemetry, official bank account setup (CBE, Telebirr), faculty payroll, and license renewal.",
+                description: "Track fee payments, set up school bank accounts, manage payroll, and renew your subscription.",
                 howTo: [
                     "Configure official school bank accounts in /dashboard/finance to route parent settlements directly.",
                     "Set grade-specific fee structures, tuition deadlines, and late payment policies.",
@@ -129,7 +129,7 @@ const docSections: DocSection[] = [
             {
                 name: "SuperAdmin & Infrastructure Handbook",
                 badge: "Platform Ops",
-                description: "Multi-tenant health telemetry, 24-hour server error monitoring, school approvals, and safety escalations.",
+                description: "Review system status, recent errors, school approvals, and safety reports.",
                 howTo: [
                     "Monitor 24-hour server health and grouped error logs at /admin/dashboard.",
                     "Authorize pending school registrations and assign executive owners.",
@@ -157,7 +157,7 @@ const docSections: DocSection[] = [
             },
             {
                 name: "Automated Absence Alerts",
-                description: "Instant notification dispatched to parents when a scholar is marked unexcused absent.",
+                description: "Notify parents when a student is marked absent without an excuse.",
                 howTo: [
                     "When roll call is submitted with an unexcused absence, an SMS/app alert is queued.",
                     "The parent receives the exact period, time, and class where the absence was recorded.",
@@ -201,7 +201,7 @@ const docSections: DocSection[] = [
                 ]
             },
             {
-                name: "Terminal Report Card Generation",
+                name: "Term report cards",
                 description: "One-click compilation of official transcripts with conduct remarks and QR seals.",
                 howTo: [
                     "Ensure subject teachers have entered marks and homeroom teachers have logged conduct remarks.",
@@ -241,14 +241,14 @@ const docSections: DocSection[] = [
     {
         id: "05",
         title: "Finance, Billing & Banking Channels",
-        subtitle: "Institutional fee collection, official bank account setup, and payment gateways.",
+        subtitle: "Set up school bank accounts and collect fees.",
         items: [
             {
                 name: "Configuring Official School Accounts",
                 description: "Ensure parent tuition settlements deposit directly into official school bank accounts.",
                 howTo: [
                     "Navigate to /dashboard/finance as School Owner.",
-                    "Under 'Institutional Banking Channels', add your official account (CBE, Telebirr, Stripe).",
+                    "Under 'School bank accounts', add the account parents should pay.",
                     "Enter the official Account Holder Name and Account Number.",
                     "Save and activate. Parent checkout screens will display these credentials."
                 ]
@@ -267,7 +267,7 @@ const docSections: DocSection[] = [
     {
         id: "06",
         title: "The Sanctuary Peer Support",
-        subtitle: "Anonymous, pseudonymous peer mental health and scholastic resilience space.",
+        subtitle: "A private space for peer support.",
         items: [
             {
                 name: "Student Anonymous Participation",
@@ -297,7 +297,7 @@ const docSections: DocSection[] = [
         items: [
             {
                 name: "Terms of Service",
-                description: "Platform terms governing institutional licensing and user responsibilities.",
+                description: "Terms for using the platform.",
                 howTo: ["Read full legal agreement at /terms."],
                 link: "/terms"
             },
@@ -309,7 +309,7 @@ const docSections: DocSection[] = [
             },
             {
                 name: "Data Processing Agreement (DPA)",
-                description: "Institutional contract defining student data custody and processing boundaries.",
+                description: "Agreement on how student data is handled.",
                 howTo: ["Inspect legal DPA terms at /dpa."],
                 link: "/dpa"
             },

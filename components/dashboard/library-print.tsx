@@ -9,13 +9,13 @@ interface LibraryPrintProps {
 }
 
 export const LibraryPrint = React.forwardRef<HTMLDivElement, LibraryPrintProps>(
-    ({ books, title = "Institutional Library Registry" }, ref) => {
+    ({ books, title = "School library list" }, ref) => {
         return (
             <div ref={ref} className="p-12 bg-white text-black min-h-screen print:p-8">
                 {/* Header */}
                 <div className="flex justify-between items-start border-b-2 border-black pb-8 mb-10">
                     <div>
-                        <h1 className="text-4xl font-bold tracking-tighter uppercase italic">LUCY <span className="text-zinc-600 dark:text-zinc-400 not-italic">Institutional Library</span></h1>
+                        <h1 className="text-4xl font-bold tracking-tighter uppercase italic">LUCY <span className="text-zinc-600 dark:text-zinc-400 not-italic">School library</span></h1>
                         <p className="text-xs font-bold uppercase tracking-[0.3em] mt-2 text-zinc-600 dark:text-zinc-500">{title}</p>
                     </div>
                     <div className="text-right">
@@ -42,7 +42,7 @@ export const LibraryPrint = React.forwardRef<HTMLDivElement, LibraryPrintProps>(
                                 <td className="py-4 px-2 font-bold tracking-tight">{book.isbn || 'N/A'}</td>
                                 <td className="py-4 px-2 font-bold uppercase">
                                     {book.title}
-                                    <div className="text-[8px] font-medium text-zinc-600 dark:text-zinc-400 normal-case tracking-normal">Author: {book.author || 'Institutional'}</div>
+                                    <div className="text-[8px] font-medium text-zinc-600 dark:text-zinc-400 normal-case tracking-normal">Author: {book.author || 'Unknown'}</div>
                                 </td>
                                 <td className="py-4 px-2 text-zinc-600 dark:text-zinc-500 font-medium">{book.subject || '-'}</td>
                                 <td className="py-4 px-2 text-zinc-600 dark:text-zinc-500 font-medium uppercase tracking-widest">{book.category || '-'}</td>
@@ -54,8 +54,8 @@ export const LibraryPrint = React.forwardRef<HTMLDivElement, LibraryPrintProps>(
 
                 {/* Footer */}
                 <div className="mt-20 flex justify-between items-center text-[8px] font-bold text-zinc-700 dark:text-zinc-300 uppercase tracking-[0.4em]">
-                    <span>LUCY System Protocol :: Library Export</span>
-                    <span>Institutional Verification Required</span>
+                    <span>LUCY library export</span>
+                    <span>School verification required</span>
                 </div>
             </div>
         );

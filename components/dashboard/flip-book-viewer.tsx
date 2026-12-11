@@ -71,7 +71,7 @@ export function FlipBookViewer({ isOpen, onClose, book }: FlipBookViewerProps) {
                         </div>
                         <div>
                             <h2 className="text-lg font-medium text-zinc-900 dark:text-white truncate max-w-md">{book.title}</h2>
-                            <p className="text-[10px] font-medium text-zinc-600 dark:text-zinc-400 uppercase tracking-widest">{book.author || "Institutional Material"}</p>
+                            <p className="text-[10px] font-medium text-zinc-600 dark:text-zinc-400 uppercase tracking-widest">{book.author || "School material"}</p>
                         </div>
                     </div>
 

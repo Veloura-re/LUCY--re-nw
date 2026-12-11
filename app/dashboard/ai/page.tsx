@@ -43,7 +43,7 @@ export default function SmartPage() {
                 <div>
                     <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-eduGreen-950/30 border border-eduGreen-500/20 text-[10px] font-medium text-eduGreen-400 uppercase tracking-[0.3em] mb-4 backdrop-blur-md">
                         <Sparkles className="w-3 h-3 animate-pulse" />
-                        <span>Institutional Smart Link</span>
+                        <span>School AI assistant</span>
                     </div>
                     <h1 className="text-2xl md:text-4xl font-medium text-zinc-900 dark:text-white tracking-tighter uppercase italic">
                         Smart <span className="text-eduGreen-500 not-italic">Interface</span>
@@ -88,7 +88,7 @@ export default function SmartPage() {
                         transition={{ delay: 0.5, duration: 0.8 }}
                         className="text-zinc-600 dark:text-zinc-500 font-medium text-xs md:text-sm uppercase tracking-[0.3em] max-w-lg leading-relaxed"
                     >
-                        The next generation of institutional AI is currently undergoing safety alignment and cognitive calibration. 
+                        The AI assistant is being prepared. It is not available yet.
                     </motion.p>
                     
                     <motion.div 

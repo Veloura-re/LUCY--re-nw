@@ -3,7 +3,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: 'LUCY OS // 4xctrl Admin Portal',
-  description: 'Isolated Administrative Control Center for LUCY OS Platform Governance',
+  description: 'LUCY OS administration',
   robots: {
     index: false,
     follow: false,

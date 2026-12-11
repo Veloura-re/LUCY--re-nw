@@ -144,7 +144,7 @@ function StudentGradesContent() {
                                                         <Zap className="w-3 h-3 text-eduGreen-500" /> Improvement Insight
                                                     </div>
                                                     <p className="text-xs text-zinc-700 dark:text-zinc-300 font-medium italic">
-                                                        {grading?.feedback || "System validated your response according to institutional criteria."}
+                                                        {grading?.feedback || "Your answer was graded using the school criteria."}
                                                     </p>
                                                 </div>
                                             </div>
@@ -167,7 +167,7 @@ function StudentGradesContent() {
 
     if (loading) return (
         <div className="min-h-[60vh] flex items-center justify-center">
-            <SpringingLoader message="Accessing Academic System..." />
+            <SpringingLoader message="Loading grades" />
         </div>
     );
 
@@ -179,7 +179,7 @@ function StudentGradesContent() {
                     <div className="flex items-center gap-3 mt-2">
                         <div className="h-0.5 w-12 bg-eduGreen-500" />
                         <p className="text-zinc-600 dark:text-zinc-500 font-medium uppercase tracking-[0.2em] text-xs">
-                            {studentName ? `Viewing ${studentName}'s Performance` : "Performance Intelligence Center"}
+                            {studentName ? `Viewing ${studentName}'s Performance` : "Your grades"}
                         </p>
                     </div>
                 </div>
@@ -264,7 +264,7 @@ function StudentGradesContent() {
 
             {subjects.length === 0 && (
                 <div className="text-center py-20 border-2 border-dashed border-zinc-200 dark:border-zinc-900 rounded-[3rem]">
-                    <div className="text-zinc-700 font-medium uppercase tracking-[0.5em] text-sm italic">Terminal Data Vacancy</div>
+                    <div className="text-zinc-700 font-medium uppercase tracking-[0.5em] text-sm italic">No grades yet</div>
                     <p className="text-zinc-800 dark:text-zinc-200 mt-2 text-xs font-medium uppercase tracking-widest">No academic signatures detected in the system.</p>
                 </div>
             )}
@@ -289,7 +289,7 @@ export default function StudentGradesPage() {
     return (
         <Suspense fallback={
             <div className="min-h-[60vh] flex items-center justify-center">
-                <SpringingLoader message="Syncing with System..." />
+                <SpringingLoader message="Loading grades" />
             </div>
         }>
             <StudentGradesContent />

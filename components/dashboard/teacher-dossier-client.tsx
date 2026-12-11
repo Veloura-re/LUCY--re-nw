@@ -39,7 +39,7 @@ export default function TeacherDossierClient({ teacher, initialRemarks }: { teac
 
             if (res.ok) {
                 const data: any = await res.json();
-                toast.success("Dossier Entry Synthesized");
+                toast.success("Note saved");
                 setContent("");
                 setRating(5);
                 setRemarkType('REVIEW');
@@ -72,7 +72,7 @@ export default function TeacherDossierClient({ teacher, initialRemarks }: { teac
                 variant="ghost"
                 className="text-zinc-600 hover:text-zinc-900 dark:hover:text-white font-black uppercase tracking-widest text-[10px] gap-2"
             >
-                <ArrowLeft className="w-4 h-4" /> Return to Registry
+                <ArrowLeft className="w-4 h-4" /> Back to list
             </Button>
 
             {/* Profile Header */}
@@ -141,11 +141,11 @@ export default function TeacherDossierClient({ teacher, initialRemarks }: { teac
 
                 {/* Timeline Section */}
                 <div className="md:col-span-2 space-y-6">
-                    <h2 className="text-xl font-medium text-zinc-900 dark:text-white tracking-tight px-2">Dossier Timeline</h2>
+                    <h2 className="text-xl font-medium text-zinc-900 dark:text-white tracking-tight px-2">Notes</h2>
                     <div className="space-y-4">
                         {remarks.length === 0 ? (
                             <div className="p-12 text-center rounded-3xl border border-dashed border-zinc-300 dark:border-zinc-800 bg-white/20 dark:bg-zinc-950/20">
-                                <p className="text-xs text-zinc-600 dark:text-zinc-500 font-mono">No entries found in registry.</p>
+                                <p className="text-xs text-zinc-600 dark:text-zinc-500 font-mono">No notes have been added yet.</p>
                             </div>
                         ) : (
                             remarks.map((remark) => (

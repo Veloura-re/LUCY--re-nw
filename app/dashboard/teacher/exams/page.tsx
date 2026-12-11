@@ -223,7 +223,7 @@ function ExamsPageContent() {
                     <h1 className="text-5xl font-medium tracking-tighter text-zinc-900 dark:text-white uppercase italic">
                         Academic <span className="text-eduGreen-500 not-italic">Progress</span>
                     </h1>
-                    <p className="text-zinc-600 font-medium uppercase tracking-[0.2em] text-[10px] mt-3">Institutional Examination & Assessment Terminal</p>
+                    <p className="text-zinc-600 font-medium uppercase tracking-[0.2em] text-[10px] mt-3">Create exams and review results</p>
                 </div>
                 <div className="flex items-center gap-4">
                     <Link href="/dashboard/teacher/exams/create?mode=ai" passHref>
@@ -265,15 +265,15 @@ function ExamsPageContent() {
                     </div>
 
                     <TabsList className="bg-white dark:bg-zinc-950 p-1.5 rounded-2xl border border-zinc-200 dark:border-zinc-900 shadow-2xl">
-                        <TabsTrigger value="registry">Exam Registry</TabsTrigger>
-                        <TabsTrigger value="dossier">Class Dossier</TabsTrigger>
+                        <TabsTrigger value="registry">Exams</TabsTrigger>
+                        <TabsTrigger value="dossier">Class grades</TabsTrigger>
                     </TabsList>
                 </div>
 
                 <TabsContent value="registry" className="space-y-8">
                     {registryLoading ? (
                         <div className="py-20 flex justify-center items-center scale-90">
-                            <SpringingLoader message="Retrieving Exam Registry" />
+                            <SpringingLoader message="Loading exams" />
                         </div>
                     ) : (
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -321,7 +321,7 @@ function ExamsPageContent() {
                                         </div>
                                         <div className="flex items-center gap-3 text-zinc-600 dark:text-zinc-500 font-medium text-[10px] uppercase tracking-[0.2em]">
                                             <BarChart className="w-4 h-4 text-zinc-800 dark:text-zinc-200" />
-                                            Max Quantum: {exam.totalMarks || exam.config?.maxScore || 100}
+                                            Maximum score: {exam.totalMarks || exam.config?.maxScore || 100}
                                         </div>
                                     </div>
 
@@ -336,7 +336,7 @@ function ExamsPageContent() {
                                         </Link>
                                         <Link href={`/dashboard/teacher/gradebook/${exam.id}`} passHref>
                                             <Button className="w-full h-14 bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 text-zinc-900 dark:text-white font-medium text-[10px] uppercase tracking-widest hover:bg-zinc-300 dark:hover:bg-zinc-800 transition-all rounded-2xl group-hover:border-eduGreen-900/20 group-hover:bg-white dark:bg-zinc-950">
-                                                Registry Hub <Brain className="ml-2 w-3.5 h-3.5 text-eduGreen-500" />
+                                                Exam details <Brain className="ml-2 w-3.5 h-3.5 text-eduGreen-500" />
                                             </Button>
                                         </Link>
                                     </div>
@@ -349,7 +349,7 @@ function ExamsPageContent() {
                                 <div className="p-6 bg-white dark:bg-zinc-950 rounded-full border border-zinc-200 dark:border-zinc-900 opacity-20">
                                     <FileText className="w-12 h-12" />
                                 </div>
-                                <p className="font-medium uppercase tracking-[0.4em] text-xs italic">No Institutional Assessments Harvested</p>
+                                <p className="font-medium uppercase tracking-wider text-xs italic">No assessments yet</p>
                             </div>
                         )}
                     </div>
@@ -416,14 +416,14 @@ function ExamsPageContent() {
                     {/* Loader */}
                     {dossierLoading ? (
                         <div className="py-20 flex justify-center items-center scale-90">
-                            <SpringingLoader message="Synthesizing Class Dossier" />
+                            <SpringingLoader message="Loading class details" />
                         </div>
                     ) : dossierStudents.length === 0 ? (
                         <div className="py-32 rounded-[2.5rem] border-4 border-dashed border-zinc-200 dark:border-zinc-900/50 flex flex-col items-center justify-center text-zinc-800 dark:text-zinc-200 gap-6">
                             <div className="p-6 bg-white dark:bg-zinc-950 rounded-full border border-zinc-200 dark:border-zinc-900 opacity-20">
                                 <FileText className="w-12 h-12" />
                             </div>
-                            <p className="font-medium uppercase tracking-[0.4em] text-xs italic">No Enrolled Students Harvested</p>
+                            <p className="font-medium uppercase tracking-[0.4em] text-xs italic">No students found in this class</p>
                         </div>
                     ) : sortedSubjectExams.length === 0 ? (
                         <div className="py-32 rounded-[2.5rem] border-4 border-dashed border-zinc-200 dark:border-zinc-900/50 flex flex-col items-center justify-center text-zinc-800 dark:text-zinc-200 gap-6">
@@ -568,14 +568,14 @@ function ExamsPageContent() {
                                 <DialogTitle className="text-3xl font-medium text-zinc-900 dark:text-white tracking-tighter uppercase italic">
                                     New <span className="text-eduGreen-500 not-italic">Assessment</span>
                                 </DialogTitle>
-                                <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-zinc-600 mt-1">Establishing academic measuring protocol</p>
+                                <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-zinc-600 mt-1">Setting up the assessment</p>
                             </div>
                         </div>
                     </DialogHeader>
 
                     {createLoading ? (
                         <div className="py-20 flex justify-center items-center scale-90">
-                            <SpringingLoader message="Initializing Assessment System" />
+                            <SpringingLoader message="Loading exam tools" />
                         </div>
                     ) : (
                         <form onSubmit={handleCreateExam} className="p-12 space-y-10">
@@ -663,7 +663,7 @@ function ExamsPageContent() {
                                     onClick={() => setIsCreating(false)}
                                     className="h-16 flex-1 border border-zinc-200 dark:border-zinc-900 text-zinc-600 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-200 dark:hover:bg-zinc-900 rounded-2xl font-medium text-[10px] uppercase tracking-[0.2em] transition-all"
                                 >
-                                    Abort Protocol
+                                    Cancel
                                 </Button>
                                 <Button
                                     type="submit"
@@ -685,7 +685,7 @@ export default function ExamsPage() {
     return (
         <Suspense fallback={
             <div className="max-w-5xl mx-auto py-40 flex flex-col items-center justify-center scale-90">
-                <SpringingLoader message="Initializing Assessment System" />
+                <SpringingLoader message="Loading exam tools" />
             </div>
         }>
             <ExamsPageContent />

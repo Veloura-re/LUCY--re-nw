@@ -111,7 +111,7 @@ export function SuperadminDashboardClient({ initialAdmins, metrics }: Superadmin
                         Total Schools
                     </span>
                     <div className="text-2xl font-bold font-mono text-zinc-100">{metrics.schoolsCount}</div>
-                    <span className="text-[11px] text-zinc-500 mt-1 block">Active platform tenants</span>
+                    <span className="text-[11px] text-zinc-500 mt-1 block">Schools on the platform</span>
                 </div>
 
                 <div className="bg-zinc-950 border border-zinc-800/80 rounded-xl p-5">
@@ -119,7 +119,7 @@ export function SuperadminDashboardClient({ initialAdmins, metrics }: Superadmin
                         Total Students
                     </span>
                     <div className="text-2xl font-bold font-mono text-zinc-100">{metrics.studentsCount}</div>
-                    <span className="text-[11px] text-zinc-500 mt-1 block">Enrolled scholars</span>
+                    <span className="text-[11px] text-zinc-500 mt-1 block">Enrolled students</span>
                 </div>
 
                 <div className="bg-zinc-950 border border-zinc-800/80 rounded-xl p-5">
@@ -127,12 +127,12 @@ export function SuperadminDashboardClient({ initialAdmins, metrics }: Superadmin
                         Faculty & Staff
                     </span>
                     <div className="text-2xl font-bold font-mono text-zinc-100">{metrics.teachersCount}</div>
-                    <span className="text-[11px] text-zinc-500 mt-1 block">Teachers and homerooms</span>
+                    <span className="text-[11px] text-zinc-500 mt-1 block">Teachers and homeroom staff</span>
                 </div>
 
                 <div className="bg-zinc-950 border border-zinc-800/80 rounded-xl p-5">
                     <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider block mb-1">
-                        Audit Ledger Events
+                        Admin activity
                     </span>
                     <div className="text-2xl font-bold font-mono text-amber-400">{metrics.totalAuditCount}</div>
                     <span className="text-[11px] text-zinc-500 mt-1 block">Recorded operations</span>
@@ -145,10 +145,10 @@ export function SuperadminDashboardClient({ initialAdmins, metrics }: Superadmin
                     <div>
                         <h2 className="text-sm font-bold font-mono text-zinc-100 flex items-center gap-2">
                             <Crown className="w-4 h-4 text-amber-400" />
-                            ADMINISTRATOR ROSTER & ROLE CLEARANCE
+                            Administrators and roles
                         </h2>
                         <span className="text-[11px] font-mono text-zinc-500">
-                            Strict Invariant: Exactly one superadmin exists.
+                            Only one superadmin account is allowed.
                         </span>
                     </div>
 
@@ -280,7 +280,7 @@ export function SuperadminDashboardClient({ initialAdmins, metrics }: Superadmin
                                 >
                                     <option value={AdminRole.FINANCE}>FINANCE (Revenue, Payroll, Fees, Gateways)</option>
                                     <option value={AdminRole.SECURITY}>SECURITY (Auth Logs, Sessions, Clearance)</option>
-                                    <option value={AdminRole.DEVELOPER}>DEVELOPER (Telemetry, Error Logs, Health)</option>
+                                    <option value={AdminRole.DEVELOPER}>DEVELOPER (System logs and errors)</option>
                                     <option value={AdminRole.SUPPORT}>SUPPORT (School Directory, Read-Only)</option>
                                 </select>
                             </div>

@@ -172,7 +172,7 @@ export default function TimetableManagementPage() {
             if (res.ok) {
                 setAlertConfig({
                     title: "Structure Sealed",
-                    message: "The institutional day sequence has been successfully synchronized and archived.",
+                    message: "Timetable saved.",
                     isOpen: true,
                     variant: "success"
                 });
@@ -180,7 +180,7 @@ export default function TimetableManagementPage() {
         } catch (e) {
             setAlertConfig({
                 title: "System Fault",
-                message: "Failed to synchronize period data with core infrastructure.",
+                message: "Could not save timetable periods.",
                 isOpen: true,
                 variant: "error"
             });
@@ -219,7 +219,7 @@ export default function TimetableManagementPage() {
             } else {
                 setAlertConfig({
                     title: "Conflict Detected",
-                    message: result.error || "A spatial-temporal overlap was detected in the faculty schedule.",
+                    message: result.error || "This teacher has another class at the same time.",
                     isOpen: true,
                     variant: "error"
                 });
@@ -240,8 +240,8 @@ export default function TimetableManagementPage() {
             if (res.ok) fetchTimetable(selectedClassId);
         } catch (e) {
             setAlertConfig({
-                title: "Decommission Failed",
-                message: "Unable to purge the selected timetable slot from active registry.",
+                title: "Delete Failed",
+                message: "Could not delete this timetable slot.",
                 isOpen: true,
                 variant: "error"
             });
@@ -284,7 +284,7 @@ export default function TimetableManagementPage() {
         }
     };
 
-    if (loading) return <div className="p-12 text-zinc-600 dark:text-zinc-500 font-medium uppercase tracking-widest animate-pulse">Synchronizing Clockwork...</div>;
+    if (loading) return <div className="p-12 text-zinc-600 dark:text-zinc-500 font-medium uppercase tracking-widest animate-pulse">Loading timetable…</div>;
 
     return (
         <div className="max-w-5xl mx-auto space-y-12 animate-in fade-in duration-300 relative z-10">
@@ -294,7 +294,7 @@ export default function TimetableManagementPage() {
                     <h1 className="text-5xl font-medium tracking-tighter text-zinc-900 dark:text-white">
                         Academic <span className="text-eduGreen-500 italic">Clockwork</span>
                     </h1>
-                    <p className="text-zinc-600 font-medium uppercase tracking-[0.2em] text-xs mt-3">Institutional Period & Day Structure Authority</p>
+                    <p className="text-zinc-600 font-medium uppercase tracking-[0.2em] text-xs mt-3">School timetable</p>
                 </div>
                 <div className="flex items-center gap-4">
                     <Button
@@ -318,7 +318,7 @@ export default function TimetableManagementPage() {
                     <Card className="p-8 bg-white/40 dark:bg-zinc-950/40 backdrop-blur-md border-zinc-200 dark:border-zinc-900/50 rounded-[2.5rem] relative z-20">
                         <div className="flex flex-col md:flex-row items-end gap-6">
                             <div className="space-y-3 w-72">
-                                <label className="text-[10px] font-medium uppercase tracking-[0.2em] text-zinc-600 ml-1">Class Cohort</label>
+                                <label className="text-[10px] font-medium uppercase tracking-[0.2em] text-zinc-600 ml-1">Class</label>
                                 <Select value={selectedClassId} onValueChange={setSelectedClassId}>
                                     <SelectTrigger className="h-14 bg-zinc-200 dark:bg-zinc-950/50 border-2 border-zinc-200 dark:border-zinc-900 rounded-xl text-zinc-900 dark:text-white font-medium">
                                         <SelectValue placeholder="Select Class" />
@@ -418,9 +418,9 @@ export default function TimetableManagementPage() {
                         <div>
                             <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-600">Official Class Schedule</span>
                             <h2 className="text-2xl font-black uppercase tracking-tight">
-                                {classes.find(c => c.id === selectedClassId)?.name || 'Class Cohort'} ({classes.find(c => c.id === selectedClassId)?.gradeName || 'Grade'})
+                                {classes.find(c => c.id === selectedClassId)?.name || 'Class'} ({classes.find(c => c.id === selectedClassId)?.gradeName || 'Grade'})
                             </h2>
-                            <p className="text-xs text-zinc-600 mt-0.5">LUCY Centralized Institutional Timetable</p>
+                            <p className="text-xs text-zinc-600 mt-0.5">School timetable</p>
                         </div>
                         <div className="text-right">
                             <span className="text-xs font-mono font-bold uppercase">{new Date().toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}</span>

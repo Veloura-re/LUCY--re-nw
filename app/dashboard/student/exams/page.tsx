@@ -30,7 +30,7 @@ export default function StudentExamsPage() {
         fetchExams();
     }, []);
 
-    if (loading) return <SpringingLoader message="Retrieving Assessment Protocols" />;
+    if (loading) return <SpringingLoader message="Loading exams" />;
 
     return (
         <div className="space-y-8 max-w-5xl mx-auto animate-in fade-in duration-300">

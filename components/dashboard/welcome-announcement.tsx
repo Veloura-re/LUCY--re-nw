@@ -143,9 +143,9 @@ export function WelcomeAnnouncement() {
                   </p>
                 </div>
                 <div className="p-4 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-white/[0.01]">
-                  <div className="text-sky-600 dark:text-sky-400 font-bold mb-1">wants access ledger</div>
+                  <div className="text-sky-600 dark:text-sky-400 font-bold mb-1">access requests</div>
                   <p className="text-[10px] text-slate-500 dark:text-zinc-400 leading-relaxed">
-                    public contact messages route to our new db wants-access ledger, viewable inside the admin panel.
+                    Contact messages appear in the admin panel.
                   </p>
                 </div>
                 <div className="p-4 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-white/[0.01]">
@@ -161,9 +161,9 @@ export function WelcomeAnnouncement() {
                   </p>
                 </div>
                 <div className="p-4 rounded-xl border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-white/[0.01]">
-                  <div className="text-teal-600 dark:text-teal-400 font-bold mb-1">institutional ledger</div>
+                  <div className="text-teal-600 dark:text-teal-400 font-bold mb-1">school records</div>
                   <p className="text-[10px] text-slate-500 dark:text-zinc-400 leading-relaxed">
-                    superadmins can create, activate, or suspend entire school environments under supreme ledger rules.
+                    Superadmins can create, activate, or suspend schools.
                   </p>
                 </div>
               </div>

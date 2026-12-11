@@ -18,7 +18,7 @@ async function handlePOST(req: Request) {
         if (allFees.length === 0) {
             return NextResponse.json({
                 success: false,
-                message: "No fee structures found. Please create at least one fee protocol first.",
+                message: "Set up at least one fee before updating student invoices.",
                 syncedCount: 0
             }, { status: 400 });
         }
@@ -124,7 +124,7 @@ async function handlePOST(req: Request) {
 
         return NextResponse.json({
             success: true,
-            message: `Successfully synchronized fee architecture with student ledgers. Created ${createdInvoicesCount} invoices, updated ${updatedInvoicesCount}.`,
+            message: `Student invoices updated: ${createdInvoicesCount} created, ${updatedInvoicesCount} updated.`,
             createdInvoicesCount,
             updatedInvoicesCount,
             totalStudents: students.length

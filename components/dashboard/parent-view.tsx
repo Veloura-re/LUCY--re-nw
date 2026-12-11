@@ -186,7 +186,7 @@ export function ParentView({ user, childrenData }: { user: any, childrenData: an
             {/* Loading State */}
             {loadingStudents ? (
                 <div className="min-h-[60vh] flex flex-col items-center justify-center">
-                    <SpringingLoader message="Synchronizing Family Terminal" />
+                    <SpringingLoader message="Loading parent dashboard" />
                 </div>
             ) : isAdding ? (
                 <div className="max-w-2xl mx-auto py-6 sm:py-12">
@@ -223,8 +223,8 @@ export function ParentView({ user, childrenData }: { user: any, childrenData: an
                                     <div className="w-14 h-14 sm:w-20 sm:h-20 bg-eduGreen-950/30 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6 border border-eduGreen-900/50">
                                         <CheckCircle2 className="w-7 h-7 sm:w-10 sm:h-10 text-eduGreen-500" />
                                     </div>
-                                    <h3 className="text-lg sm:text-2xl font-medium text-zinc-900 dark:text-white uppercase tracking-tight">Protocol Established</h3>
-                                    <p className="text-zinc-600 font-medium uppercase tracking-[0.2em] text-[8px] sm:text-[10px] mt-2 sm:mt-3">Synchronizing family dashboard...</p>
+                                    <h3 className="text-lg sm:text-2xl font-medium text-zinc-900 dark:text-white uppercase tracking-tight">Account linked</h3>
+                                    <p className="text-zinc-600 font-medium uppercase tracking-[0.2em] text-[8px] sm:text-[10px] mt-2 sm:mt-3">Loading family dashboard…</p>
                                 </div>
                             ) : (status === 'CONFIRMING' || status === 'LINKING') && foundStudent ? (
                                 <div className="bg-zinc-100/20 dark:bg-zinc-900/20 rounded-xl sm:rounded-[2rem] p-4 sm:p-8 border border-zinc-200 dark:border-zinc-900 animate-in fade-in slide-in-from-bottom-8">
@@ -243,7 +243,7 @@ export function ParentView({ user, childrenData }: { user: any, childrenData: an
                                                 <SchoolIcon className="h-5 w-5 sm:h-7 sm:w-7 text-zinc-600 dark:text-zinc-500" />
                                             </div>
                                             <div>
-                                                <p className="text-[8px] sm:text-[9px] font-medium text-zinc-700 uppercase tracking-widest">Institutional Context</p>
+                                                <p className="text-[8px] sm:text-[9px] font-medium text-zinc-700 uppercase tracking-widest">School details</p>
                                                 <p className="text-base sm:text-xl font-medium text-zinc-900 dark:text-white tracking-tight">{foundStudent.schoolName} • Grade {foundStudent.gradeLevel}</p>
                                             </div>
                                         </div>
@@ -268,7 +268,7 @@ export function ParentView({ user, childrenData }: { user: any, childrenData: an
                                             className="flex-1 h-10 sm:h-16 bg-eduGreen-600 hover:bg-eduGreen-500 text-white rounded-xl sm:rounded-2xl font-medium text-[9px] sm:text-[10px] uppercase tracking-[0.2em]"
                                             disabled={status === 'LINKING'}
                                         >
-                                            {status === 'LINKING' ? <Loader2 className="w-4 h-4 sm:w-5 sm:h-5 animate-spin" /> : "Accept Protocol"}
+                                            {status === 'LINKING' ? <Loader2 className="w-4 h-4 sm:w-5 sm:h-5 animate-spin" /> : "Accept invitation"}
                                         </Button>
                                     </div>
                                 </div>

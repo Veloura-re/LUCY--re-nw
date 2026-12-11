@@ -49,7 +49,7 @@ export default function ParentAuthorizationsPage() {
             setAuthorizations(authData.authorizations || []);
             setUser(userData.user);
         } catch (error) {
-            toast.error("Failed to sync authorization ledger");
+            toast.error("Could not load requests.");
         } finally {
             setLoading(false);
         }
@@ -84,10 +84,10 @@ export default function ParentAuthorizationsPage() {
                         <span className="text-[10px] font-medium text-eduGreen-500 uppercase tracking-[0.5em]">Family Link System: Online</span>
                     </div>
                     <h1 className="text-6xl font-black tracking-tighter text-zinc-900 dark:text-white uppercase italic leading-none">
-                        ABSENCE <span className="text-eduGreen-500">MATRIX</span>
+                        ABSENCE <span className="text-eduGreen-500">REQUESTS</span>
                     </h1>
                     <p className="text-zinc-600 font-medium uppercase tracking-[0.3em] text-[10px] mt-4 flex items-center gap-3">
-                        <ShieldCheck className="w-4 h-4" /> Verified Leave Management & Institutional Permits
+                        <ShieldCheck className="w-4 h-4" /> Track absence requests
                     </p>
                 </div>
 
@@ -171,7 +171,7 @@ export default function ParentAuthorizationsPage() {
                                                                 "px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/5 text-[9px]",
                                                                 auth.requestorId === user?.id ? "text-eduGreen-500" : "text-amber-600 dark:text-amber-500"
                                                             )}>
-                                                                {auth.requestorId === user?.id ? "Parent Synchronized" : "Student Requested"}
+                                                                {auth.requestorId === user?.id ? "Parent requested" : "Student Requested"}
                                                             </span>
                                                         </div>
                                                     </div>
@@ -184,7 +184,7 @@ export default function ParentAuthorizationsPage() {
                                             </div>
 
                                             <div className="text-right hidden lg:block">
-                                                <p className="text-[8px] font-bold text-zinc-700 uppercase tracking-[0.4em] mb-2">Protocol Key</p>
+                                                <p className="text-[8px] font-bold text-zinc-700 uppercase tracking-[0.4em] mb-2">Request ID</p>
                                                 <p className="text-[11px] font-mono text-zinc-600 dark:text-zinc-500">{auth.id.split('-')[0].toUpperCase()}</p>
                                                 <div className="mt-4 flex items-center justify-end gap-2 text-[9px] font-bold text-zinc-800 dark:text-zinc-200 uppercase tracking-widest">
                                                     <div className="w-1.5 h-1.5 rounded-full bg-zinc-200 dark:bg-zinc-800" />
@@ -213,14 +213,14 @@ export default function ParentAuthorizationsPage() {
                                 <div className="absolute inset-0 bg-eduGreen-500/20 blur-[40px] rounded-full animate-pulse" />
                                 <FileText className="w-20 h-20 text-zinc-800 dark:text-zinc-200 mx-auto relative z-10" />
                             </div>
-                            <div className="text-zinc-600 font-black uppercase tracking-[0.8em] text-xl italic ml-4">LEDGER VACANCY</div>
-                            <p className="text-zinc-800 dark:text-zinc-200 mt-6 text-[10px] font-bold uppercase tracking-[0.4em]">No active absence permits recorded in the family system.</p>
+                            <div className="text-zinc-600 font-black uppercase tracking-wider text-xl italic ml-4">No absence requests</div>
+                            <p className="text-zinc-800 dark:text-zinc-200 mt-6 text-[10px] font-bold uppercase tracking-[0.4em]">Absence requests for your child will appear here.</p>
                             <Button
                                 onClick={() => setShowModal(true)}
                                 variant="ghost"
                                 className="mt-12 text-eduGreen-600 dark:text-eduGreen-400 hover:text-eduGreen-700 dark:hover:text-eduGreen-300 bg-eduGreen-500/10 hover:bg-eduGreen-500/20 font-black uppercase tracking-[0.4em] text-[10px] h-14 px-10 rounded-2xl border border-eduGreen-500/30"
                             >
-                                Initiate Primary Request
+                                Request an absence
                             </Button>
                         </motion.div>
                     )}

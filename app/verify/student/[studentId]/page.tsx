@@ -37,7 +37,7 @@ export default function StudentVerificationPage() {
             if (!res.ok) {
                 if (res.status === 404) {
                     setIsTimeout(false);
-                    setError("Identity credentials could not be verified in the institutional ledger.");
+                    setError("We couldn't verify this student ID.");
                     return;
                 }
 
@@ -47,7 +47,7 @@ export default function StudentVerificationPage() {
                 }
 
                 setIsTimeout(true);
-                setError("Connection timed out while querying the ledger.");
+                setError("The request took too long. Please try again.");
                 return;
             }
 
@@ -74,7 +74,7 @@ export default function StudentVerificationPage() {
         if (studentId) fetchData(0);
     }, [studentId]);
 
-    if (loading) return <div className="min-h-screen flex items-center justify-center bg-white dark:bg-black"><SpringingLoader message="Authenticating Identity Credentials" /></div>;
+    if (loading) return <div className="min-h-screen flex items-center justify-center bg-white dark:bg-black"><SpringingLoader message="Checking student identity" /></div>;
 
     if (isTimeout) {
         return (

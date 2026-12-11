@@ -1,30 +1,23 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useState, Suspense } from "react";
 import { createClient } from "@/utils/supabase/client";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Mail, Lock, ShieldCheck, ArrowRight, Loader2, AlertCircle, Shield, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Loader2, AlertCircle, CheckCircle2, Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
 import { Logo } from "@/components/ui/logo";
-import { motion } from "framer-motion";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { Turnstile } from '@marsidev/react-turnstile';
 import posthog from 'posthog-js';
-import { InteractiveParticleSimulation } from "@/components/public/animations";
 
-function TiltCard({ children, className }: { children: React.ReactNode; className?: string }) {
+function GoogleLogo() {
     return (
-        <motion.div
-            whileHover={{ rotateX: 5, rotateY: -5 }}
-            transition={{ type: "spring", stiffness: 150, damping: 20 }}
-            style={{ transformStyle: "preserve-3d", perspective: "1000px" }}
-            className={className}
-        >
-            {children}
-        </motion.div>
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z" />
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z" />
+            <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z" />
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z" />
+        </svg>
     );
 }
 
@@ -38,6 +31,7 @@ function LoginContent() {
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [showPassword, setShowPassword] = useState(false);
     const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
     const [isLoading, setIsLoading] = useState(false);
     const [agreedToTerms, setAgreedToTerms] = useState(false);
@@ -72,7 +66,7 @@ function LoginContent() {
             }
 
             if (!res.ok || !data.userId) {
-                setError(data.error || "Authentication failed");
+                setError(data.error || "Could not sign in. Check your details and try again.");
                 setIsLoading(false);
                 return;
             }
@@ -82,7 +76,7 @@ function LoginContent() {
                 posthog.capture('user_logged_in');
             }
         } catch (e: any) {
-            setError("Internal Server Error");
+            setError("Could not sign in right now. Please try again.");
             setIsLoading(false);
             return;
         }
@@ -106,144 +100,84 @@ function LoginContent() {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-zinc-950 p-4 font-sans text-slate-900 dark:text-white relative overflow-hidden transition-colors duration-300">
-            <InteractiveParticleSimulation count={110} interactive={true} burstOnLoad={true} fullScreen={true} connectionDistance={145} showTriangles={true} />
+        <div className="min-h-dvh bg-white text-zinc-950 dark:bg-[#09090b] dark:text-white font-sans flex flex-col">
+            <header className="w-full max-w-md mx-auto flex items-center justify-between px-5 pt-6 sm:pt-10">
+                <Link href="/" className="flex items-center gap-2.5 font-bold text-lg tracking-tight" aria-label="LUCY home">
+                    <Logo className="h-9 w-9" />
+                    <span>LUCY</span>
+                </Link>
+                <div className="flex items-center gap-3">
+                    <Link href="/register" className="text-xs font-semibold text-zinc-600 hover:text-emerald-700 dark:text-zinc-300 dark:hover:text-emerald-400 transition-colors">Create account</Link>
+                    <ThemeToggle />
+                </div>
+            </header>
 
-            {/* Top Right Controls */}
-            <div className="absolute top-6 right-6 z-50">
-                <ThemeToggle />
-            </div>
+            <main className="w-full max-w-md mx-auto flex-1 px-5 pt-20 pb-12 sm:pt-28">
+                <div className="mb-9">
+                    <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">Welcome back</h1>
+                    <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">Sign in to access your workspace.</p>
+                </div>
 
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-emerald-500/10 dark:bg-eduGreen-500/20 blur-[120px] rounded-full" />
-                <div className="absolute -bottom-[20%] left-[20%] w-[50%] h-[50%] rounded-full bg-emerald-500/10 blur-[120px]" />
-            </div>
+                {resetParam === 'success' && (
+                    <div className="mb-5 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
+                        <CheckCircle2 className="h-4 w-4 shrink-0" /> Password updated. Sign in with your new credentials.
+                    </div>
+                )}
+                {registeredParam && (
+                    <div className="mb-5 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
+                        <CheckCircle2 className="h-4 w-4 shrink-0" /> Account created. Sign in to continue.
+                    </div>
+                )}
 
-            <TiltCard className="w-full max-w-md">
-                <Card className="w-full max-w-md bg-white/90 dark:bg-zinc-900/90 border-slate-200 dark:border-zinc-800 shadow-xl dark:shadow-2xl relative z-10 overflow-hidden backdrop-blur-xl rounded-2xl sm:rounded-3xl">
-                    <CardHeader className="space-y-1.5 items-center text-center pb-2 pt-6 sm:pt-8 px-4 sm:px-6">
-                        <div className="mx-auto flex justify-center mb-3 sm:mb-4">
-                            <Logo className="w-12 h-12 sm:w-16 sm:h-16" />
+                <form onSubmit={handleLogin} className="space-y-5">
+                    <div>
+                        <label htmlFor="login-email" className="mb-2 block text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">Email address</label>
+                        <input id="login-email" type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@school.edu" className="h-14 w-full rounded-2xl border border-zinc-200 bg-zinc-100 px-4 text-sm text-zinc-950 placeholder:text-zinc-400 outline-none transition-colors focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white" />
+                    </div>
+                    <div>
+                        <div className="mb-2 flex items-center justify-between">
+                            <label htmlFor="login-password" className="text-xs font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">Password</label>
+                            <Link href="/forgot-password" className="text-xs font-semibold text-emerald-700 hover:underline dark:text-emerald-400">Forgot?</Link>
                         </div>
-                        <CardTitle className="text-xl sm:text-2xl font-medium text-slate-900 dark:text-white tracking-tight">
-                            Welcome Back
-                        </CardTitle>
-                        <CardDescription className="text-slate-500 dark:text-zinc-500 font-medium text-xs sm:text-sm">
-                            Access your workspace
-                        </CardDescription>
-                    </CardHeader>
-
-                    <CardContent className="pt-4 sm:pt-6 px-4 sm:px-6">
-                        {resetParam === 'success' && (
-                            <div className="mb-4 p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-mono flex items-center gap-2">
-                                <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-500" />
-                                <span>Password updated successfully! Please log in with your new credentials.</span>
-                            </div>
-                        )}
-                        {registeredParam && (
-                            <div className="mb-4 p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-mono flex items-center gap-2">
-                                <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-500" />
-                                <span>Account created. Sign in to continue.</span>
-                            </div>
-                        )}
-                        <form onSubmit={handleLogin} className="space-y-4 sm:space-y-5">
-                            <Input
-                                label="Email Address"
-                                type="email"
-                                placeholder="name@school.edu"
-                                icon={<Mail className="w-4 h-4" />}
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
-                                required
-                            />
-                            <div className="space-y-1">
-                                <Input
-                                    label="Password"
-                                    type="password"
-                                    placeholder="••••••••"
-                                    icon={<Lock className="w-4 h-4" />}
-                                    value={password}
-                                    onChange={(e) => setPassword(e.target.value)}
-                                    required
-                                />
-                                <div className="flex justify-end p-1">
-                                    <Link href="/forgot-password" title="Recover your password" className="text-[10px] text-zinc-600 hover:text-eduGreen-500 transition-colors font-medium uppercase tracking-widest">
-                                        Forgot password?
-                                    </Link>
-                                </div>
-                            </div>
-
-                            {error && (
-                                <div className="p-3 sm:p-4 bg-red-950/10 border border-red-900/20 rounded-xl sm:rounded-2xl text-[10px] text-red-600 dark:text-red-500 flex items-center gap-3 animate-in fade-in slide-in-from-top-2 font-medium uppercase tracking-wider">
-                                    <AlertCircle className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
-                                    <p className="font-medium leading-relaxed">{error}</p>
-                                </div>
-                            )}
-
-                            <div className="flex justify-center">
-                                <Turnstile 
-                                    siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '1x00000000000000000000AA'} 
-                                    onSuccess={(token) => setTurnstileToken(token)}
-                                    options={{ theme: 'auto', size: 'invisible' }}
-                                />
-                            </div>
-
-                            <div className="flex items-start space-x-3 pt-1 pb-1 sm:pt-2 sm:pb-2">
-                                <input
-                                    type="checkbox"
-                                    id="terms"
-                                    checked={agreedToTerms}
-                                    onChange={(e) => setAgreedToTerms(e.target.checked)}
-                                    className="mt-1 w-4 h-4 rounded border-zinc-400 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-eduGreen-600 accent-eduGreen-500 checked:bg-eduGreen-600 focus:ring-eduGreen-500 cursor-pointer transition-all"
-                                />
-                                <label htmlFor="terms" className="text-xs text-zinc-600 dark:text-zinc-400 leading-tight cursor-pointer select-none">
-                                    I agree to the <Link href="/terms" target="_blank" className="text-eduGreen-500 hover:underline font-semibold">Terms of Service</Link> and <Link href="/privacy" target="_blank" className="text-eduGreen-500 hover:underline font-semibold">Privacy Policy</Link>.
-                                </label>
-                            </div>
-
-                            <Button
-                                type="submit"
-                                className="w-full bg-eduGreen-600 hover:bg-eduGreen-500 text-white h-11 sm:h-14 text-sm sm:text-base font-medium rounded-xl sm:rounded-2xl group"
-                                isLoading={isLoading}
-                                disabled={isLoading || !agreedToTerms}
-                            >
-                                Sign In
-                                <ArrowRight className="ml-2 w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform" />
-                            </Button>
-                        </form>
-
-                        <div className="flex items-center gap-3 my-4 sm:my-5">
-                            <div className="h-px flex-1 bg-slate-200 dark:bg-zinc-800" />
-                            <span className="text-[10px] uppercase tracking-widest text-slate-400 dark:text-zinc-600">or</span>
-                            <div className="h-px flex-1 bg-slate-200 dark:bg-zinc-800" />
+                        <div className="relative">
+                            <input id="login-password" type={showPassword ? 'text' : 'password'} autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Enter your password" className="h-14 w-full rounded-2xl border border-zinc-200 bg-zinc-100 px-4 pr-12 text-sm text-zinc-950 placeholder:text-zinc-400 outline-none transition-colors focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white" />
+                            <button type="button" onClick={() => setShowPassword((shown) => !shown)} className="absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-r-2xl text-zinc-500 hover:text-zinc-900 dark:hover:text-white" aria-label={showPassword ? 'Hide password' : 'Show password'}>
+                                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                            </button>
                         </div>
-                        <Button
-                            type="button"
-                            variant="outline"
-                            onClick={handleGoogle}
-                            className="w-full h-11 sm:h-12 text-sm font-medium rounded-xl sm:rounded-2xl"
-                        >
-                            Continue with Google
-                        </Button>
-                        <p className="mt-2 text-[10px] text-center text-slate-500 dark:text-zinc-500">
-                            Google sign-in works only for accounts that already exist.
-                        </p>
-                    </CardContent>
+                    </div>
 
-                    <CardFooter className="flex flex-col gap-3 sm:gap-4 border-t border-slate-200/80 dark:border-zinc-800 py-4 sm:py-6 px-4 sm:px-6 justify-center bg-slate-50/80 dark:bg-zinc-950/40">
-                        <div className="text-xs text-center text-slate-600 dark:text-zinc-500 font-medium">
-                            New to LUCY?{" "}
-                            <Link href="/register" className="text-emerald-600 dark:text-eduGreen-500 font-medium hover:underline">
-                                Create an account
-                            </Link>
+                    {error && (
+                        <div role="alert" className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/30 dark:text-red-400">
+                            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" /><span>{error}</span>
                         </div>
-                        <div className="text-[9px] text-center text-slate-400 dark:text-zinc-600 flex items-center justify-center gap-2 px-4 sm:px-8 font-medium">
-                            <Shield className="w-3 h-3 text-emerald-600 dark:text-eduGreen-900/50" />
-                            <span className="uppercase tracking-tighter">Secure Educational Platform • AES-256 Encryption</span>
-                        </div>
-                    </CardFooter>
-                </Card>
-            </TiltCard>
+                    )}
+
+                    <Turnstile siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '1x00000000000000000000AA'} onSuccess={setTurnstileToken} options={{ theme: 'auto', size: 'invisible' }} />
+
+                    <label className="flex items-start gap-3 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+                        <input type="checkbox" checked={agreedToTerms} onChange={(event) => setAgreedToTerms(event.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-emerald-600" />
+                        <span>I agree to the <Link href="/terms" target="_blank" className="font-semibold text-emerald-700 hover:underline dark:text-emerald-400">Terms of Service</Link> and <Link href="/privacy" target="_blank" className="font-semibold text-emerald-700 hover:underline dark:text-emerald-400">Privacy Policy</Link>.</span>
+                    </label>
+
+                    <button type="submit" disabled={isLoading || !agreedToTerms} className="flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-zinc-950 text-sm font-semibold text-white shadow-sm transition-all hover:bg-zinc-800 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200">
+                        {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <>Sign in with email <ArrowRight className="h-4 w-4" /></>}
+                    </button>
+                </form>
+
+                <div className="my-6 flex items-center gap-3 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+                    <div className="h-px flex-1 bg-zinc-200 dark:bg-zinc-800" /><span>OR</span><div className="h-px flex-1 bg-zinc-200 dark:bg-zinc-800" />
+                </div>
+                <button type="button" onClick={handleGoogle} className="flex h-14 w-full items-center justify-center gap-3 rounded-2xl border border-zinc-200 bg-zinc-100 text-sm font-semibold text-zinc-950 shadow-sm transition-all hover:bg-zinc-200 active:scale-[0.98] dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:hover:bg-zinc-800">
+                    <GoogleLogo /> Continue with Google
+                </button>
+                <p className="mt-3 text-center text-xs text-zinc-500 dark:text-zinc-400">Google sign-in is available for existing accounts.</p>
+                <p className="mt-6 text-center text-sm text-zinc-600 dark:text-zinc-400">New to LUCY? <Link href="/register" className="font-semibold text-emerald-700 hover:underline dark:text-emerald-400">Create an account</Link></p>
+            </main>
+
+            <footer className="py-7 text-center text-xs text-zinc-500 dark:text-zinc-500">
+                <Link href="/terms" className="hover:underline">Terms of use</Link><span className="mx-4">·</span><Link href="/privacy" className="hover:underline">Privacy Policy</Link>
+            </footer>
         </div>
     );
 }

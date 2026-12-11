@@ -37,7 +37,7 @@ export default function StudentReportsPage() {
     if (loadingStudents) {
         return (
             <div className="min-h-[60vh] flex items-center justify-center">
-                <SpringingLoader message="Aggregating Scholar Records" />
+                <SpringingLoader message="Loading student records" />
             </div>
         );
     }
@@ -90,7 +90,7 @@ export default function StudentReportsPage() {
                             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-600" />
                             <input
                                 type="text"
-                                placeholder="Search scholars..."
+                                placeholder="Search students…"
                                 value={studentSearch}
                                 onChange={e => setStudentSearch(e.target.value)}
                                 className="h-11 bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-900 rounded-2xl pl-10 pr-4 text-zinc-900 dark:text-white text-xs focus:outline-none focus:ring-1 focus:ring-eduGreen-500 w-full md:w-64 transition-all"
@@ -136,7 +136,7 @@ export default function StudentReportsPage() {
                                             size="sm" 
                                             className="w-full rounded-xl text-[10px] font-bold uppercase tracking-wider h-9 border-zinc-300 dark:border-zinc-800 hover:border-eduGreen-500 hover:text-eduGreen-500"
                                         >
-                                            <UserCircle className="w-3.5 h-3.5 mr-1" /> Dossier
+                                            <UserCircle className="w-3.5 h-3.5 mr-1" /> Profile
                                         </Button>
                                     </Link>
                                     <Link href={`/dashboard/reports/${s.id}`} className="flex-1">

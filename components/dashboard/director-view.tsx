@@ -212,9 +212,9 @@ export function DirectorView({ user, school: initialSchool, initialAnalytics }: 
                                         <div>
                                             <CardTitle className="text-base sm:text-lg md:text-2xl font-medium text-zinc-900 dark:text-white tracking-tight flex items-center gap-2 sm:gap-3">
                                                 <Activity className="w-4 h-4 sm:w-5 sm:h-5 text-eduGreen-500" />
-                                                Institutional Vitality
+                                                School status
                                             </CardTitle>
-                                            <p className="text-[8px] sm:text-[9px] font-medium text-zinc-600 dark:text-zinc-500 uppercase tracking-[0.15em] sm:tracking-[0.2em] mt-0.5 sm:mt-1 ml-6 sm:ml-8">Scholarly Metrics & Ledger</p>
+                                            <p className="text-[8px] sm:text-[9px] font-medium text-zinc-600 dark:text-zinc-500 uppercase tracking-[0.15em] sm:tracking-[0.2em] mt-0.5 sm:mt-1 ml-6 sm:ml-8">School data and finances</p>
                                         </div>
                                         <div className="flex space-x-1">
                                             <div className="w-1.5 h-1.5 rounded-full bg-eduGreen-500 animate-pulse" />
@@ -275,7 +275,7 @@ export function DirectorView({ user, school: initialSchool, initialAnalytics }: 
                                     <CardHeader className="p-3.5 sm:p-8 pb-2 sm:pb-4 border-b border-zinc-200 dark:border-zinc-900/50">
                                         <CardTitle className="text-sm sm:text-base md:text-xl font-medium text-zinc-900 dark:text-white flex items-center gap-2 sm:gap-3">
                                             <Calendar className="w-4 h-4 sm:w-5 sm:h-5 text-eduGreen-500" />
-                                            Scholastic Summons
+                                            School requests
                                         </CardTitle>
                                     </CardHeader>
                                     <CardContent className="px-3.5 sm:px-8 pb-3.5 sm:pb-8 pt-2 sm:pt-4">
@@ -305,7 +305,7 @@ export function DirectorView({ user, school: initialSchool, initialAnalytics }: 
                                         <div className="flex items-center justify-between">
                                             <div>
                                                 <CardTitle className="text-base sm:text-lg md:text-2xl font-medium text-zinc-900 dark:text-white">Attendance Waveform</CardTitle>
-                                                <p className="text-[8px] sm:text-[9px] font-medium text-zinc-600 uppercase tracking-[0.15em] sm:tracking-[0.2em] mt-0.5 sm:mt-1">7-Day Scholar Presence Index</p>
+                                                <p className="text-[8px] sm:text-[9px] font-medium text-zinc-600 uppercase tracking-[0.15em] sm:tracking-[0.2em] mt-0.5 sm:mt-1">Attendance over 7 days</p>
                                             </div>
                                             <div className="px-2 sm:px-3 py-0.5 sm:py-1 bg-eduGreen-500/10 border border-eduGreen-500/20 rounded-md sm:rounded-lg">
                                                 <span className="text-[8px] sm:text-[10px] font-medium text-eduGreen-500 uppercase tracking-widest italic">Live Trend</span>

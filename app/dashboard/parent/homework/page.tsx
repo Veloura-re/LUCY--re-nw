@@ -22,7 +22,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
     }
 
     if (!studentId) {
-        return <ErrorState message="Request Context Undefined: Student ID required for registry synchronization." />;
+        return <ErrorState message="Choose a student to view their homework." />;
     }
 
     const supabaseAdmin = createSupabaseAdmin(
@@ -43,7 +43,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
     const hasAccess = link || dbUser.role === 'PRINCIPAL' || dbUser.role === 'SUPERADMIN';
 
     if (!hasAccess) {
-        return <ErrorState message="Security Fault: You do not have verified authorization to access this scholastic registry." />;
+        return <ErrorState message="You can't view this student's homework." />;
     }
 
     // If access via principal/superadmin but no link, fetch the student manually
@@ -58,7 +58,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
     }
 
     if (!targetStudent || !targetStudent.classId) {
-        return <ErrorState message="Registry Integrity Fault: Student record or cohort mapping not discovered." />;
+        return <ErrorState message="We couldn't find this student or their class." />;
     }
 
     // Fetch assignments using the cached service
@@ -79,7 +79,7 @@ function ErrorState({ message }: { message: string }) {
     return (
         <div className="min-h-[60vh] flex flex-col items-center justify-center p-20 text-center">
             <Activity className="w-12 h-12 text-zinc-800 dark:text-zinc-200 mb-6 animate-pulse" />
-            <h3 className="text-2xl font-black text-zinc-700 italic uppercase">System Alert</h3>
+            <h3 className="text-2xl font-black text-zinc-700 italic uppercase">Homework unavailable</h3>
             <p className="text-[10px] font-bold text-zinc-600 uppercase tracking-widest mt-2 max-w-md">{message}</p>
         </div>
     );
@@ -94,7 +94,7 @@ function RegistryLoadingFallback() {
                     <Activity className="w-8 h-8 text-zinc-900 dark:text-white animate-pulse" />
                 </div>
             </div>
-            <p className="text-[11px] font-black uppercase tracking-[0.5em] text-zinc-900 dark:text-white italic">Synchronizing Scholastic Repository</p>
+            <p className="text-[11px] font-black uppercase tracking-[0.5em] text-zinc-900 dark:text-white italic">Loading homework…</p>
         </div>
     );
 }

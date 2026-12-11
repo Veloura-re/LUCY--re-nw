@@ -55,44 +55,6 @@ function TiltCard({ children, className }: { children: React.ReactNode; classNam
   );
 }
 
-// ─── Animated Data Bar ─────────────────────────────────────────────────────────
-function DataBar({ value, label, delay = 0 }: { value: number; label: string; delay?: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useRef(false);
-  const [width, setWidth] = useState(0);
-  useEffect(() => {
-    const observer = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !inView.current) {
-        inView.current = true;
-        setTimeout(() => setWidth(value), delay + 200);
-      }
-    }, { threshold: 0.3 });
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [value, delay]);
-  return (
-    <div ref={ref} className="space-y-2">
-      <div className="flex justify-between text-[9px] uppercase tracking-widest text-slate-500 dark:text-zinc-600 font-bold">
-        <span>{label}</span>
-        <span className="text-emerald-600 dark:text-white">{value}%</span>
-      </div>
-      <div className="h-px bg-slate-200 dark:bg-zinc-900 w-full overflow-hidden relative">
-        <motion.div
-          className="h-full bg-emerald-500 dark:bg-white absolute left-0 top-0"
-          initial={{ width: "0%" }}
-          animate={{ width: `${width}%` }}
-          transition={{ duration: 1.3, ease: [0.16, 1, 0.3, 1], delay: delay / 1000 }}
-        />
-        <motion.div
-          className="h-full w-4 absolute top-0 bg-gradient-to-r from-transparent to-emerald-500 dark:to-white"
-          initial={{ left: "0%" }}
-          animate={{ left: `${width - 1}%` }}
-          transition={{ duration: 1.3, ease: [0.16, 1, 0.3, 1], delay: delay / 1000 }}
-        />
-      </div>
-    </div>
-  );
-}
 
 // ─── Signal Wall Preview ───────────────────────────────────────────────────────
 interface WallComment { id: string; callsign: string; message: string; emoji: string; createdAt: string; }
@@ -270,9 +232,9 @@ export default function Home() {
     { icon: Search, title: "Activity Audit", desc: "Detailed, secure logs tracking every action and change on the platform." }
   ];
 
-  const marqueeItems = ["DIGITAL_CAMPUS_OS", "INSTITUTIONAL_INTELLIGENCE", "PRECISION_MARKLISTS", "FINANCIAL_LEDGERS", "DIRECTOR_GOVERNANCE", "CONNECTED_CAMPUS", "SECURE_MULTI_TENANT", "GLOBAL_ACADEMIA", "ENTERPRISE_GRADE", "HIGH_PERFORMANCE_EDGE"];
+  const marqueeItems = ["DIGITAL_CAMPUS_OS", "SCHOOL_INSIGHTS", "PRECISION_MARKLISTS", "SCHOOL_BILLING", "SCHOOL_MANAGEMENT", "CONNECTED_CAMPUS", "SECURE_MULTI_TENANT", "GLOBAL_ACADEMIA", "ENTERPRISE_GRADE", "HIGH_PERFORMANCE_EDGE"];
   const navLinks: { href: string; label: string; ext?: boolean }[] = [
-    { href: "/intelligence", label: "Intelligence" },
+    { href: "/intelligence", label: "How it works" },
     { href: "/network", label: "Network" },
     { href: "/security", label: "Security" },
     { href: "/docs", label: "Docs" },
@@ -409,7 +371,7 @@ export default function Home() {
             <div className="lg:col-span-8 space-y-10">
               <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.4, delay: 0.2 }} className="flex items-center gap-4 text-slate-500 dark:text-zinc-500 font-bold">
                 <motion.div animate={{ width: ["12px", "48px", "12px"] }} transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }} className="h-px bg-slate-300 dark:bg-zinc-700" />
-                <span className="text-[11px] uppercase tracking-[0.25em] font-semibold text-emerald-600 dark:text-emerald-400">Institutional School OS • v1.0 Production</span>
+                <span className="text-[11px] uppercase tracking-[0.25em] font-semibold text-emerald-600 dark:text-emerald-400">School management in one place</span>
                 <motion.div animate={{ opacity: [1, 0, 1], scale: [1, 1.5, 1] }} transition={{ repeat: Infinity, duration: 1.8 }} className="w-1.5 h-1.5 bg-emerald-500 dark:bg-white rounded-full" />
               </motion.div>
 
@@ -449,7 +411,7 @@ export default function Home() {
               </motion.div>
 
               <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, duration: 0.4 }} className="text-slate-600 dark:text-zinc-400 max-w-xl text-lg leading-relaxed font-normal">
-                Create your digital school&apos;s home with us. Replace fragmented spreadsheets and clunky legacy portals with automated marklists, real-time fee ledgers, and a seamless campus rhythm that just clicks.
+                Manage attendance, grades, fees, and communication in one place.
               </motion.p>
 
               <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, duration: 0.3 }} className="flex flex-wrap gap-4">
@@ -638,41 +600,26 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── System Vitals ── */}
+        {/* School tools */}
         <section className="py-24 px-6 bg-slate-50 dark:bg-[#050505] border-y border-slate-200 dark:border-white/5 transition-colors duration-300">
-          <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-24">
-            <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.4 }} className="space-y-8">
-              <div className="text-[10px] uppercase tracking-[0.4em] text-slate-500 dark:text-zinc-600 font-bold">system_vitals</div>
-              <h2 className="text-4xl font-bold uppercase tracking-tighter text-slate-900 dark:text-white">Platform Performance</h2>
-              <div className="space-y-8">
-                <DataBar value={99} label="auth_success_rate" delay={0} />
-                <DataBar value={94} label="attendance_sync_accuracy" delay={200} />
-                <DataBar value={100} label="vault_encryption_coverage" delay={400} />
-                <DataBar value={99} label="system_uptime_sla" delay={600} />
-              </div>
-            </motion.div>
-
-            <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: 0.1 }} className="space-y-6">
-              <div className="text-[10px] uppercase tracking-[0.4em] text-slate-500 dark:text-zinc-600 font-bold">smart_activity_log</div>
-              <div className="border border-slate-200 dark:border-white/5 bg-white dark:bg-black p-6 font-mono text-[10px] space-y-2 rounded-xl dark:rounded-none shadow-sm dark:shadow-none">
-                {[
-                  { ts: "08:24:11", msg: "attendance sync completed — 3 classes", col: "text-emerald-600 dark:text-zinc-500 font-bold" },
-                  { ts: "08:23:47", msg: "parent alert dispatched — 2 absences", col: "text-slate-600 dark:text-zinc-600" },
-                  { ts: "08:22:30", msg: "exam locked by teacher_07", col: "text-slate-600 dark:text-zinc-600" },
-                  { ts: "08:21:15", msg: "new scholar enrolled — school_id: 4f2a", col: "text-slate-600 dark:text-zinc-600" },
-                  { ts: "08:20:02", msg: "vault backup completed — 0 errors", col: "text-slate-400 dark:text-zinc-700" },
-                  { ts: "08:19:44", msg: "session initialized — routing active", col: "text-slate-400 dark:text-zinc-700" },
-                ].map((log, i) => (
-                  <motion.div key={i} initial={{ opacity: 0, x: -10 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }} className="flex gap-4">
-                    <span className="text-slate-400 dark:text-zinc-800 shrink-0 font-bold">{log.ts}</span>
-                    <span className={log.col}>{log.msg}</span>
-                  </motion.div>
-                ))}
-                <motion.div animate={{ opacity: [0.3, 1, 0.3] }} transition={{ repeat: Infinity, duration: 1.3 }} className="text-slate-400 dark:text-zinc-700 font-bold">
-                  _ fetching_latest_
-                </motion.div>
-              </div>
-            </motion.div>
+          <div className="max-w-[1400px] mx-auto space-y-10">
+            <div>
+              <div className="text-[10px] uppercase tracking-[0.4em] text-slate-500 dark:text-zinc-600 font-bold">School tools</div>
+              <h2 className="text-4xl font-bold uppercase tracking-tighter text-slate-900 dark:text-white mt-3">What LUCY helps you manage</h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              {[
+                { title: "Attendance", description: "Record absences and review attendance over time." },
+                { title: "Grades", description: "Enter scores and create student reports." },
+                { title: "Billing", description: "Manage fees, invoices, and payment records." },
+                { title: "Messages", description: "Keep school conversations in one place." },
+              ].map((item) => (
+                <div key={item.title} className="border border-slate-200 dark:border-white/10 bg-white dark:bg-black p-6 rounded-xl">
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-white">{item.title}</h3>
+                  <p className="mt-3 text-sm text-slate-600 dark:text-zinc-400">{item.description}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -762,7 +709,7 @@ export default function Home() {
                 { step: "01", title: "Create Account", desc: "Register your institution in under 5 minutes. Choose your plan, verify your domain, and initialize the system.", icon: "⬡" },
                 { step: "02", title: "Import Data", desc: "Upload existing student rosters, faculty records, and timetables via CSV or invite users directly by email.", icon: "⬡" },
                 { step: "03", title: "Assign Roles", desc: "Grant Director, Teacher, Student, and Parent access. Role-based permissions enforce data isolation automatically.", icon: "⬡" },
-                { step: "04", title: "Go Live", desc: "The system activates. Attendance flows, alerts dispatch. Real-time institutional intelligence begins.", icon: "⬡" },
+                { step: "04", title: "Go Live", desc: "Start using LUCY for attendance, alerts, and school reports.", icon: "⬡" },
               ].map((s, i) => (
                 <TiltCard key={i}>
                   <motion.div
@@ -809,7 +756,7 @@ export default function Home() {
             </motion.div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               {[
-                { role: "Director", id: "ROLE_01", desc: "Full institutional command. View all metrics, manage staff, and oversee every dimension of the school in one dashboard.", perks: ["full analytics", "staff management", "parent portal control", "audit logs", "system settings"] },
+                { role: "Director", id: "ROLE_01", desc: "Manage staff, view reports, and oversee your school from one dashboard.", perks: ["full analytics", "staff management", "parent portal control", "audit logs", "system settings"] },
                 { role: "Teacher", id: "ROLE_02", desc: "Take attendance, grade work, and message parents — all from a streamlined teacher interface.", perks: ["attendance capture", "grade book", "exam locking", "class analytics", "parent messaging"] },
                 { role: "Student", id: "ROLE_03", desc: "View personal record, track grades, and communicate with teachers instantly.", perks: ["grade tracking", "timetable view", "attendance history", "direct messaging"] },
                 { role: "Parent", id: "ROLE_04", desc: "Real-time visibility into your child's academic performance, attendance, and teacher communications — with instant alerts.", perks: ["absence alerts", "grade reports", "teacher contact", "progress tracking", "event notifications"] },
@@ -909,7 +856,7 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {[
                 { tier: "Pilot Plan", price: "Free", period: "up to 3 months", desc: "Full access for a single institution during your evaluation period. No credit card required.", features: ["1 institution", "up to 500 students", "all core features", "email support"], highlight: false },
-                { tier: "Core Platform", price: "$49", period: "/ month", desc: "Production-grade deployment for full-scale institutional management.", features: ["unlimited students", "all roles", "parent portal", "priority support", "99.9% uptime SLA"], highlight: true },
+                { tier: "Core Platform", price: "$49", period: "/ month", desc: "School management for your whole team.", features: ["unlimited students", "all roles", "parent portal", "priority support", "99.9% uptime SLA"], highlight: true },
                 { tier: "Enterprise", price: "Custom", period: "per institution", desc: "Multi-school networks, custom integrations, on-premise deployment, and dedicated account management.", features: ["unlimited schools", "custom integrations", "on-premise option", "dedicated manager", "99.99% SLA"], highlight: false },
               ].map((p, i) => (
                 <TiltCard key={i} className="h-full">
@@ -1035,7 +982,7 @@ export default function Home() {
               <Logo className="w-8 h-8 text-slate-900 dark:text-white" />
               <span className="font-bold tracking-tighter text-sm">lucy_os</span>
             </div>
-            <p className="leading-relaxed font-bold">distributed intelligence for institutional coordination.</p>
+            <p className="leading-relaxed font-bold">school information in one place.</p>
           </div>
           <div className="space-y-4">
             <div className="text-slate-900 dark:text-white font-bold">platform</div>
@@ -1048,7 +995,7 @@ export default function Home() {
           <div className="space-y-4">
             <div className="text-slate-900 dark:text-white font-bold">schools</div>
             <ul className="space-y-2 font-bold">
-              {[{ href: "/intelligence", l: "intelligence" }, { href: "/network", l: "network" }, { href: "/docs", l: "docs" }, { href: "/status", l: "status" }, { href: "/changelog", l: "changelog" }, { href: "/roadmap", l: "roadmap" }].map(i => (
+              {[{ href: "/intelligence", l: "how it works" }, { href: "/network", l: "network" }, { href: "/docs", l: "docs" }, { href: "/status", l: "status" }, { href: "/changelog", l: "changelog" }, { href: "/roadmap", l: "roadmap" }].map(i => (
                 <li key={i.href}><Link href={i.href} className="hover:text-slate-900 dark:hover:text-white transition-colors">{i.l}</Link></li>
               ))}
             </ul>

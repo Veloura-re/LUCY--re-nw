@@ -255,7 +255,7 @@ export default function StudentsClientWrapper({ initialStudents, initialGrades, 
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-6 border-b border-zinc-200 dark:border-zinc-900 pb-3 sm:pb-10">
                 <div>
                     <h1 className="text-2xl sm:text-4xl md:text-5xl font-medium tracking-tighter text-zinc-900 dark:text-white">
-                        Student <span className="text-eduGreen-500 italic">Registry</span>
+                        Student <span className="text-eduGreen-500 italic">list</span>
                     </h1>
                     <p className="text-zinc-600 font-medium uppercase tracking-[0.15em] sm:tracking-[0.2em] text-[8px] sm:text-xs mt-1 sm:mt-3">Active Enrollment & Records</p>
                 </div>
@@ -266,7 +266,7 @@ export default function StudentsClientWrapper({ initialStudents, initialGrades, 
                         onClick={() => handlePrint()}
                         className="bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-300 dark:hover:bg-zinc-800 text-zinc-900 dark:text-white h-9 sm:h-14 px-3 sm:px-6 rounded-lg sm:rounded-2xl font-medium text-[8px] sm:text-xs uppercase tracking-[0.1em] sm:tracking-[0.2em] border border-zinc-200 dark:border-zinc-900 hover:border-zinc-700 transition-all shadow-md"
                     >
-                        <Printer className="mr-1.5 sm:mr-2 h-3.5 w-3.5 sm:h-4 sm:w-4" /> Print Registry
+                        <Printer className="mr-1.5 sm:mr-2 h-3.5 w-3.5 sm:h-4 sm:w-4" /> Print student list
                     </Button>
                     <Button
                         onClick={() => setIsAdding(true)}
@@ -354,7 +354,7 @@ export default function StudentsClientWrapper({ initialStudents, initialGrades, 
 
                     {loading ? (
                         <div className="py-20 flex justify-center items-center scale-90">
-                            <SpringingLoader message="Enrolling Student Record" />
+                            <SpringingLoader message="Saving student" />
                         </div>
                     ) : (
                         <form onSubmit={handleAddStudent} className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-6">
@@ -641,7 +641,7 @@ export default function StudentsClientWrapper({ initialStudents, initialGrades, 
                                                 variant="ghost"
                                                 className="h-7 sm:h-8 px-2 sm:px-3 rounded-md sm:rounded-lg hover:bg-zinc-200 dark:hover:bg-zinc-900 text-[8px] sm:text-[9px] font-medium uppercase tracking-widest text-zinc-600 hover:text-zinc-900 dark:hover:text-white transition-colors"
                                             >
-                                                View Dossier <ChevronRight className="w-2.5 h-2.5 sm:w-3 sm:h-3 ml-1" />
+                                                View profile <ChevronRight className="w-2.5 h-2.5 sm:w-3 sm:h-3 ml-1" />
                                             </Button>
                                         </Link>
                                         <Button

@@ -364,7 +364,7 @@ export default function ParentRegister() {
                             <CheckCircle2 className="w-7 h-7 sm:w-8 sm:h-8 text-eduGreen-500" />
                         </div>
                         <h3 className="text-lg sm:text-xl font-medium text-zinc-900 dark:text-white mb-1.5">Welcome to LUCY!</h3>
-                        <p className="text-xs text-zinc-600 dark:text-zinc-400 mb-4 sm:mb-6">Your family account is active and synchronized.</p>
+                        <p className="text-xs text-zinc-600 dark:text-zinc-400 mb-4 sm:mb-6">Your family account is ready.</p>
                         <Loader2 className="w-5 h-5 sm:w-6 sm:h-6 animate-spin text-eduGreen-500 mx-auto" />
                     </div>
                 )}

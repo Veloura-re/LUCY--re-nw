@@ -50,7 +50,7 @@ export async function POST(request: Request) {
         // Late Marking Capability Protocol Check
         if (config.enableLateMarking === false && records?.some((r: any) => r.status === 'LATE')) {
             return NextResponse.json({
-                error: 'Institutional Protocol: Late marking is disabled by institutional policy.'
+                error: 'Your school has disabled late attendance marking.'
             }, { status: 400 });
         }
 
@@ -78,7 +78,7 @@ export async function POST(request: Request) {
 
                 if (isSameDay && minsSinceStart > config.lockAfterMinutes && !['OWNER', 'PRINCIPAL', 'SUPERADMIN'].includes(user.role)) {
                     return NextResponse.json({
-                        error: `Protocol Timeout: Attendance window expired (${config.lockAfterMinutes}m). Contact admin to unlock.`
+                        error: `Attendance can no longer be marked after ${config.lockAfterMinutes} minutes. Ask an administrator to reopen it.`
                     }, { status: 403 });
                 }
             }
@@ -98,7 +98,7 @@ export async function POST(request: Request) {
 
         if (record && !['OWNER', 'PRINCIPAL', 'SUPERADMIN'].includes(user.role)) {
             return NextResponse.json({
-                error: 'Institutional Protocol: This log has been sealed and cannot be modified by staff. Contact administration for overrides.'
+                error: 'Staff cannot change this attendance record. Ask an administrator for help.'
             }, { status: 403 });
         }
 

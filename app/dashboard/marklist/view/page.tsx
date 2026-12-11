@@ -293,7 +293,7 @@ function MarklistViewContent() {
         }
     };
 
-    if (loading) return <div className="p-10 text-center animate-pulse text-zinc-600 font-medium uppercase tracking-widest text-[10px]">Accessing Central Ledger...</div>;
+    if (loading) return <div className="p-10 text-center animate-pulse text-zinc-600 font-medium uppercase tracking-widest text-[10px]">Loading marklist…</div>;
     if (!config) return <div className="p-10 text-center text-red-600 dark:text-red-500 font-medium">Configuration Missing</div>;
 
     return (
@@ -385,7 +385,7 @@ function MarklistViewContent() {
                         onClick={() => handlePrint()}
                         className="h-9 sm:h-10 px-3 sm:px-5 rounded-xl font-bold uppercase tracking-[0.15em] text-[9px] sm:text-[10px] transition-all bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-900/20 active:scale-95"
                     >
-                        <Printer className="w-3.5 h-3.5 mr-1.5 sm:mr-2" /> Export PDF Registry
+                        <Printer className="w-3.5 h-3.5 mr-1.5 sm:mr-2" /> Export PDF
                     </Button>
 
                     <Button
@@ -459,7 +459,7 @@ function MarklistViewContent() {
                                                 {entry.student.firstName} {entry.student.lastName}
                                             </span>
                                             <span className="text-[8px] font-medium text-zinc-400 uppercase tracking-widest mt-0.5">
-                                                Active Scholar
+                                                Active student
                                             </span>
                                         </div>
                                     </td>
@@ -542,7 +542,7 @@ function MarklistViewContent() {
 
 export default function MarklistViewPage() {
     return (
-        <Suspense fallback={<div className="p-10 text-center animate-pulse text-zinc-600 font-medium uppercase tracking-widest text-[10px]">Accessing Central Ledger...</div>}>
+        <Suspense fallback={<div className="p-10 text-center animate-pulse text-zinc-600 font-medium uppercase tracking-widest text-[10px]">Loading marklist…</div>}>
             <MarklistViewContent />
         </Suspense>
     );

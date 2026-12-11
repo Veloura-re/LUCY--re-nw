@@ -6,7 +6,7 @@ import { Shield, Key, Mail, ArrowRight, Lock, AlertCircle, CheckCircle2 } from '
 
 export default function AdminLoginPage() {
     return (
-        <Suspense fallback={<div className="min-h-screen bg-black flex items-center justify-center font-mono text-zinc-500 text-xs">INITIALIZING SECURE GATEWAY...</div>}>
+        <Suspense fallback={<div className="min-h-screen bg-black flex items-center justify-center font-mono text-zinc-500 text-xs">Loading sign-in…</div>}>
             <AdminLoginForm />
         </Suspense>
     );
@@ -44,7 +44,7 @@ function AdminLoginForm() {
 
             const data = await res.json();
             if (!res.ok) {
-                setError(data.error || 'Authentication rejected.');
+                setError(data.error || 'Could not sign in. Check your details and try again.');
                 setLoading(false);
                 return;
             }
@@ -58,7 +58,7 @@ function AdminLoginForm() {
                 setStep('otp');
             }
         } catch {
-            setError('Connection failure communicating with authentication gateway.');
+            setError('Could not connect. Please try again.');
         } finally {
             setLoading(false);
         }
@@ -78,7 +78,7 @@ function AdminLoginForm() {
 
             const data = await res.json();
             if (!res.ok) {
-                setError(data.error || 'Verification code rejected.');
+                setError(data.error || 'That code did not work. Try again.');
                 setLoading(false);
                 return;
             }
@@ -87,7 +87,7 @@ function AdminLoginForm() {
             const target = data.needsAuthenticatorSetup ? '/security/2fa' : (from || data.redirectUrl || '/');
             router.push(target);
         } catch {
-            setError('Verification request failed. Please retry.');
+            setError('Could not check the code. Please try again.');
         } finally {
             setLoading(false);
         }
@@ -108,7 +108,7 @@ function AdminLoginForm() {
                             4xctrl // ADMIN
                         </h1>
                         <p className="text-xs text-zinc-400 font-mono">
-                            Isolated Platform Governance Portal
+                            LUCY OS administration
                         </p>
                     </div>
                 </div>
@@ -116,7 +116,7 @@ function AdminLoginForm() {
                 {reason === 'expired' && (
                     <div className="mb-6 p-3 rounded bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs flex items-center gap-2">
                         <AlertCircle className="w-4 h-4 shrink-0" />
-                        <span>Previous session expired after 30 minutes of inactivity. Please authenticate.</span>
+                        <span>Your session expired after 30 minutes of inactivity. Sign in again.</span>
                     </div>
                 )}
 
@@ -131,7 +131,7 @@ function AdminLoginForm() {
                     <form onSubmit={handleCredentialsSubmit} className="space-y-4">
                         <div>
                             <label className="block text-xs font-mono text-zinc-400 mb-1.5">
-                                Administrator Email
+                                Admin email
                             </label>
                             <div className="relative">
                                 <Mail className="w-4 h-4 text-zinc-500 absolute left-3 top-3" />
@@ -168,14 +168,14 @@ function AdminLoginForm() {
                             disabled={loading}
                             className="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-medium rounded-lg text-sm transition-all flex items-center justify-center gap-2 disabled:opacity-50"
                         >
-                            {loading ? 'Authenticating...' : 'Proceed to 2FA Verification'}
+                            {loading ? 'Signing in…' : 'Continue'}
                             <ArrowRight className="w-4 h-4" />
                         </button>
                     </form>
                 ) : (
                     <form onSubmit={handleOtpSubmit} className="space-y-5">
                         <div className="p-3.5 rounded-lg bg-zinc-900/80 border border-zinc-800 text-xs text-zinc-300">
-                            <span className="font-semibold text-emerald-400 block mb-1">Mandatory 2FA Challenge</span>
+                            <span className="font-semibold text-emerald-400 block mb-1">Enter your verification code</span>
                             {totpEnabled && !useEmailBackup
                                 ? 'Enter the current 6-digit code from your authenticator app.'
                                 : <>Enter the 6-digit code sent to <span className="font-mono text-zinc-100">{maskedEmail}</span>. Code expires in 10 minutes.</>}
@@ -189,7 +189,7 @@ function AdminLoginForm() {
 
                         <div>
                             <label className="block text-xs font-mono text-zinc-400 mb-1.5 text-center">
-                                {totpEnabled && !useEmailBackup ? 'Authenticator Code' : 'Email Verification Code'}
+                                {totpEnabled && !useEmailBackup ? 'Authenticator code' : 'Email code'}
                             </label>
                             <input
                                 type="text"
@@ -218,7 +218,7 @@ function AdminLoginForm() {
                                 disabled={loading || otpCode.length !== 6}
                                 className="w-2/3 py-2.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-medium rounded-lg text-sm transition-all flex items-center justify-center gap-2 disabled:opacity-50"
                             >
-                                {loading ? 'Verifying...' : 'Authenticate'}
+                                {loading ? 'Checking…' : 'Verify and sign in'}
                                 <CheckCircle2 className="w-4 h-4" />
                             </button>
                         </div>
@@ -226,7 +226,7 @@ function AdminLoginForm() {
                 )}
 
                 <div className="mt-8 pt-4 border-t border-zinc-900 text-center text-[11px] font-mono text-zinc-500">
-                    ADMIN // STRICT ROLE-BASED ACCESS
+                    Admin access only
                 </div>
             </div>
         </div>

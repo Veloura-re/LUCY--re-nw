@@ -142,7 +142,7 @@ export default function DataSecuritySettings() {
                         System Snapshots
                     </h2>
                     <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">
-                        Generate a secure snapshot of your school's database. Snapshots capture the complete institutional state for disaster recovery and system integrity verification.
+                        Back up your school's data so it can be restored if needed.
                     </p>
                     
                     <div className="flex flex-col sm:flex-row gap-4 mt-6">

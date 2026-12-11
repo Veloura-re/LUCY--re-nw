@@ -68,7 +68,7 @@ export default function AttendanceSettingsPage() {
     if (loading) {
         return (
             <div className="min-h-[60vh] flex items-center justify-center">
-                <SpringingLoader message="Retrieving System Protocols" />
+                <SpringingLoader message="Loading attendance settings" />
             </div>
         );
     }
@@ -81,7 +81,7 @@ export default function AttendanceSettingsPage() {
                     <h1 className="text-5xl font-medium tracking-tighter text-zinc-900 dark:text-white">
                         Attendance <span className="text-eduGreen-500 italic">Logic</span>
                     </h1>
-                    <p className="text-zinc-600 font-medium uppercase tracking-[0.2em] text-xs mt-3">Advanced Institutional Presence Verification</p>
+                    <p className="text-zinc-600 font-medium uppercase tracking-[0.2em] text-xs mt-3">Attendance settings</p>
                 </div>
 
                 <Button
@@ -89,7 +89,7 @@ export default function AttendanceSettingsPage() {
                     isLoading={saving}
                     className="bg-eduGreen-600 hover:bg-eduGreen-500 text-white h-14 px-10 rounded-2xl font-medium text-xs uppercase tracking-[0.2em] shadow-2xl shadow-eduGreen-900/20 transition-all active:scale-95 mb-1"
                 >
-                    {success ? <><CheckCircle2 className="w-4 h-4 mr-2" /> Protocols Saved</> : <><Sparkles className="w-4 h-4 mr-2" /> Commit Changes</>}
+                    {success ? <><CheckCircle2 className="w-4 h-4 mr-2" /> Settings saved</> : <><Sparkles className="w-4 h-4 mr-2" /> Save changes</>}
                 </Button>
             </div>
 
@@ -146,7 +146,7 @@ export default function AttendanceSettingsPage() {
                                 <Clock className="w-5 h-5 text-eduGreen-500" />
                             </div>
                             <div>
-                                <CardTitle className="text-xl font-medium text-zinc-900 dark:text-white tracking-tight">Temporal Constraints</CardTitle>
+                                <CardTitle className="text-xl font-medium text-zinc-900 dark:text-white tracking-tight">Time limits</CardTitle>
                                 <CardDescription className="text-zinc-600 font-medium uppercase tracking-widest text-[9px] mt-1">Enforce record integrity with automatic locking</CardDescription>
                             </div>
                         </div>
@@ -165,7 +165,7 @@ export default function AttendanceSettingsPage() {
                                     }}
                                     className="h-14 bg-zinc-100/50 dark:bg-zinc-900/50 border-zinc-300 dark:border-zinc-800 text-zinc-900 dark:text-white font-medium rounded-xl focus:border-eduGreen-600 transition-all border-2"
                                 />
-                                <p className="text-[9px] text-zinc-600 font-medium uppercase">Records become immutable after this duration.</p>
+                                <p className="text-[9px] text-zinc-600 font-medium uppercase">Staff cannot change records after this time.</p>
                             </div>
 
                             <div className="space-y-4">
@@ -205,9 +205,9 @@ export default function AttendanceSettingsPage() {
                         <AlertCircle className="w-8 h-8 text-zinc-900 dark:text-white" />
                     </div>
                     <div>
-                        <h4 className="text-sm font-medium text-zinc-900 dark:text-white uppercase tracking-widest">Protocol Warning</h4>
+                        <h4 className="text-sm font-medium text-zinc-900 dark:text-white uppercase tracking-widest">Before you change this</h4>
                         <p className="text-[10px] font-medium text-zinc-600 leading-relaxed uppercase mt-1">
-                            Shifting tracking architecture mid-term may result in historical data fragmentation. Ensure all faculty members are briefed on new locking thresholds to prevent synchronization errors.
+                            Changing attendance settings during a term may affect past records. Tell staff about the new time limits.
                         </p>
                     </div>
                 </div>

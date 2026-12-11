@@ -36,7 +36,7 @@ export const MarklistPrint = React.forwardRef<HTMLDivElement, MarklistPrintProps
                         </div>
                     </div>
                     <div className="text-right">
-                        <p className="text-[8px] font-bold uppercase tracking-widest text-zinc-600 dark:text-zinc-400">Registry Reference</p>
+                        <p className="text-[8px] font-bold uppercase tracking-widest text-zinc-600 dark:text-zinc-400">Reference</p>
                         <p className="text-xs font-mono font-bold">MK-{config.id.slice(0, 8).toUpperCase()}</p>
                         <p className="text-[10px] font-medium text-zinc-600 dark:text-zinc-500 mt-1">{new Date().toLocaleDateString()}</p>
                     </div>

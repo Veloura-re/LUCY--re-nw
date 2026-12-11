@@ -137,7 +137,7 @@ export default function StaffAuthorizationsPage() {
                         Review <span className="text-eduGreen-500 italic">Authorizations</span>
                     </h1>
                     <p className="text-zinc-600 font-medium uppercase tracking-[0.2em] text-xs mt-3">
-                        Staff Leave &amp; Student Absence — Institutional Verification
+                        Staff leave and student absence requests
                     </p>
                 </div>
 

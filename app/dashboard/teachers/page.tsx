@@ -36,7 +36,7 @@ export default async function TeachersPage() {
     return (
         <Suspense fallback={
             <div className="min-h-[60vh] flex flex-col items-center justify-center gap-4">
-                <SpringingLoader message="Synthesizing Faculty Personnel Profiles..." />
+                <SpringingLoader message="Loading teachers" />
                 <p className="text-[10px] font-medium text-zinc-700 uppercase tracking-widest animate-pulse">Establishing Secure Connection</p>
             </div>
         }>

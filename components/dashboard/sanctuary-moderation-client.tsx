@@ -105,7 +105,7 @@ export default function SanctuaryModerationClient({
           setAvailableSchools(data.availableSchools);
         }
       } else {
-        toast.error(data.error || "Failed to load sanctuary telemetry");
+        toast.error(data.error || "Could not load support activity.");
       }
     } catch (err: any) {
       toast.error("Network error loading sanctuary moderation");
@@ -165,7 +165,7 @@ export default function SanctuaryModerationClient({
                 Sanctuary Safety Center
               </h1>
               <p className="text-xs sm:text-sm text-slate-400 font-mono">
-                Real-time anti-doxxing, PII intercept telemetry, and student safety console
+                Review support chats and safety reports.
               </p>
             </div>
           </div>

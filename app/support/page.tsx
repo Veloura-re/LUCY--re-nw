@@ -10,11 +10,11 @@ import { ScanLines, CustomCursor, AnimatedGrid, TiltCard, Reveal, PageFooter, Gl
 import { useState } from "react";
 
 const faqs = [
-    { q: "How do I register a new school?", a: "Navigate to /register and complete the Director Provisioning form. You'll receive an admin activation code by email within 24 hours. Once verified, your school account is live." },
+    { q: "How do I register a new school?", a: "Open the registration page and complete the school form. Follow the email instructions to finish setup." },
     { q: "Can students and parents access LUCY?", a: "Yes. Principals can invite teachers, who can then enroll students. Parents are linked via unique invitation tokens sent through the parent pairing module." },
-    { q: "How is student data protected?", a: "Every school's data is stored in a cryptographically isolated schema. No cross-institutional data access is architecturally possible. All data is encrypted at rest (AES-256) and in transit (TLS 1.3)." },
+    { q: "How is student data protected?", a: "School accounts have role-based access controls. See the security page for more details." },
     { q: "What happens if a teacher is absent?", a: "Staff attendance is tracked separately. The Director dashboard shows which classes are unstaffed in real-time, and substitution can be arranged through the timetable module." },
-    { q: "Is LUCY available on mobile?", a: "The system is fully responsive and optimized for mobile browsers. A dedicated PWA app is on the Q2 2026 roadmap." },
+    { q: "Is LUCY available on mobile?", a: "You can use LUCY in a mobile browser." },
     { q: "Can I export grades and attendance?", a: "Yes. Export functions are available in PDF and CSV format from the Director analytics screen. API access for programmatic exports is available on Enterprise and Vanguard tiers." },
 ];
 

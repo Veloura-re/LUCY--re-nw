@@ -65,7 +65,7 @@ export async function POST(request: Request) {
 
         if (linkError) {
             console.error('Link generation error:', linkError.message);
-            return NextResponse.json({ error: 'Failed to generate secure recovery protocol link.' }, { status: 500 });
+            return NextResponse.json({ error: 'Could not send a password reset link. Please try again.' }, { status: 500 });
         }
 
         // Guard: user exists in Prisma but NOT in Supabase Auth
@@ -80,7 +80,7 @@ export async function POST(request: Request) {
 
         if (!hashedToken && !actionLink) {
             console.error('Forgot password: generateLink returned neither hashed_token nor action_link for', email);
-            return NextResponse.json({ error: 'Failed to generate secure recovery protocol link.' }, { status: 500 });
+            return NextResponse.json({ error: 'Could not send a password reset link. Please try again.' }, { status: 500 });
         }
 
         // Direct token_hash link ensures server-side verifyOtp sets session cookies without hash fragment loss

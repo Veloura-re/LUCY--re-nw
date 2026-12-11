@@ -10,9 +10,9 @@ import { ScanLines, CustomCursor, AnimatedGrid, TiltCard, ParticleField, Interac
 import { Logo } from "@/components/ui/logo";
 
 const milestones = [
-    { year: "2023", title: "Genesis Protocol", desc: "Initial research into modular academic operating systems begins. Core smart routing algorithms drafted." },
-    { year: "2024", title: "Alpha Deployment", desc: "First institutional pilot with a single test school. Attendance and scheduling modules operational." },
-    { year: "2025", title: "Vault Architecture", desc: "Security layer rewritten from scratch. RBAC enforcement, AES-256 vaults, and audit ledgers deployed." },
+    { year: "2023", title: "Early research", desc: "Early research into a connected school platform began." },
+    { year: "2024", title: "Alpha Deployment", desc: "The first school pilot tested attendance and scheduling." },
+    { year: "2025", title: "Vault Architecture", desc: "School access controls and activity records were added." },
     { year: "2026", title: "Public Launch v1.0", desc: "Full public launch. Multi-school support, parent integration, and compliance certifications achieved." },
 ];
 
@@ -63,7 +63,7 @@ export default function About() {
                         </Reveal>
                         <Reveal delay={0.2} className="max-w-2xl">
                             <p className="text-slate-500 dark:text-zinc-500 text-base sm:text-xl leading-relaxed">
-                                conceived as a modular response to monolithic educational friction. lucy is the synthesis of cognitive routing and institutional logistics, built to run at scale without compromise.
+                                built to bring school information and everyday tasks into one place.
                             </p>
                         </Reveal>
                         <Reveal delay={0.3}><ScanBar /></Reveal>
@@ -72,7 +72,7 @@ export default function About() {
                     {/* Mission Blocks */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {[
-                            { id: "ORIGIN_PROTOCOL", title: "The Genesis", body: "lucy was initiated to solve the latency between data ingestion and academic output. the protocol bypasses traditional administrative overhead in favor of direct smart coordination between roles." },
+                            { id: "ORIGIN_PROTOCOL", title: "How it started", body: "LUCY was built to make school information easier to use across staff, students, and parents." },
                             { id: "OPERATIONAL_DIR", title: "System Goals", items: ["zero-friction scheduling for high-concurrency environments.", "cryptographically secured scholar identity matrices.", "distributed data consistency for isolated institutions.", "intelligent routing for academic insights."] }
                         ].map((block, i) => (
                             <TiltCard key={i}>

@@ -18,7 +18,7 @@ export function EdgeHealthIndicator() {
             bg: "bg-eduGreen-500/10",
             border: "border-eduGreen-500/20",
             icon: ShieldCheck,
-            label: "Institutional Vitality",
+            label: "School status",
         },
         optimizing: {
             color: "text-blue-500",
@@ -32,14 +32,14 @@ export function EdgeHealthIndicator() {
             bg: "bg-amber-500/10",
             border: "border-amber-500/20",
             icon: ShieldAlert,
-            label: "Smart Synchronization Lag",
+            label: "Updates delayed",
         },
         offline: {
             color: "text-red-600 dark:text-red-500",
             bg: "bg-red-500/10",
             border: "border-red-200 dark:border-red-500/20",
             icon: ShieldX,
-            label: "Smart Link Disrupted",
+            label: "Connection lost",
         }
     };
 

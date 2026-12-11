@@ -87,7 +87,7 @@ export function InviteFacultyModal({ isOpen, onClose, onSuccess }: InviteFaculty
 
                 {loading ? (
                     <div className="py-20 flex justify-center items-center">
-                        <SpringingLoader message="Synthesizing Faculty Data" />
+                        <SpringingLoader message="Loading staff information" />
                     </div>
                 ) : !inviteResult ? (
                     <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6">

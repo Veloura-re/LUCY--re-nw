@@ -25,7 +25,7 @@ export const InvoicePrint = React.forwardRef<HTMLDivElement, InvoicePrintProps>(
 
     const safeStudent = student || invoice.student || {
         firstName: "Enrolled",
-        lastName: "Scholar",
+        lastName: "Student",
         studentCode: "N/A"
     };
 
@@ -44,7 +44,7 @@ export const InvoicePrint = React.forwardRef<HTMLDivElement, InvoicePrintProps>(
         ? invoice.items
         : [
             {
-                name: invoice.title || invoice.name || invoice.description || 'Institutional Tuition & Academic Fee Protocol',
+                name: invoice.title || invoice.name || invoice.description || 'Tuition and school fees',
                 amount: totalAmount
             }
         ];
@@ -59,13 +59,13 @@ export const InvoicePrint = React.forwardRef<HTMLDivElement, InvoicePrintProps>(
             <div className="flex justify-between items-start border-b-2 border-zinc-200 pb-6 mb-8">
                 <div>
                     <h1 className="text-3xl font-extrabold tracking-tight text-zinc-900 uppercase italic mb-1">
-                        LUCY <span className="text-zinc-600 not-italic">Institutional</span>
+                        LUCY <span className="text-zinc-600 not-italic">School</span>
                     </h1>
                     <p className="text-xs font-bold text-zinc-700 uppercase tracking-widest">
                         {school?.name || "Educational Institution"}
                     </p>
                     <p className="text-[10px] text-zinc-500 mt-0.5">
-                        {school?.address || "Campus Digital Ledger Infrastructure"}
+                        {school?.address || "School address not available"}
                     </p>
                 </div>
                 <div className="text-right">
@@ -85,7 +85,7 @@ export const InvoicePrint = React.forwardRef<HTMLDivElement, InvoicePrintProps>(
             {/* Bill To & Status Ribbon */}
             <div className="grid grid-cols-2 gap-8 mb-8">
                 <div>
-                    <h3 className="text-[10px] font-bold text-zinc-500 uppercase tracking-[0.2em] mb-2">Scholar Profile</h3>
+                    <h3 className="text-[10px] font-bold text-zinc-500 uppercase tracking-[0.2em] mb-2">Student profile</h3>
                     <div className="bg-zinc-50 p-4 rounded-xl border border-zinc-200">
                         <p className="font-bold text-base text-zinc-900">
                             {safeStudent.firstName} {safeStudent.lastName}
@@ -116,7 +116,7 @@ export const InvoicePrint = React.forwardRef<HTMLDivElement, InvoicePrintProps>(
             <table className="w-full mb-8">
                 <thead>
                     <tr className="border-b-2 border-zinc-200 text-[10px] font-bold text-zinc-500 uppercase tracking-widest">
-                        <th className="py-3 text-left">Protocol Item</th>
+                        <th className="py-3 text-left">Item</th>
                         <th className="py-3 text-right">Qty</th>
                         <th className="py-3 text-right">Unit Price</th>
                         <th className="py-3 text-right">Total</th>
@@ -184,7 +184,7 @@ export const InvoicePrint = React.forwardRef<HTMLDivElement, InvoicePrintProps>(
                     <div className="mb-8 p-4 rounded-xl border border-zinc-200 bg-zinc-50">
                         <div className="flex items-center justify-between mb-3 border-b border-zinc-200 pb-2">
                             <h3 className="text-[10px] font-bold text-zinc-700 uppercase tracking-widest">
-                                Official Institutional Settlement Accounts
+                                School payment accounts
                             </h3>
                             <span className="text-[9px] font-mono font-bold text-zinc-500 uppercase">
                                 Memo Ref: {safeStudent.studentCode || invoiceCode}
@@ -210,7 +210,7 @@ export const InvoicePrint = React.forwardRef<HTMLDivElement, InvoicePrintProps>(
                             ))}
                         </div>
                         <p className="text-[9px] text-zinc-500 mt-2.5 italic">
-                            Please specify the student ID ({safeStudent.studentCode}) in your transfer memo for rapid institutional ledger reconciliation.
+                            Please specify the student ID ({safeStudent.studentCode}) in your transfer memo for rapid school records reconciliation.
                         </p>
                     </div>
                 );
@@ -219,10 +219,10 @@ export const InvoicePrint = React.forwardRef<HTMLDivElement, InvoicePrintProps>(
             {/* Footer */}
             <div className="mt-auto pt-8 border-t border-zinc-200 text-center">
                 <p className="text-[10px] font-bold text-zinc-500 uppercase tracking-[0.3em] mb-1">
-                    Institutional Verification & Audit Record
+                    Payment record
                 </p>
                 <p className="text-[8px] text-zinc-400 leading-relaxed max-w-md mx-auto uppercase tracking-widest">
-                    This document serves as an official institutional academic receipt. Issued by LUCY Digital Infrastructure.
+                    Official school receipt issued through LUCY.
                 </p>
             </div>
         </div>

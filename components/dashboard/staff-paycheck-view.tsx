@@ -28,7 +28,7 @@ export function StaffPaycheckView({ user }: { user: any }) {
         }
     };
 
-    if (loading) return <div className="min-h-[40vh] flex items-center justify-center"><SpringingLoader message="Decrypting Payroll Data" /></div>;
+    if (loading) return <div className="min-h-[40vh] flex items-center justify-center"><SpringingLoader message="Loading pay details" /></div>;
 
     const totalEarned = paychecks.reduce((acc, curr) => acc + Number(curr.amount), 0);
     const lastPayment = paychecks[0];
@@ -39,7 +39,7 @@ export function StaffPaycheckView({ user }: { user: any }) {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-zinc-200 dark:border-zinc-900 pb-10">
                 <div>
                     <h1 className="text-5xl font-medium tracking-tighter text-zinc-900 dark:text-white">
-                        Smart <span className="text-eduGreen-500 italic">Ledger</span>
+                        Your <span className="text-eduGreen-500 italic">pay</span>
                     </h1>
                     <p className="text-zinc-600 font-medium uppercase tracking-[0.2em] text-xs mt-3">Personal Remuneration History</p>
                 </div>
@@ -62,7 +62,7 @@ export function StaffPaycheckView({ user }: { user: any }) {
                                 </div>
                                 <div>
                                     <CardTitle className="text-2xl font-medium text-zinc-900 dark:text-white tracking-tight">Payment Stream</CardTitle>
-                                    <CardDescription className="text-zinc-600 font-medium uppercase tracking-widest text-[9px] mt-1">Verified Institutional Disbursements</CardDescription>
+                                    <CardDescription className="text-zinc-600 font-medium uppercase tracking-widest text-[9px] mt-1">Recorded salary payments</CardDescription>
                                 </div>
                             </div>
                         </div>
@@ -121,7 +121,7 @@ export function StaffPaycheckView({ user }: { user: any }) {
                 <div className="space-y-8">
                     <Card className="bg-white/40 dark:bg-zinc-950/40 backdrop-blur-xl border-zinc-200 dark:border-zinc-900/50 rounded-[2.5rem]  p-10 space-y-8 shadow-2xl">
                         <div className="space-y-2">
-                            <h3 className="text-zinc-600 font-medium uppercase tracking-widest text-[10px]">Active Protocol</h3>
+                            <h3 className="text-zinc-600 font-medium uppercase tracking-widest text-[10px]">Current payment method</h3>
                             <h2 className="text-2xl font-medium text-zinc-900 dark:text-white tracking-tight italic">Financial <span className="text-eduGreen-500">Stability</span></h2>
                         </div>
 
@@ -129,13 +129,13 @@ export function StaffPaycheckView({ user }: { user: any }) {
                             <div className="p-6 rounded-2xl bg-zinc-100/40 dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-900 space-y-3">
                                 <ArrowDownCircle className="w-5 h-5 text-eduGreen-500" />
                                 <h4 className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Automatic Connection</h4>
-                                <p className="text-[10px] text-zinc-600 font-medium leading-relaxed uppercase">Your payments are automatically synchronized with the institutional bank node.</p>
+                                <p className="text-[10px] text-zinc-600 font-medium leading-relaxed uppercase">Your school records your salary payments here.</p>
                             </div>
 
                             <div className="p-6 rounded-2xl bg-zinc-100/40 dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-900 space-y-3">
                                 <Download className="w-5 h-5 text-zinc-700" />
                                 <h4 className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Export Capability</h4>
-                                <p className="text-[10px] text-zinc-600 font-medium leading-relaxed uppercase">Download verified pay-slips as institutional data containers (PDF).</p>
+                                <p className="text-[10px] text-zinc-600 font-medium leading-relaxed uppercase">Download your payslips as PDFs.</p>
                             </div>
                         </div>
 

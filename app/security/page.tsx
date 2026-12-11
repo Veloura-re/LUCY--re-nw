@@ -11,12 +11,12 @@ import { Logo } from "@/components/ui/logo";
 import { useState, useEffect } from "react";
 
 const securityLayers = [
-    { id: "SEC_01", name: "AES-256 Encryption", desc: "All data-at-rest is locked under AES-256. Keys are rotated every 90 days and stored in a hardware-isolated vault.", icon: Lock },
-    { id: "SEC_02", name: "TLS 1.3 Transit", desc: "Every byte in transit is protected under TLS 1.3. Older cipher suites are blocked at the gateway layer.", icon: Eye },
-    { id: "SEC_03", name: "RBAC Enforcement", desc: "Role-Based Access Control is enforced at every API endpoint. A teacher cannot touch a principal's records — period.", icon: Shield },
-    { id: "SEC_04", name: "Isolated Vaults", desc: "Each institution's data lives in an isolated schema. Cross-institution queries are architecturally impossible.", icon: Server },
-    { id: "SEC_05", name: "MFA Authorization", desc: "Multi-Factor Authentication is mandatory for all administrative and faculty accounts.", icon: Lock },
-    { id: "SEC_06", name: "Audit Ledger", desc: "Every data mutation is recorded with timestamp, actor ID, and IP. Logs are append-only and cryptographically signed.", icon: Eye },
+    { id: "SEC_01", name: "Protected connections", desc: "LUCY uses encrypted connections when you access your account.", icon: Lock },
+    { id: "SEC_02", name: "Account sessions", desc: "Sessions expire after inactivity and can be ended by signing out.", icon: Eye },
+    { id: "SEC_03", name: "Access by role", desc: "Account roles control which school tools and records people can use.", icon: Shield },
+    { id: "SEC_04", name: "School data separation", desc: "School records are linked to the school account that owns them.", icon: Server },
+    { id: "SEC_05", name: "Admin verification", desc: "Admin sign-in requires a second verification step.", icon: Lock },
+    { id: "SEC_06", name: "Activity records", desc: "Administrators can review recorded changes and security events.", icon: Eye },
 ];
 
 export default function Security() {
@@ -26,7 +26,6 @@ export default function Security() {
     const [description, setDescription] = useState("");
     
     const [status, setStatus] = useState<'IDLE' | 'SUBMITTING' | 'SUCCESS' | 'ERROR'>('IDLE');
-    const [txLogs, setTxLogs] = useState<string[]>([]);
     const [resultHash, setResultHash] = useState("");
     const [resultTime, setResultTime] = useState("");
     const [errorMsg, setErrorMsg] = useState("");
@@ -34,23 +33,6 @@ export default function Security() {
     const handleFormSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setStatus('SUBMITTING');
-        setTxLogs([]);
-
-        // Terminal animation steps
-        const logs = [
-            "initializing secure connection...",
-            "establishing peer-to-peer encryption tunnel (TLS 1.3)...",
-            "sealing disclosure payload with ephemeral AES-256 keys...",
-            "transmitting chunk package to vault host...",
-            "verifying message package integrity check...",
-            "establishing secure database write..."
-        ];
-
-        for (let i = 0; i < logs.length; i++) {
-            await new Promise(r => setTimeout(r, 600));
-            setTxLogs(prev => [...prev, `[${new Date().toLocaleTimeString()}] ${logs[i]}`]);
-        }
-
         try {
             const res = await fetch('/api/public/security-report', {
                 method: 'POST',
@@ -61,15 +43,15 @@ export default function Security() {
             const data: any = await res.json();
             if (res.ok) {
                 setStatus('SUCCESS');
-                setResultHash(data.refHash || `0x${Math.random().toString(16).substring(2, 10).toUpperCase()}`);
-                setResultTime(new Date().toLocaleTimeString());
+                setResultHash(data.hash || "");
+                setResultTime(data.timestamp ? new Date(data.timestamp).toLocaleString() : "");
             } else {
                 setStatus('ERROR');
-                setErrorMsg(data.error || "Execution failed.");
+                setErrorMsg(data.error || "Could not send your report.");
             }
         } catch (err: any) {
             setStatus('ERROR');
-            setErrorMsg(err.message || "Failed to reach security nodes.");
+            setErrorMsg(err.message || "Could not send your report. Please try again.");
         }
     };
 
@@ -79,7 +61,6 @@ export default function Security() {
         setSeverity("LOW");
         setDescription("");
         setStatus('IDLE');
-        setTxLogs([]);
     };
 
     return (
@@ -110,38 +91,27 @@ export default function Security() {
                         <Reveal className="flex items-center gap-3 sm:gap-4 text-orange-500">
                             <AlertTriangle className="w-4 h-4 shrink-0" />
                             <motion.div animate={{ width: ["32px", "80px", "32px"] }} transition={{ duration: 2.8, repeat: Infinity }} className="h-px bg-orange-500/40" />
-                            <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.4em] font-bold">security_standards // zero_trust_architecture</span>
+                            <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.4em] font-bold">Security and reporting</span>
                         </Reveal>
                         <Reveal delay={0.1}>
                             <h1 className="text-3xl sm:text-6xl md:text-8xl font-bold uppercase tracking-tighter leading-none text-slate-900 dark:text-white">
                                 security<br />
-                                <GlitchText className="text-slate-400 dark:text-zinc-800">vault.</GlitchText>
+                                <GlitchText className="text-slate-400 dark:text-zinc-800">reports.</GlitchText>
                             </h1>
                         </Reveal>
                         <Reveal delay={0.2} className="max-w-2xl">
                             <p className="text-slate-500 dark:text-zinc-500 text-base sm:text-xl leading-relaxed">
-                                the lucy vault operates on a zero-trust model. every request is authenticated, authorized, and logged — regardless of origin.
+                                Learn how LUCY protects school accounts and report a security issue.
                             </p>
                         </Reveal>
 
-                        {/* Threat level bar */}
-                        <Reveal delay={0.3} className="p-6 border border-orange-200 dark:border-orange-500/10 bg-orange-50 dark:bg-orange-950/5 flex items-center gap-6 rounded-xl dark:rounded-none">
-                            <motion.div animate={{ opacity: [1, 0.3, 1], scale: [1, 1.3, 1] }} transition={{ repeat: Infinity, duration: 1.8 }} className="w-2 h-2 bg-orange-500 rounded-full shrink-0" />
-                            <div className="space-y-1 flex-1">
-                                <div className="text-[9px] text-orange-600 dark:text-orange-500/60 uppercase tracking-widest">threat_monitor // active</div>
-                                <div className="h-px bg-orange-200 dark:bg-zinc-900 overflow-hidden">
-                                    <motion.div initial={{ width: 0 }} animate={{ width: "3%" }} transition={{ duration: 1.8, delay: 0.5, ease: [0.16, 1, 0.3, 1] }} className="h-full bg-orange-500" />
-                                </div>
-                            </div>
-                            <span className="text-[9px] text-orange-600 dark:text-orange-500/40 uppercase tracking-widest shrink-0">threat_level: minimal</span>
-                        </Reveal>
                     </section>
 
                     {/* Security Layers */}
                     <section className="space-y-8">
                         <Reveal className="flex items-center gap-4 text-slate-400 dark:text-zinc-500">
                             <div className="h-px w-12 bg-slate-300 dark:bg-zinc-800" />
-                            <span className="text-[10px] uppercase tracking-[0.4em]">security_layers // defense_systems</span>
+                            <span className="text-[10px] uppercase tracking-[0.4em]">Account protection</span>
                         </Reveal>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-[1px] bg-slate-200 dark:bg-white/10 border border-slate-200 dark:border-white/10 overflow-hidden rounded-xl dark:rounded-none">
                             {securityLayers.map((layer, i) => (
@@ -195,10 +165,10 @@ export default function Security() {
                                         <Shield className="w-24 h-24 stroke-[1]" />
                                     </div>
                                     <div className="space-y-2 relative z-10">
-                                        <div className="text-[10px] text-emerald-600 dark:text-emerald-500 uppercase tracking-widest font-bold">message_secured // response_active</div>
-                                        <h3 className="font-bold text-emerald-900 dark:text-white uppercase tracking-tight text-xl">Vulnerability Disclosure Logged</h3>
+                                        <div className="text-[10px] text-emerald-600 dark:text-emerald-500 uppercase tracking-widest font-bold">Report received</div>
+                                        <h3 className="font-bold text-emerald-900 dark:text-white uppercase tracking-tight text-xl">Thank you for your report</h3>
                                         <p className="text-emerald-700 dark:text-zinc-400 text-xs leading-relaxed max-w-2xl">
-                                            your message has been sealed and cataloged. our security operations center (soc) response team will evaluate the payload within 24 hours. thank you for protecting the lucy network.
+                                            We received your report and will review it.
                                         </p>
                                     </div>
                                     <div className="p-6 bg-white/80 dark:bg-zinc-950/80 border border-emerald-100 dark:border-zinc-900 font-mono text-xs space-y-3 rounded-xl max-w-2xl relative z-10">
@@ -207,11 +177,11 @@ export default function Security() {
                                             <span>VALUES</span>
                                         </div>
                                         <div className="flex justify-between">
-                                            <span className="text-emerald-600 dark:text-zinc-500">message_hash:</span>
+                                            <span className="text-emerald-600 dark:text-zinc-500">Report reference:</span>
                                             <span className="text-emerald-600 dark:text-emerald-400 font-bold select-all break-all ml-4 text-right">{resultHash}</span>
                                         </div>
                                         <div className="flex justify-between">
-                                            <span className="text-emerald-600 dark:text-zinc-500">timestamp:</span>
+                                            <span className="text-emerald-600 dark:text-zinc-500">Received:</span>
                                             <span className="text-emerald-800 dark:text-zinc-300 ml-4 text-right">{resultTime}</span>
                                         </div>
                                     </div>
@@ -233,21 +203,8 @@ export default function Security() {
                                     <div className="flex items-center justify-between text-orange-500">
                                         <div className="flex items-center gap-3">
                                             <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1.5, ease: "linear" }} className="w-4 h-4 border-2 border-orange-500 border-t-transparent rounded-full" />
-                                            <span className="text-[10px] uppercase tracking-widest font-bold">transmitting_payload...</span>
+                                            <span className="text-[10px] uppercase tracking-widest font-bold">Sending your report…</span>
                                         </div>
-                                    </div>
-                                    <div className="p-6 bg-white dark:bg-black border border-orange-100 dark:border-zinc-900 rounded-xl font-mono text-[10px] text-slate-600 dark:text-zinc-400 space-y-2 h-[180px] overflow-y-auto scrollbar-hide shadow-inner">
-                                        {txLogs.map((log, index) => (
-                                            <motion.div 
-                                                key={index}
-                                                initial={{ opacity: 0, x: -5 }}
-                                                animate={{ opacity: 1, x: 0 }}
-                                                className="flex gap-2"
-                                            >
-                                                <span className="text-orange-500">&gt;</span>
-                                                <span>{log}</span>
-                                            </motion.div>
-                                        ))}
                                     </div>
                                 </motion.div>
                             ) : (
@@ -348,10 +305,10 @@ export default function Security() {
                             <motion.div animate={{ opacity: [1, 0.3, 1] }} transition={{ repeat: Infinity, duration: 1.3 }}>
                                 <AlertTriangle className="w-4 h-4" />
                             </motion.div>
-                            <span className="text-[9px] uppercase tracking-widest font-bold">system_warning // unauthorized_access_advisory</span>
+                            <span className="text-[9px] uppercase tracking-widest font-bold">Report responsibly</span>
                         </div>
                         <p className="text-orange-900 dark:text-zinc-600 text-xs leading-relaxed uppercase tracking-wide font-medium">
-                            unauthorized attempts to bypass security controls or decrypt institutional assets will result in permanent account termination and legal escalation.
+                            If you find a security issue, share the details through this form so we can investigate.
                         </p>
                     </Reveal>
                 </div>

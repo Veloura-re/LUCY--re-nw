@@ -60,7 +60,7 @@ function safeFormat(dateVal: any, fmt: string, fallback = "—"): string {
 
 export const StudentDossierPrint = forwardRef<HTMLDivElement, StudentDossierPrintProps>(
     ({ student = {}, grades = [], assignments = [], attendance, remarks = [] }, ref) => {
-        const fullName = `${student.firstName || ''} ${student.lastName || ''}`.trim() || "Student Dossier";
+        const fullName = `${student.firstName || ''} ${student.lastName || ''}`.trim() || "Student profile";
         const att = attendance || { total: 0, present: 0, late: 0, absent: 0, history: [] };
         const attTotal = att.total || 0;
         const attPresent = att.present || 0;
@@ -418,7 +418,7 @@ export const StudentDossierPrint = forwardRef<HTMLDivElement, StudentDossierPrin
 
                     {/* ── FOOTER ── */}
                     <div style={{ marginTop: "6mm", paddingTop: "4mm", borderTop: "1px solid #e8e8e8", display: "flex", justifyContent: "space-between", fontSize: "6pt", color: "#bbb", letterSpacing: "0.1em", textTransform: "uppercase" }}>
-                        <span>{schoolName} · Official Academic Dossier · Confidential</span>
+                        <span>{schoolName} · Academic record · Confidential</span>
                         <span>Generated {safeFormat(now, "dd MMM yyyy, HH:mm")} · LUCY OS</span>
                     </div>
                 </div>

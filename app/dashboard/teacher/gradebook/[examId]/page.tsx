@@ -146,7 +146,7 @@ export default function GradebookPage() {
             });
             setAlertConfig({
                 title: "Academic Data Archived",
-                message: "Institutional performance records have been successfully encrypted and finalized.",
+                message: "Grades finalized.",
                 isOpen: true,
                 variant: "success"
             });
@@ -155,7 +155,7 @@ export default function GradebookPage() {
             console.error(e);
             setAlertConfig({
                 title: "Data Integrity Fault",
-                message: "The synchronization sequence for performance records was interrupted.",
+                message: "Could not save grades. Please try again.",
                 isOpen: true,
                 variant: "error"
             });
@@ -204,7 +204,7 @@ export default function GradebookPage() {
 
     if (loading) return (
         <div className="min-h-[60vh] flex items-center justify-center">
-            <SpringingLoader message="Querying Assessment Registry..." />
+            <SpringingLoader message="Loading gradebook" />
         </div>
     );
     if (!exam) return <div className="p-20 text-center text-zinc-600 dark:text-zinc-500 uppercase tracking-widest font-black">Exam Not Discovered</div>;
@@ -271,7 +271,7 @@ export default function GradebookPage() {
         const applyAiScore = () => {
             setGrades(prev => ({ ...prev, [student.id]: aiScore }));
             setAlertConfig({
-                title: "Score Synchronized",
+                title: "Score saved",
                 message: `${student.firstName}'s automated score has been transferred to the official record.`,
                 isOpen: true,
                 variant: "success"
@@ -409,7 +409,7 @@ export default function GradebookPage() {
                             onClick={() => handlePrint()}
                             className="bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-900 hover:border-eduGreen-500/30 text-zinc-900 dark:text-white h-12 px-6 rounded-2xl font-black uppercase tracking-widest text-[9px] gap-2 transition-all"
                         >
-                            <Printer className="w-4 h-4 text-eduGreen-500" /> Export PDF Registry
+                            <Printer className="w-4 h-4 text-eduGreen-500" /> Export PDF
                         </Button>
                         <Button
                             variant="outline"

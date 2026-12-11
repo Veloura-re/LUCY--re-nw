@@ -34,10 +34,10 @@ export function RestorationModal({ isOpen, onClose, data, onRefresh }: { isOpen:
                 <div className="p-8 border-b border-slate-200/50 dark:border-zinc-900/50 bg-zinc-200 dark:bg-white/50 dark:bg-zinc-950/50 backdrop-blur-xl relative">
                     <DialogHeader>
                         <DialogTitle className="text-2xl font-medium tracking-tighter text-slate-900 dark:text-white">
-                            Restoration Protocols
+                            Restore data
                         </DialogTitle>
                         <DialogDescription className="text-slate-500 dark:text-zinc-500 font-medium uppercase tracking-[0.2em] text-[10px] mt-2">
-                            Resolve architectural synchronization gaps
+                            Fix missing student or class links
                         </DialogDescription>
                     </DialogHeader>
                 </div>
@@ -57,7 +57,7 @@ export function RestorationModal({ isOpen, onClose, data, onRefresh }: { isOpen:
                             isActive={activeTab === 'scholars'} 
                             onClick={() => setActiveTab('scholars')} 
                             icon={Link2Off} 
-                            label="Unmapped Scholars" 
+                            label="Students without a class"
                             count={data?.unmappedStudents?.length || 0}
                             color="text-red-600 dark:text-red-500"
                         />

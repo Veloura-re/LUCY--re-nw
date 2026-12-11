@@ -35,7 +35,7 @@ export default function FacultyAuthorizationsPage() {
             const data = (await res.json()) as any;
             setAuthorizations(data.authorizations || []);
         } catch (error) {
-            toast.error("Failed to sync authorization ledger");
+            toast.error("Could not load requests.");
         } finally {
             setLoading(false);
         }
@@ -73,7 +73,7 @@ export default function FacultyAuthorizationsPage() {
                         LEAVE <span className="text-eduGreen-500">AUTHORIZATIONS</span>
                     </h1>
                     <p className="text-zinc-600 font-medium uppercase tracking-[0.3em] text-[10px] mt-4 flex items-center gap-3">
-                        <ShieldCheck className="w-4 h-4" /> Personal Leave Protocols & Institutional Permits
+                        <ShieldCheck className="w-4 h-4" /> Your leave requests
                     </p>
                 </div>
 
@@ -154,7 +154,7 @@ export default function FacultyAuthorizationsPage() {
                                             </div>
 
                                             <div className="text-left lg:text-right hidden sm:block">
-                                                <p className="text-[8px] font-bold text-zinc-700 uppercase tracking-[0.4em] mb-2">Registry Token</p>
+                                                <p className="text-[8px] font-bold text-zinc-700 uppercase tracking-[0.4em] mb-2">Request ID</p>
                                                 <p className="text-[11px] font-mono text-zinc-600 dark:text-zinc-500">{auth.id.split('-')[0].toUpperCase()}</p>
                                                 <div className="mt-4 flex items-center justify-end gap-2 text-[9px] font-bold text-zinc-800 dark:text-zinc-200 uppercase tracking-widest">
                                                     <div className="w-1.5 h-1.5 rounded-full bg-zinc-200 dark:bg-zinc-800" />
@@ -183,8 +183,8 @@ export default function FacultyAuthorizationsPage() {
                                 <div className="absolute inset-0 bg-eduGreen-500/20 blur-[40px] rounded-full animate-pulse" />
                                 <FileText className="w-20 h-20 text-zinc-800 dark:text-zinc-200 mx-auto relative z-10" />
                             </div>
-                            <div className="text-zinc-600 font-black uppercase tracking-[0.8em] text-xl italic ml-4">LEDGER VACANCY</div>
-                            <p className="text-zinc-800 dark:text-zinc-200 mt-6 text-[10px] font-bold uppercase tracking-[0.4em]">No active leave permits recorded in system registry.</p>
+                            <div className="text-zinc-600 font-black uppercase tracking-wider text-xl italic ml-4">No leave requests</div>
+                            <p className="text-zinc-800 dark:text-zinc-200 mt-6 text-[10px] font-bold uppercase tracking-[0.4em]">Leave requests will appear here.</p>
                             <Button
                                 onClick={() => setShowModal(true)}
                                 variant="ghost"

@@ -87,7 +87,7 @@ export function SettingsAcademicTerms() {
             });
             const json = (await res.json()) as any;
             if (res.ok) {
-                toast.success("Institutional parameters synchronized successfully.");
+                toast.success("School settings saved.");
                 invalidateClientCache('academic_terms_and_settings');
                 mutate(prev => prev ? { ...prev, school: json.school } : { school: json.school, terms: [] });
             } else {
@@ -211,7 +211,7 @@ export function SettingsAcademicTerms() {
 
     const handleAutoGenerate = async () => {
         setAutoGenerating(true);
-        toast.info("Auto-generation protocol initiated...");
+        toast.info("Generating timetable…");
         try {
             const now = new Date();
             const currentMonth = now.getMonth(); // 0-indexed: Jan=0, Aug=7, Sep=8
@@ -387,7 +387,7 @@ export function SettingsAcademicTerms() {
                             disabled={savingSettings}
                             className="bg-white text-black hover:bg-zinc-200 h-10 px-6 rounded-xl text-xs font-bold uppercase tracking-widest"
                         >
-                            {savingSettings ? "Synchronizing..." : "Save Configuration"}
+                            {savingSettings ? "Saving…" : "Save Configuration"}
                         </Button>
                     </div>
                 </CardContent>

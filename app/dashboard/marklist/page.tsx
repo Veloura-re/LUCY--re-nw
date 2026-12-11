@@ -208,7 +208,7 @@ export default function MarklistIndexPage() {
                 <div className="flex flex-col items-center justify-center py-24">
                     <Loader2 className="w-8 h-8 animate-spin text-zinc-500 mb-3" />
                     <p className="text-xs uppercase font-medium tracking-widest text-zinc-500">
-                        Accessing Marklist Matrix...
+                        Loading marklists…
                     </p>
                 </div>
             ) : configs.length === 0 ? (
@@ -223,7 +223,7 @@ export default function MarklistIndexPage() {
                         <p className="text-xs text-zinc-500 max-w-md mx-auto">
                             {termFilter === "active"
                                 ? "No marklists are currently active for this term. If the academic term recently concluded, check the Finished Terms Archive."
-                                : "No marklist dossiers have been initialized yet for your school."}
+                                : "No marklists have been set up for your school yet."}
                         </p>
                         {termFilter === "active" && (
                             <div className="pt-2">
@@ -329,7 +329,7 @@ export default function MarklistIndexPage() {
                                             variant="ghost"
                                             className="text-xs uppercase font-semibold text-zinc-600 dark:text-zinc-400 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 group-hover:translate-x-1 transition-all p-0 h-auto"
                                         >
-                                            Open Registry <ArrowRight className="w-3.5 h-3.5 ml-1" />
+                                            Open marklist <ArrowRight className="w-3.5 h-3.5 ml-1" />
                                         </Button>
                                     </div>
                                 </CardContent>

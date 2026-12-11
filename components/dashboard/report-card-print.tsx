@@ -31,7 +31,7 @@ export const ReportCardPrint = React.forwardRef<HTMLDivElement, ReportCardPrintP
                         <p className="text-xs font-medium text-zinc-600 dark:text-zinc-500 uppercase tracking-widest mt-2 italic">ID: {studentId.slice(-8).toUpperCase()}</p>
                     </div>
                     <div className="text-right">
-                        <p className="text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-widest mb-1">Institutional Context</p>
+                        <p className="text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-widest mb-1">School details</p>
                         <p className="text-xl font-bold text-zinc-900 dark:text-white uppercase tracking-tight">{school?.name || "Institution"}</p>
                         <p className="text-xs font-medium text-zinc-600 dark:text-zinc-500 uppercase tracking-widest mt-1">Generated: {format(new Date(), 'PPP')}</p>
                     </div>
@@ -118,7 +118,7 @@ export const ReportCardPrint = React.forwardRef<HTMLDivElement, ReportCardPrintP
                 <div className="flex justify-between items-start">
                     <div className="w-1/3">
                         <div className="h-px bg-zinc-100 dark:bg-zinc-900 mb-4" />
-                        <p className="text-[8px] font-bold text-zinc-900 dark:text-white uppercase tracking-widest text-center">Institutional Registrar</p>
+                        <p className="text-[8px] font-bold text-zinc-900 dark:text-white uppercase tracking-widest text-center">School registrar</p>
                     </div>
                     <div className="w-1/3 text-center">
                         <div className="w-20 h-20 bg-zinc-50 border border-zinc-100 rounded-full mx-auto flex items-center justify-center mb-4">
@@ -130,7 +130,7 @@ export const ReportCardPrint = React.forwardRef<HTMLDivElement, ReportCardPrintP
                             Official Academic Record for {studentName}
                         </p>
                         <p className="text-[8px] text-zinc-700 dark:text-zinc-300 uppercase tracking-widest">
-                            Verified via LUCY Smart Protocol
+                            Verified with LUCY
                         </p>
                     </div>
                 </div>

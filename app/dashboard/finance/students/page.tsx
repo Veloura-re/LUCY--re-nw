@@ -99,7 +99,7 @@ export default function StudentFinanceDossier() {
             }
         } catch (err) {
             console.error("Failed to fetch student dossiers:", err);
-            toast.error("Could not load financial dossiers");
+            toast.error("Could not load student accounts.");
         } finally {
             setLoading(false);
         }
@@ -248,7 +248,7 @@ export default function StudentFinanceDossier() {
     };
 
     if (loading && students.length === 0) {
-        return <div className="min-h-screen flex items-center justify-center"><SpringingLoader message="Synthesizing Financial Dossiers..." /></div>;
+        return <div className="min-h-screen flex items-center justify-center"><SpringingLoader message="Loading student accounts" /></div>;
     }
 
     return (
@@ -257,10 +257,10 @@ export default function StudentFinanceDossier() {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-zinc-200 dark:border-zinc-900 pb-8">
                 <div>
                     <button onClick={() => router.push('/dashboard/finance')} className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-zinc-600 dark:text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors mb-4">
-                        <ArrowLeft className="w-3 h-3" /> Back to Ledger
+                        <ArrowLeft className="w-3 h-3" /> Back to billing
                     </button>
                     <h1 className="text-4xl font-medium tracking-tighter text-zinc-900 dark:text-white uppercase italic">
-                        Student <span className="text-eduGreen-500 not-italic">Dossiers</span>
+                        Student <span className="text-eduGreen-500 not-italic">accounts</span>
                     </h1>
                     <p className="text-zinc-600 font-medium uppercase tracking-[0.2em] text-xs mt-2">
                         {school?.name || "Campus"} &bull; Confirm Payments, Settle Invoices & Inspect Receipts
@@ -322,7 +322,7 @@ export default function StudentFinanceDossier() {
                 ) : students.length === 0 ? (
                     <div className="col-span-full py-16 text-center border border-dashed border-zinc-200 dark:border-zinc-800 rounded-3xl p-8 bg-white/20 dark:bg-zinc-950/20">
                         <User className="w-8 h-8 text-zinc-400 mx-auto mb-2" />
-                        <p className="text-xs font-bold uppercase tracking-widest text-zinc-600 dark:text-zinc-400">No Student Dossiers Found</p>
+                        <p className="text-xs font-bold uppercase tracking-widest text-zinc-600 dark:text-zinc-400">No students found</p>
                         <p className="text-[10px] text-zinc-500 mt-1">Try adjusting your search query or grade/class filters.</p>
                     </div>
                 ) : (
@@ -377,9 +377,9 @@ export default function StudentFinanceDossier() {
 
                                 <div className="space-y-3 pt-3 border-t border-zinc-200 dark:border-zinc-900">
                                     <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-zinc-500">
-                                        <span>{student.class?.name || student.grade?.name || 'Class Cohort'}</span>
+                                        <span>{student.class?.name || student.grade?.name || 'Class'}</span>
                                         <span className="text-eduGreen-500 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                                            Inspect Dossier <ChevronRight className="w-3.5 h-3.5" />
+                                            View account <ChevronRight className="w-3.5 h-3.5" />
                                         </span>
                                     </div>
 
@@ -428,7 +428,7 @@ export default function StudentFinanceDossier() {
                                     </div>
                                     <div>
                                         <span className="text-[10px] font-mono font-bold text-eduGreen-500 uppercase tracking-widest">
-                                            {school?.name || "Campus Institution"} &bull; {selectedStudent.class?.name || 'Class Cohort'}
+                                            {school?.name || "Campus Institution"} &bull; {selectedStudent.class?.name || 'Class'}
                                         </span>
                                         <h2 className="text-2xl font-black text-zinc-900 dark:text-white uppercase tracking-tight">
                                             {selectedStudent.firstName} {selectedStudent.lastName}
@@ -458,7 +458,7 @@ export default function StudentFinanceDossier() {
                                     </strong>
                                 </div>
                                 <div className="p-4 rounded-2xl bg-zinc-100 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800">
-                                    <span className="text-[9px] font-mono text-zinc-500 uppercase block">Ledger Status</span>
+                                    <span className="text-[9px] font-mono text-zinc-500 uppercase block">Account status</span>
                                     <strong className="text-base uppercase text-eduGreen-500">{selectedStudent.financials.overallStatus}</strong>
                                 </div>
                             </div>
@@ -471,7 +471,7 @@ export default function StudentFinanceDossier() {
                                         Confirm Payment & Settle Invoices
                                     </h4>
                                     <p className="text-[10px] text-zinc-500 dark:text-zinc-400 mt-0.5">
-                                        Confirm in-person cash, bank transfers, or mobile money payments to immediately update the student ledger.
+                                        Confirm cash, bank transfer, or mobile payments to update the student account.
                                     </p>
                                 </div>
                                 <div className="flex items-center gap-2">

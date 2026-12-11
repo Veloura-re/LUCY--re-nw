@@ -123,7 +123,7 @@ export async function POST(request: Request) {
                 return secureJson({
                     error: INVALID_CODE_OR_DOB,
                     recovery: {
-                        help: "Please double check the code printed on the official registration dossier or contact your school's administration.",
+                        help: "Check the registration code you received, or contact your school.",
                         format: "Expected format: ST-XXXXXX-YYYY"
                     }
                 }, 404);

@@ -134,7 +134,7 @@ export function OperatingCostsView() {
                         <Receipt className="w-7 h-7 sm:w-8 sm:h-8 text-eduGreen-500 shrink-0" />
                         Operating Costs
                     </h2>
-                    <p className="text-slate-500 dark:text-zinc-500 font-medium text-xs sm:text-sm">Internal ledger for tracking institutional assets and expenses.</p>
+                    <p className="text-slate-500 dark:text-zinc-500 font-medium text-xs sm:text-sm">Track school purchases and expenses.</p>
                 </div>
 
                 <div className="flex items-center gap-3 shrink-0">
@@ -157,7 +157,7 @@ export function OperatingCostsView() {
                             <DialogHeader>
                                 <DialogTitle>Log New Expense</DialogTitle>
                                 <DialogDescription className="text-slate-600 dark:text-zinc-400">
-                                    Record a new institutional purchase or cost. This is only visible to directors and owners.
+                                    Record a school purchase or expense. Only directors and owners can see it.
                                 </DialogDescription>
                             </DialogHeader>
                             

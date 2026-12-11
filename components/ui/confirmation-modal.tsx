@@ -391,7 +391,7 @@ export function PaymentModal({
                 <form onSubmit={handleSubmit} className="mt-8 space-y-6">
                     <div className="space-y-4">
                         <div className="space-y-2">
-                            <label className="text-[9px] font-medium text-zinc-600 dark:text-zinc-500 uppercase tracking-widest ml-1">Quantum (Amount)</label>
+                            <label className="text-[9px] font-medium text-zinc-600 dark:text-zinc-500 uppercase tracking-widest ml-1">Amount</label>
                             <div className="relative">
                                 <span className="absolute left-5 top-1/2 -translate-y-1/2 text-amber-600 dark:text-amber-500 font-medium">$</span>
                                 <input

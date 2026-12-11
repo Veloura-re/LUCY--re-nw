@@ -202,7 +202,7 @@ export default function AttendanceClientWrapper({ initialClasses, initialSystem 
                 <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>
                     <div className="flex items-center gap-2 sm:gap-3 mb-1">
                         <div className="h-[1px] w-6 sm:w-8 bg-zinc-200 dark:bg-zinc-800" />
-                        <span className="text-[8px] sm:text-[10px] font-bold text-zinc-600 dark:text-zinc-500 uppercase tracking-[0.2em] sm:tracking-[0.4em]">Smart Link Protocol 0.2</span>
+                        <span className="text-[8px] sm:text-[10px] font-bold text-zinc-600 dark:text-zinc-500 uppercase tracking-[0.2em] sm:tracking-[0.4em]">Attendance settings</span>
                     </div>
                     <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black tracking-tighter text-zinc-900 dark:text-white italic leading-none">
                         AUTHORITY <span className="text-zinc-800 dark:text-zinc-200 not-italic">LOG</span>
@@ -232,7 +232,7 @@ export default function AttendanceClientWrapper({ initialClasses, initialSystem 
 
             <Card className="p-3.5 sm:p-6 md:p-10 bg-white/40 dark:bg-[#050505]/40 backdrop-blur-[40px] border-zinc-200 dark:border-white/5 rounded-xl sm:rounded-3xl md:rounded-[3rem] relative shadow-xl overflow-hidden group">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 md:gap-10 relative z-10">
-                    <ConfigField label="Cohort Identifier" icon={Brain}>
+                    <ConfigField label="Class" icon={Brain}>
                         <Select value={selectedClassId} onValueChange={setSelectedClassId}>
                             <SelectTrigger className="h-9 sm:h-14 bg-zinc-200 dark:bg-white/5 border-zinc-300 dark:border-white/10 rounded-lg sm:rounded-2xl text-zinc-900 dark:text-white font-bold text-[10px] sm:text-xs uppercase tracking-widest ring-0">
                                 <SelectValue placeholder="Select Class" />
@@ -247,7 +247,7 @@ export default function AttendanceClientWrapper({ initialClasses, initialSystem 
                         </Select>
                     </ConfigField>
 
-                    <ConfigField label="Temporal Slot" icon={Clock}>
+                    <ConfigField label="Period" icon={Clock}>
                         <Select value={selectedPeriodId} onValueChange={setSelectedPeriodId}>
                             <SelectTrigger className="h-9 sm:h-14 bg-zinc-200 dark:bg-white/5 border-zinc-300 dark:border-white/10 rounded-lg sm:rounded-2xl text-zinc-900 dark:text-white font-bold text-[10px] sm:text-xs uppercase tracking-widest ring-0">
                                 <SelectValue placeholder="Day Cycle" />
@@ -308,7 +308,7 @@ export default function AttendanceClientWrapper({ initialClasses, initialSystem 
                     {loading ? (
                         <div className="p-12 sm:p-32 flex justify-center flex-col items-center gap-3 sm:gap-6">
                             <Activity className="w-8 h-8 sm:w-12 sm:h-12 text-zinc-900 dark:text-white animate-pulse" />
-                            <p className="text-[8px] sm:text-[10px] font-bold uppercase tracking-widest text-zinc-600 dark:text-zinc-500">Querying Institutional Records...</p>
+                            <p className="text-[8px] sm:text-[10px] font-bold uppercase tracking-widest text-zinc-600 dark:text-zinc-500">Loading attendance records…</p>
                         </div>
                     ) : (
                         students.map((student, idx) => (

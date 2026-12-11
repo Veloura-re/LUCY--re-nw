@@ -174,7 +174,7 @@ export default function HomeroomDashboard() {
     if (loading) {
         return (
             <div className="min-h-[60vh] flex items-center justify-center">
-                <SpringingLoader message="Establishing Secure Homeroom Connection" />
+                <SpringingLoader message="Loading homeroom" />
             </div>
         );
     }
@@ -347,8 +347,8 @@ export default function HomeroomDashboard() {
             <AlertModal
                 isOpen={showAlert}
                 onClose={() => setShowAlert(false)}
-                title="Log Synchronized"
-                message="Institutional presence records have been successfully encrypted and committed to the core database."
+                title="Attendance saved"
+                message="Attendance saved."
                 variant="success"
             />
         </div>

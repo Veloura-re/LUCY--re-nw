@@ -47,7 +47,7 @@ export function DirectorAssignmentHub({ analytics, oversight }: DirectorAssignme
             {/* Analytics Grid */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
                 <Card className="bg-white/20 dark:bg-zinc-950/20 border-zinc-200 dark:border-zinc-900 rounded-3xl p-8 hover:border-eduGreen-900/30 transition-all border-t-zinc-800/20">
-                    <p className="text-[10px] font-medium uppercase tracking-widest text-zinc-700 mb-2">Institutional Volume</p>
+                    <p className="text-[10px] font-medium uppercase tracking-widest text-zinc-700 mb-2">School activity</p>
                     <p className="text-4xl font-medium text-zinc-900 dark:text-white tracking-tighter">{analytics.totalAssignments}</p>
                     <p className="text-[9px] font-medium text-zinc-800 dark:text-zinc-200 uppercase tracking-widest mt-2 flex items-center gap-2">
                         <div className="w-1 h-1 rounded-full bg-eduGreen-500" />
@@ -80,7 +80,7 @@ export function DirectorAssignmentHub({ analytics, oversight }: DirectorAssignme
                     </p>
                     <p className="text-[9px] font-medium text-zinc-800 dark:text-zinc-200 uppercase tracking-widest mt-2 flex items-center gap-2">
                         <div className="w-1 h-1 rounded-full bg-emerald-500" />
-                        Institutional Fulfillment
+                        School progress
                     </p>
                 </Card>
             </div>
@@ -124,8 +124,8 @@ export function DirectorAssignmentHub({ analytics, oversight }: DirectorAssignme
                                 )}
                             </div>
                             <div className="space-y-1">
-                                <h3 className="text-2xl font-black italic text-zinc-900 dark:text-white uppercase tracking-tighter">Smart Institutional Insight</h3>
-                                <p className="text-[10px] font-black text-eduGreen-500/60 uppercase tracking-[0.3em]">Synthesize Global Operational Data</p>
+                                <h3 className="text-2xl font-black italic text-zinc-900 dark:text-white uppercase tracking-tighter">School insights</h3>
+                                <p className="text-[10px] font-black text-eduGreen-500/60 uppercase tracking-[0.3em]">Summarize school data</p>
                             </div>
                         </div>
                         <Button className="h-14 px-10 rounded-2xl bg-eduGreen-600 text-white font-black text-[10px] uppercase tracking-widest hover:scale-105 active:scale-95 transition-all relative z-10">
@@ -145,10 +145,10 @@ export function DirectorAssignmentHub({ analytics, oversight }: DirectorAssignme
                                 <Brain className="w-8 h-8 text-eduGreen-500" />
                                 <div className="space-y-1">
                                     <span className="text-[10px] font-black text-eduGreen-500 uppercase tracking-widest italic">{insight.status} OPERATIONAL STATUS</span>
-                                    <h3 className="text-3xl font-black italic text-zinc-900 dark:text-white uppercase tracking-tight">Institutional synthesis Report</h3>
+                                    <h3 className="text-3xl font-black italic text-zinc-900 dark:text-white uppercase tracking-tight">School summary</h3>
                                 </div>
                             </div>
-                            <Button variant="ghost" onClick={() => setInsight(null)} className="text-zinc-600 hover:text-zinc-900 dark:hover:text-white uppercase text-[10px] font-black tracking-widest">Clear Buffer</Button>
+                            <Button variant="ghost" onClick={() => setInsight(null)} className="text-zinc-600 hover:text-zinc-900 dark:hover:text-white uppercase text-[10px] font-black tracking-widest">Clear</Button>
                         </div>
 
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
@@ -231,7 +231,7 @@ export function DirectorAssignmentHub({ analytics, oversight }: DirectorAssignme
                         <div>
                             <CardTitle className="text-lg md:text-2xl font-medium text-zinc-900 dark:text-white tracking-tight flex items-center gap-3">
                                 <MapIcon className="w-5 h-5 text-eduGreen-500" />
-                                Institutional Task Dashboard
+                                School tasks
                             </CardTitle>
                             <p className="text-[9px] font-medium text-zinc-600 dark:text-zinc-500 uppercase tracking-[0.2em] mt-1">Real-time Global Sync</p>
                         </div>

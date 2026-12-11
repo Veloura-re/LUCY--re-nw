@@ -138,7 +138,7 @@ export function FinanceView({ user, school, grades }: FinanceViewProps) {
                 method: 'DELETE'
             });
             if (res.ok) {
-                toast.success("Fee structure decommissioned.");
+                toast.success("Fee structure deleted.");
                 setFees(prev => prev.filter(f => f.id !== deleteId));
                 setDeleteId(null);
             } else {
@@ -169,7 +169,7 @@ export function FinanceView({ user, school, grades }: FinanceViewProps) {
     if (loading && fees.length === 0) {
         return (
             <div className="min-h-[60vh] flex items-center justify-center">
-                <SpringingLoader message="Synthesizing Institutional Finance Matrix..." />
+                <SpringingLoader message="Loading school finances" />
             </div>
         );
     }
@@ -188,7 +188,7 @@ export function FinanceView({ user, school, grades }: FinanceViewProps) {
                         </h1>
                     </div>
                     <p className="text-[9px] sm:text-xs font-medium text-zinc-600 dark:text-zinc-400 uppercase tracking-widest pl-1">
-                        Define institutional tuition tiers, manage fee protocols, and access financial portals.
+                        Set tuition fees and manage school billing.
                     </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
@@ -199,7 +199,7 @@ export function FinanceView({ user, school, grades }: FinanceViewProps) {
                         className="h-10 sm:h-12 px-4 sm:px-5 rounded-xl border-eduGreen-500/30 bg-eduGreen-500/10 hover:bg-eduGreen-500/20 text-eduGreen-600 dark:text-eduGreen-400 font-medium text-[9px] sm:text-[10px] uppercase tracking-widest transition-all flex items-center gap-2"
                     >
                         <Zap className={cn("w-4 h-4 text-eduGreen-500", syncing && "animate-spin")} />
-                        {syncing ? "Syncing Ledgers..." : "Sync Billing Ledgers"}
+                        {syncing ? "Updating billing…" : "Update billing"}
                     </Button>
                     <Link href="/dashboard/revenue">
                         <Button
@@ -225,7 +225,7 @@ export function FinanceView({ user, school, grades }: FinanceViewProps) {
                             className="h-10 sm:h-12 px-4 sm:px-5 rounded-xl border-zinc-300 dark:border-zinc-800 hover:border-eduGreen-500/50 hover:bg-eduGreen-500/10 text-zinc-900 dark:text-white font-medium text-[9px] sm:text-[10px] uppercase tracking-widest transition-all flex items-center gap-2"
                         >
                             <Users className="w-4 h-4 text-eduGreen-500" />
-                            Student Dossiers
+                            Student accounts
                         </Button>
                     </Link>
                     <Button
@@ -246,7 +246,7 @@ export function FinanceView({ user, school, grades }: FinanceViewProps) {
                         className="h-10 sm:h-12 px-4 sm:px-6 bg-eduGreen-600 hover:bg-eduGreen-500 text-white rounded-xl font-medium text-[9px] sm:text-[10px] uppercase tracking-widest transition-all shadow-xl shadow-eduGreen-900/20 flex items-center gap-2 active:scale-95"
                     >
                         <Plus className="w-4 h-4" />
-                        New Fee Protocol
+                        New fee
                     </Button>
                 </div>
             </div>
@@ -255,7 +255,7 @@ export function FinanceView({ user, school, grades }: FinanceViewProps) {
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
                 <Card className="bg-white/40 dark:bg-zinc-950/40 backdrop-blur-xl border-zinc-200 dark:border-zinc-900/50 rounded-2xl p-4 sm:p-6 shadow-sm border-t-zinc-800/20 group hover:border-eduGreen-900/30 transition-all">
                     <div className="flex items-center justify-between mb-2 sm:mb-4">
-                        <span className="text-[8px] sm:text-[10px] font-medium text-zinc-600 uppercase tracking-widest">Active Protocols</span>
+                        <span className="text-[8px] sm:text-[10px] font-medium text-zinc-600 uppercase tracking-widest">Active fees</span>
                         <Calculator className="w-4 h-4 text-eduGreen-500" />
                     </div>
                     <div className="text-2xl sm:text-4xl font-medium text-zinc-900 dark:text-white tracking-tighter italic">
@@ -316,14 +316,14 @@ export function FinanceView({ user, school, grades }: FinanceViewProps) {
                                     <DollarSign className="w-5 h-5" />
                                 </div>
                                 <span className="px-2.5 py-1 rounded-full bg-eduGreen-500/10 text-eduGreen-500 text-[8px] font-medium uppercase tracking-widest border border-eduGreen-500/20">
-                                    Billing & Ledgers
+                                    Billing and records
                                 </span>
                             </div>
                             <h3 className="text-base sm:text-lg font-medium text-zinc-900 dark:text-white uppercase tracking-tight mb-1.5 group-hover:text-eduGreen-500 transition-colors">
                                 Revenue & Invoices Hub
                             </h3>
                             <p className="text-[10px] text-zinc-600 dark:text-zinc-400 leading-relaxed font-normal mb-6">
-                                Run billing cycles, inspect the institutional ledger, verify manual payments, and print formal invoices.
+                                Run billing, check payments, and print invoices.
                             </p>
                         </div>
                         <Link href="/dashboard/revenue" className="w-full">
@@ -372,15 +372,15 @@ export function FinanceView({ user, school, grades }: FinanceViewProps) {
                                 </span>
                             </div>
                             <h3 className="text-base sm:text-lg font-medium text-zinc-900 dark:text-white uppercase tracking-tight mb-1.5 group-hover:text-eduGreen-500 transition-colors">
-                                Student Dossiers
+                                Student accounts
                             </h3>
                             <p className="text-[10px] text-zinc-600 dark:text-zinc-400 leading-relaxed font-normal mb-6">
-                                Individual scholar financial profiles, parent payment links, receipt proof uploads, and balance statements.
+                                View student accounts, parent payment links, receipts, and balances.
                             </p>
                         </div>
                         <Link href="/dashboard/finance/students" className="w-full">
                             <Button className="w-full h-10 bg-zinc-900 dark:bg-zinc-800 hover:bg-eduGreen-600 text-white rounded-xl font-medium text-[9px] uppercase tracking-widest transition-all flex items-center justify-center gap-2 group/btn">
-                                Inspect Student Ledgers
+                                View student accounts
                                 <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
                             </Button>
                         </Link>
@@ -403,7 +403,7 @@ export function FinanceView({ user, school, grades }: FinanceViewProps) {
                                 </span>
                             </div>
                             <h3 className="text-base sm:text-lg font-medium text-zinc-900 dark:text-white uppercase tracking-tight mb-1.5 group-hover:text-eduGreen-500 transition-colors">
-                                Institutional Bank Accounts
+                                School bank accounts
                             </h3>
                             <p className="text-[10px] text-zinc-600 dark:text-zinc-400 leading-relaxed font-normal mb-6">
                                 Configure verified school accounts (CBE, Telebirr) for parent tuition settlements.
@@ -428,7 +428,7 @@ export function FinanceView({ user, school, grades }: FinanceViewProps) {
                             </div>
                             <div>
                                 <h3 className="text-sm sm:text-base font-semibold text-zinc-900 dark:text-white uppercase tracking-tight">
-                                    Official Institutional Settlement Channels
+                                    School payment accounts
                                 </h3>
                                 <p className="text-[10px] text-zinc-600 dark:text-zinc-400 uppercase tracking-widest">
                                     Accounts presented to parents when settling tuition invoices
@@ -514,12 +514,12 @@ export function FinanceView({ user, school, grades }: FinanceViewProps) {
                 </div>
             </div>
 
-            {/* Active Fee Structure Protocols Registry */}
+            {/* Active Fee structures Registry */}
             <div className="space-y-6">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-t border-zinc-200 dark:border-zinc-900 pt-8">
                     <div>
                         <h2 className="text-base sm:text-2xl font-medium text-zinc-900 dark:text-white tracking-tight uppercase">
-                            Fee Structure Protocols
+                            Fee structures
                         </h2>
                         <p className="text-[8px] sm:text-[10px] font-medium text-zinc-600 uppercase tracking-widest mt-0.5">
                             Grade-Scoped Tuition & Auxiliary Billing Templates
@@ -530,7 +530,7 @@ export function FinanceView({ user, school, grades }: FinanceViewProps) {
                         <div className="relative flex-1 sm:flex-initial">
                             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-zinc-600" />
                             <Input
-                                placeholder="Search Protocol..."
+                                placeholder="Search fees…"
                                 value={searchQuery}
                                 onChange={e => setSearchQuery(e.target.value)}
                                 className="h-9 sm:h-11 w-full sm:w-56 pl-9 bg-white dark:bg-zinc-950 border-zinc-200 dark:border-zinc-900 rounded-xl text-[10px] sm:text-xs"
@@ -617,7 +617,7 @@ export function FinanceView({ user, school, grades }: FinanceViewProps) {
                                         className="h-8 px-3 text-zinc-600 hover:text-red-500 hover:bg-red-500/10 rounded-lg transition-all font-medium text-[8px] uppercase tracking-widest gap-1.5"
                                     >
                                         <Trash2 className="w-3 h-3" />
-                                        Decommission
+                                        Delete
                                     </Button>
                                 </CardFooter>
                             </Card>
@@ -629,7 +629,7 @@ export function FinanceView({ user, school, grades }: FinanceViewProps) {
                             <CreditCard className="w-6 h-6" />
                         </div>
                         <h3 className="text-sm font-medium text-zinc-900 dark:text-white uppercase tracking-wider mb-1">
-                            No Fee Protocols Configured
+                            No fees set up yet
                         </h3>
                         <p className="text-[10px] text-zinc-600 dark:text-zinc-400 max-w-sm mx-auto mb-6">
                             Create your first fee structure to define tuition rates, lab fees, and registration costs for each grade.
@@ -668,9 +668,9 @@ export function FinanceView({ user, school, grades }: FinanceViewProps) {
                 onClose={() => setDeleteId(null)}
                 onConfirm={executeDeleteFee}
                 isLoading={deletingFee}
-                title="Decommission Fee Structure"
+                title="Delete fee structure"
                 description="This action will permanently remove this fee structure. Existing past invoices will retain their historical records."
-                confirmText="Decommission"
+                confirmText="Delete"
                 variant="danger"
             />
         </div>

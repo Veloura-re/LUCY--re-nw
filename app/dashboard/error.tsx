@@ -67,7 +67,7 @@ export default function DashboardError({
                 Connection Interrupted
             </h2>
             <p className="text-zinc-600 dark:text-zinc-500 max-w-md mb-4 font-medium uppercase tracking-widest text-[10px]">
-                The institutional connection experienced a momentary disruption during cold-start. Re-establishing the secure connection typically resolves this.
+                We could not load this page. Please try again.
             </p>
             {countdown > 0 && (
                 <p className="text-[10px] text-zinc-500 dark:text-zinc-400 font-mono tracking-widest uppercase mb-6 flex items-center gap-2">

@@ -10,13 +10,13 @@ interface PersonnelPrintProps {
 }
 
 export const PersonnelPrint = React.forwardRef<HTMLDivElement, PersonnelPrintProps>(
-    ({ data, title = "Personnel Registry", type = 'TEACHER' }, ref) => {
+    ({ data, title = "Staff list", type = 'TEACHER' }, ref) => {
         return (
             <div ref={ref} className="p-12 bg-white text-black min-h-screen print:p-8">
                 {/* Header */}
                 <div className="flex justify-between items-start border-b-2 border-black pb-8 mb-10">
                     <div>
-                        <h1 className="text-4xl font-bold tracking-tighter uppercase italic">LUCY <span className="text-zinc-600 dark:text-zinc-400 not-italic">Institutional Network</span></h1>
+                        <h1 className="text-4xl font-bold tracking-tighter uppercase italic">LUCY <span className="text-zinc-600 dark:text-zinc-400 not-italic">School network</span></h1>
                         <p className="text-xs font-bold uppercase tracking-[0.3em] mt-2 text-zinc-600 dark:text-zinc-500">{title}</p>
                     </div>
                     <div className="text-right">
@@ -76,8 +76,8 @@ export const PersonnelPrint = React.forwardRef<HTMLDivElement, PersonnelPrintPro
 
                 {/* Footer */}
                 <div className="mt-20 flex justify-between items-center text-[8px] font-bold text-zinc-700 dark:text-zinc-300 uppercase tracking-[0.4em]">
-                    <span>LUCY System Protocol :: Personnel Export</span>
-                    <span>Institutional Verification Required</span>
+                    <span>LUCY staff export</span>
+                    <span>School verification required</span>
                 </div>
             </div>
         );

@@ -4,7 +4,7 @@ import { getCachedUser } from "@/lib/users";
 import { OperatingCostsView } from "@/components/dashboard/operating-costs-view";
 
 export const metadata = {
-    title: "Operating Costs | Internal Ledger",
+    title: "Operating costs",
 };
 
 export default async function OperatingCostsPage() {

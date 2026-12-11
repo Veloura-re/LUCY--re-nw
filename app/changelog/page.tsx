@@ -21,15 +21,15 @@ const releases = [
         version: "v1.0.4", date: "2026-03-01", label: "stable", changes: [
             { type: "fix", text: "Resolved race condition in attendance sync during high-concurrency writes" },
             { type: "fix", text: "Parent notification latency reduced from 4s to 0.8s" },
-            { type: "improve", text: "Dashboard telemetry rendering optimized for low-bandwidth schools" }
+            { type: "improve", text: "Dashboard updates improved for slower connections" }
         ]
     },
     {
         version: "v1.0.3", date: "2026-02-18", label: "stable", changes: [
             { type: "new", text: "AI multi-session chat support with per-user storage isolation" },
-            { type: "new", text: "Geography Teacher persona added to the smart persona registry" },
+            { type: "new", text: "Added a geography teacher role" },
             { type: "fix", text: "Fixed mobile layout overflow on AI chat workspace" },
-            { type: "improve", text: "Redesigned Director Institutional Pulse metrics" }
+            { type: "improve", text: "Updated the director dashboard" }
         ]
     },
     {

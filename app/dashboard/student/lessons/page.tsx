@@ -58,7 +58,7 @@ export default function StudentLessonsPage() {
 
     if (loading) return (
         <div className="min-h-[60vh] flex items-center justify-center">
-            <SpringingLoader message="Retrieving Cohort Lessons" />
+            <SpringingLoader message="Loading lessons" />
         </div>
     );
 
@@ -68,10 +68,10 @@ export default function StudentLessonsPage() {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-zinc-200 dark:border-zinc-900 pb-10">
                 <div>
                     <h1 className="text-4xl md:text-5xl font-medium tracking-tighter text-zinc-900 dark:text-white uppercase italic">
-                        Lesson <span className="text-eduGreen-500 not-italic">Ledger</span>
+                        Lesson <span className="text-eduGreen-500 not-italic">history</span>
                     </h1>
                     <p className="text-zinc-600 font-medium uppercase tracking-[0.2em] text-xs mt-3">
-                        Your class learning log — {lessons.length} entries synchronized
+                        Your class lessons — {lessons.length} entries
                     </p>
                 </div>
 
@@ -208,8 +208,8 @@ export default function StudentLessonsPage() {
                     ) : (
                         <div className="text-center py-32 border-2 border-dashed border-zinc-200 dark:border-zinc-900 rounded-[3.5rem] bg-[#050505]/10">
                             <FileText className="w-12 h-12 text-zinc-800 dark:text-zinc-200 mx-auto mb-6 animate-pulse" />
-                            <div className="text-zinc-600 font-black uppercase tracking-[0.5em] text-sm">Registry Empty</div>
-                            <p className="text-zinc-600 dark:text-zinc-500 mt-2 text-[10px] font-bold uppercase tracking-widest">No lessons have been logged for your cohort class yet.</p>
+                            <div className="text-zinc-600 font-black uppercase tracking-wider text-sm">No lessons yet</div>
+                            <p className="text-zinc-600 dark:text-zinc-500 mt-2 text-[10px] font-bold uppercase tracking-widest">Lessons for your class will appear here.</p>
                         </div>
                     )}
                 </AnimatePresence>

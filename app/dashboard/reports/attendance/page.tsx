@@ -34,7 +34,7 @@ export default function AttendanceIntelligencePage() {
         }
     };
 
-    if (loading) return <div className="min-h-screen flex items-center justify-center"><SpringingLoader message="Decrypting Temporal Attendance Vectors" /></div>;
+    if (loading) return <div className="min-h-screen flex items-center justify-center"><SpringingLoader message="Loading attendance report" /></div>;
 
     const summary = data?.summary || {};
 
@@ -54,11 +54,11 @@ export default function AttendanceIntelligencePage() {
                         variant="ghost"
                         className="text-zinc-600 hover:text-zinc-900 dark:hover:text-white font-medium uppercase tracking-widest text-[10px] gap-2 mb-4 -ml-4"
                     >
-                        <ArrowLeft className="w-4 h-4" /> Return to Intelligence
+                        <ArrowLeft className="w-4 h-4" /> Back to reports
                     </Button>
-                    <h1 className="text-4xl font-medium text-zinc-900 dark:text-white tracking-tight italic">Temporal <span className="text-zinc-700 not-italic ml-2">Attendance</span></h1>
+                    <h1 className="text-4xl font-medium text-zinc-900 dark:text-white tracking-tight italic">Attendance <span className="text-zinc-700 not-italic ml-2">report</span></h1>
                     <p className="text-zinc-600 dark:text-zinc-500 mt-2 font-medium text-sm leading-relaxed max-w-2xl uppercase tracking-wider">
-                        High-fidelity monitoring of institutional presence and engagement thresholds.
+                        View attendance over time.
                     </p>
                 </div>
 
@@ -110,7 +110,7 @@ export default function AttendanceIntelligencePage() {
                 <Card className="lg:col-span-8 bg-zinc-100/30 dark:bg-zinc-900/30 backdrop-blur-md border-zinc-200 dark:border-zinc-900 rounded-[3rem]  border-t-zinc-800/20">
                     <CardHeader className="p-6 md:p-10 border-b border-zinc-300 dark:border-zinc-800/50">
                         <CardTitle className="text-2xl font-medium text-zinc-900 dark:text-white italic">Smart <span className="text-zinc-700 not-italic ml-2">Presence Trend</span></CardTitle>
-                        <CardDescription className="text-zinc-600 font-medium uppercase tracking-widest text-[9px] mt-1">Institutional presence over time duration</CardDescription>
+                        <CardDescription className="text-zinc-600 font-medium uppercase tracking-widest text-[9px] mt-1">Attendance over time</CardDescription>
                     </CardHeader>
                     <CardContent className="p-6 md:p-10">
                         <div className="h-64 flex items-end gap-2">

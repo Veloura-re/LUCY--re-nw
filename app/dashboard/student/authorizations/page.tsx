@@ -35,7 +35,7 @@ export default function StudentAuthorizationsPage() {
             const data = (await res.json()) as any;
             setAuthorizations(data.authorizations || []);
         } catch (error) {
-            toast.error("Failed to sync authorization ledger");
+            toast.error("Could not load requests.");
         } finally {
             setLoading(false);
         }
@@ -73,7 +73,7 @@ export default function StudentAuthorizationsPage() {
                         MY <span className="text-eduGreen-500">PERMISSIONS</span>
                     </h1>
                     <p className="text-zinc-600 font-medium uppercase tracking-[0.3em] text-[10px] mt-4 flex items-center gap-3">
-                        <ShieldCheck className="w-4 h-4" /> Institutional Presence Waivers & Verification
+                        <ShieldCheck className="w-4 h-4" /> Your absence requests
                     </p>
                 </div>
 
@@ -183,8 +183,8 @@ export default function StudentAuthorizationsPage() {
                                 <div className="absolute inset-0 bg-eduGreen-500/20 blur-[40px] rounded-full animate-pulse" />
                                 <FileText className="w-20 h-20 text-zinc-800 dark:text-zinc-200 mx-auto relative z-10" />
                             </div>
-                            <div className="text-zinc-600 font-black uppercase tracking-[0.8em] text-xl italic ml-4">CLEAN RECORD</div>
-                            <p className="text-zinc-800 dark:text-zinc-200 mt-6 text-[10px] font-bold uppercase tracking-[0.4em]">No active absence permits recorded in the system registry.</p>
+                            <div className="text-zinc-600 font-black uppercase tracking-wider text-xl italic ml-4">No absence requests</div>
+                            <p className="text-zinc-800 dark:text-zinc-200 mt-6 text-[10px] font-bold uppercase tracking-[0.4em]">Your absence requests will appear here.</p>
                             <Button
                                 onClick={() => setShowModal(true)}
                                 variant="ghost"

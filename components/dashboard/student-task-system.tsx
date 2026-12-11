@@ -150,8 +150,8 @@ export default function StudentTaskSystem({ initialAssignments, studentId }: Stu
                         {assignments.length === 0 && (
                             <div className="col-span-full py-32 flex flex-col items-center justify-center bg-white/40 dark:bg-[#050505]/40 backdrop-blur-xl border border-zinc-200 dark:border-white/5 rounded-[3.5rem] text-center">
                                 <Activity className="w-12 h-12 text-zinc-800 dark:text-zinc-200 mb-6 animate-pulse" />
-                                <h3 className="text-xl font-black text-zinc-700 italic uppercase">Smart Buffer Clear</h3>
-                                <p className="text-[10px] font-bold text-zinc-600 uppercase tracking-widest mt-2">No active assignments discovered in your current registry.</p>
+                                <h3 className="text-xl font-black text-zinc-700 italic uppercase">No assignments yet</h3>
+                                <p className="text-[10px] font-bold text-zinc-600 uppercase tracking-widest mt-2">Your assignments will appear here.</p>
                             </div>
                         )}
                     </div>
@@ -251,7 +251,7 @@ export default function StudentTaskSystem({ initialAssignments, studentId }: Stu
                                                 className="w-full h-14 rounded-2xl bg-zinc-200 dark:bg-white/5 border border-zinc-300 dark:border-white/10 text-zinc-900 dark:text-white hover:bg-white hover:text-black transition-all flex items-center justify-center gap-3 group"
                                             >
                                                 {!analyzing && <Brain className="w-5 h-5 text-emerald-500 group-hover:scale-110 transition-transform" />}
-                                                <span className="text-[10px] font-black uppercase tracking-widest">INITIALIZE NEURAL BREAKDOWN</span>
+                                                <span className="text-[10px] font-black uppercase tracking-widest">SHOW SUMMARY</span>
                                             </Button>
 
                                             <AnimatePresence>
@@ -262,7 +262,7 @@ export default function StudentTaskSystem({ initialAssignments, studentId }: Stu
                                                         className="p-8 bg-emerald-500/5 border border-emerald-500/10 rounded-[2.5rem] space-y-6"
                                                     >
                                                         <div>
-                                                            <span className="text-[9px] font-black text-emerald-500 uppercase tracking-widest">NEURAL SUMMARY</span>
+                                                            <span className="text-[9px] font-black text-emerald-500 uppercase tracking-widest">SUMMARY</span>
                                                             <p className="text-zinc-700 dark:text-zinc-300 text-sm mt-1 leading-relaxed">{analysis.summary}</p>
                                                         </div>
                                                         <div className="grid grid-cols-2 gap-6">
@@ -313,7 +313,7 @@ export default function StudentTaskSystem({ initialAssignments, studentId }: Stu
                                                         <span className="text-[9px] font-black text-emerald-500/40 uppercase tracking-widest flex items-center gap-2">
                                                             <MessageSquare className="w-3 h-3" /> FEEDBACK
                                                         </span>
-                                                        <p className="text-zinc-600 dark:text-zinc-400 text-sm font-medium italic">&ldquo;{selectedAssignment.submission.feedback || "Exceptional synchronization of concepts."}&rdquo;</p>
+                                                        <p className="text-zinc-600 dark:text-zinc-400 text-sm font-medium italic">&ldquo;{selectedAssignment.submission.feedback || "Good understanding of the topic."}&rdquo;</p>
                                                     </div>
                                                 </div>
                                             ) : (

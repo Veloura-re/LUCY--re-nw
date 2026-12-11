@@ -108,7 +108,7 @@ export default function DirectorAttendancePage() {
     if (loading && activeTab === 'OVERVIEW' && teacherCompliance.length === 0) {
         return (
             <div className="min-h-[60vh] flex items-center justify-center">
-                <SpringingLoader message="Analyzing Institutional Presence" />
+                <SpringingLoader message="Loading attendance" />
             </div>
         );
     }
@@ -129,7 +129,7 @@ export default function DirectorAttendancePage() {
                             <h1 className="text-5xl font-black tracking-[0.2em] text-zinc-900 dark:text-white uppercase italic">
                                 DAILY <span className="text-emerald-500">COMMAND</span>
                             </h1>
-                            <p className="text-[10px] font-black uppercase tracking-[0.4em] text-zinc-900 dark:text-white/30 mt-2">Institutional Overlord Protocol Active</p>
+                            <p className="text-[10px] font-black uppercase tracking-[0.4em] text-zinc-900 dark:text-white/30 mt-2">School attendance overview</p>
                         </div>
                     </div>
 

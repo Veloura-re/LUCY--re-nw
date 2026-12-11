@@ -162,7 +162,7 @@ export default function TeachersClientWrapper({ initialTeachers, schoolInfo, me 
                     <h1 className="text-2xl sm:text-4xl md:text-5xl font-medium tracking-tighter text-zinc-900 dark:text-white">
                         Academic <span className="text-eduGreen-500 italic">Personnel</span>
                     </h1>
-                    <p className="text-zinc-600 font-medium uppercase tracking-[0.15em] sm:tracking-[0.2em] text-[8px] sm:text-xs mt-1 sm:mt-3">Institutional Faculty & Staff Registry</p>
+                    <p className="text-zinc-600 font-medium uppercase tracking-[0.15em] sm:tracking-[0.2em] text-[8px] sm:text-xs mt-1 sm:mt-3">School teachers and staff</p>
                 </div>
 
                 <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-4">
@@ -170,7 +170,7 @@ export default function TeachersClientWrapper({ initialTeachers, schoolInfo, me 
                         onClick={() => handlePrint()}
                         className="bg-eduGreen-600 hover:bg-eduGreen-500 text-white h-8 sm:h-14 px-3 sm:px-8 rounded-lg sm:rounded-2xl font-medium text-[8px] sm:text-xs uppercase tracking-[0.1em] sm:tracking-[0.2em] shadow-md shadow-eduGreen-900/20 border border-eduGreen-500/50 transition-all active:scale-95 flex-1 sm:flex-initial"
                     >
-                        <Download className="w-3.5 h-3.5 sm:w-5 sm:h-5 mr-1.5 sm:mr-3" /> Export PDF Registry
+                        <Download className="w-3.5 h-3.5 sm:w-5 sm:h-5 mr-1.5 sm:mr-3" /> Export PDF
                     </Button>
                     <Button
                         onClick={() => setIsInviting(true)}

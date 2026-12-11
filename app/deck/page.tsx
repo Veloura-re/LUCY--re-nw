@@ -284,7 +284,7 @@ export default function PresentationDeck() {
       ),
       technicalAppendix: [
         "Legacy Friction: Disconnected spreadsheets, unverified paper bank slips, chaotic WhatsApp gossip groups, and end-of-term administrative panic.",
-        "LUCY OS: One unified real-time operational engine connecting School Owners, Principals, Faculty, Parents, and Scholars."
+        "LUCY brings school owners, principals, staff, parents, and students together."
       ]
     },
 
@@ -293,7 +293,7 @@ export default function PresentationDeck() {
       id: "core_philosophy",
       tag: "Act 02 // The Architectural Shift",
       title: "Software Must Execute The Work, Not Just Host It",
-      sub: "Scanning paper into PDFs is not innovation. LUCY executes the underlying cognitive workload autonomously—computing weighted marklists, preventing schedule collisions, and streaming live campus telemetry.",
+      sub: "LUCY calculates weighted grades, helps prevent timetable clashes, and shows school updates in one place.",
       content: (
         <div className="space-y-4 w-full text-left">
           <div className="space-y-4">
@@ -304,7 +304,7 @@ export default function PresentationDeck() {
               },
               {
                 manual: "Administrative staff spend 3 full days printing, sorting, stamping, and manually sealing paper report cards.",
-                lucy: "Cryptographically verified, school-branded digital PDF report dossiers generated in 60 seconds with QR verification."
+                lucy: "Create school-branded PDF reports with a QR code for verification."
               },
               {
                 manual: "Parents endure a 90-day communication blackout, discovering learning obstacles only after term finals are finished.",
@@ -359,8 +359,8 @@ export default function PresentationDeck() {
             />
             <ProjectorCard
               icon={FileText}
-              title="60-Second Report Dossiers"
-              desc="Generate elegant, school-branded PDF report cards with QR security stamps and principal signatures for hundreds of scholars in 60 seconds."
+              title="Student reports"
+              desc="Create school-branded PDF report cards with QR verification and principal signatures."
               badge="60 Seconds"
               delay={0.2}
             />
@@ -396,7 +396,7 @@ export default function PresentationDeck() {
             <ProjectorCard
               icon={MessageSquare}
               title="Boundary-Enforced School Chat"
-              desc="Official institutional messaging keeps teacher phone numbers private with automated evening quiet hours to protect faculty wellbeing."
+              desc="School messages keep teacher phone numbers private and pause notifications during quiet hours."
               badge="Private & Safe"
               delay={0.2}
             />
@@ -458,8 +458,8 @@ export default function PresentationDeck() {
     // ──────────────────── 6. SOLUTION 4: FINANCIAL AUTONOMY ───────────────
     {
       id: "sol_finance",
-      tag: "Act 06 // Institutional Capital",
-      title: "Instant Mobile Settlement & 100% Ledger Precision",
+      tag: "School payments",
+      title: "Mobile fee payments",
       sub: "Direct Telebirr, CBE Birr, and card payments reconcile automatically. School owners monitor live tuition revenues, arrears, and operating costs.",
       content: (
         <div className="space-y-4 w-full text-left">
@@ -471,7 +471,7 @@ export default function PresentationDeck() {
             <ProjectorCard
               icon={CreditCard}
               title="Automated Digital Invoices"
-              desc="Parents settle tuition via Telebirr, CBE Birr, or card, receiving verified digital receipts with instant ledger reconciliation."
+              desc="Parents can pay fees by mobile money or card and receive digital receipts."
               badge="Instant Settlement"
               delay={0.15}
             />
@@ -486,7 +486,7 @@ export default function PresentationDeck() {
         </div>
       ),
       technicalAppendix: [
-        "Double-entry bookkeeping ledger prevents unauthorized balance overrides.",
+        "Payment records track changes to account balances.",
         "Instant settlement webhooks update student tuition records without manual data entry."
       ]
     },
@@ -496,21 +496,21 @@ export default function PresentationDeck() {
       id: "sol_sanctuary",
       tag: "Act 07 // Student Wellbeing",
       title: "The Sanctuary: Anonymous Student Mental Health & Safety",
-      sub: "Scholars in Grades 7–12 cannot excel academically if they are suffering in silence. A protected, zero-doxxing space with real-time PII shields and faculty guidance.",
+      sub: "Students in grades 7–12 can use peer support and contact school staff when they need help.",
       content: (
         <div className="space-y-4 w-full text-left">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <ProjectorCard
               icon={HeartHandshake}
-              title="Anonymous Peer Uplink"
-              desc="Students discuss academic anxiety and peer pressure with a fellow secondary scholar across the school network without stigma."
+              title="Anonymous peer support"
+              desc="Students can discuss school stress and peer pressure with another student."
               badge="Grades 7–12"
               delay={0.05}
             />
             <ProjectorCard
               icon={GraduationCap}
               title="Verified Educator Mentorship"
-              desc="Scholars connect with verified faculty counselors for confidential academic advice and emotional encouragement."
+              desc="Students can contact approved school staff for advice and support."
               badge="Verified Faculty"
               delay={0.1}
             />
@@ -542,7 +542,7 @@ export default function PresentationDeck() {
       id: "sol_security",
       tag: "Act 08 // Enterprise Security",
       title: "Permanent Cloud Records & Immutable Audit Trails",
-      sub: "Academic marks and institutional finances protected with per-school isolation enforced on every request, role-based boundaries, and zero on-premise hardware costs.",
+      sub: "School grades and finances are protected by access controls for each school.",
       content: (
         <div className="space-y-4 w-full text-left">
           <div className="grid grid-cols-2 gap-4">
@@ -552,7 +552,7 @@ export default function PresentationDeck() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <ProjectorCard
               icon={TerminalIcon}
-              title="Cryptographic Audit Ledger"
+              title="Activity log"
               desc="Every mark entry, fee adjustment, and record modification is permanently logged with exact user attribution and timestamps."
               badge="100% Traceable"
               delay={0.15}
@@ -569,7 +569,7 @@ export default function PresentationDeck() {
       ),
       technicalAppendix: [
         "Every request is authorized against the caller's school and role, with database row-level security as an additional layer.",
-        "Automatic cloud snapshot backups ensure zero institutional data loss."
+        "Cloud backups help restore school data."
       ]
     },
 
@@ -584,8 +584,8 @@ export default function PresentationDeck() {
           {[
             { step: "01", title: "Zero-Friction Operations", desc: "Automating repetitive workflows reclaims dozens of hours every week for teachers and administrators." },
             { step: "02", title: "Energized Faculty", desc: "Educators invest reclaimed energy into richer lesson pacing and individualized student mentorship." },
-            { step: "03", title: "Continuous Transparency", desc: "Live parent portals build deep, enduring institutional trust and eliminate communication blackouts." },
-            { step: "04", title: "Thriving Scholars", desc: "Students feel safe, valued, and motivated—accelerating exam performance and emotional wellbeing." },
+            { step: "03", title: "Continuous Transparency", desc: "Parent accounts make grades, fees, and school messages easier to follow." },
+            { step: "04", title: "Supported students", desc: "Students can get support and stay connected to their school." },
             { step: "05", title: "Campus Market Dominance", desc: "Exceptional parent loyalty and academic prestige drive word-of-mouth waitlists and enrollment growth." }
           ].map((item, idx) => (
             <motion.div
@@ -673,7 +673,7 @@ export default function PresentationDeck() {
       ),
       technicalAppendix: [
         "Complete 4-month academic term trial covers unlimited teachers, students, and parent accounts.",
-        "Dedicated institutional customer support at support@5-cn.net."
+        "School support at support@5-cn.net."
       ]
     }
   ];

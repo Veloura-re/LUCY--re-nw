@@ -180,7 +180,7 @@ export function IDCardModal({ isOpen, onClose, user, type, schoolName = "LUCY AC
                                     </div>
 
                                     <div className="space-y-0.5 sm:space-y-1">
-                                        <p className="text-[7px] font-medium text-slate-400 dark:text-zinc-600 uppercase tracking-widest">{type === "STUDENT" ? "Guardian Registry" : "Qualification / Title"}</p>
+                                        <p className="text-[7px] font-medium text-slate-400 dark:text-zinc-600 uppercase tracking-widest">{type === "STUDENT" ? "Guardian details" : "Qualification / Title"}</p>
                                         <p className="text-[10px] sm:text-xs font-medium text-slate-900 dark:text-white uppercase truncate">
                                             {type === "STUDENT" 
                                                 ? <>{user.guardianName || "N/A"} • <span className="text-eduGreen-500 uppercase">{user.guardianRelation || "Guardian"}</span></>
@@ -319,7 +319,7 @@ export function IDCardModal({ isOpen, onClose, user, type, schoolName = "LUCY AC
                                 <div className="relative z-10 h-[6mm] bg-slate-100/40 dark:bg-black/40 border-t border-slate-200 dark:border-white/5 flex items-center justify-between px-[5mm]">
                                     <div className="flex items-center gap-1 opacity-40">
                                         <ShieldCheck className="w-[3mm] h-[3mm]" />
-                                        <span className="text-[4.5pt] font-medium uppercase tracking-[0.2em]">Verified Registry Interface</span>
+                                        <span className="text-[4.5pt] font-medium uppercase tracking-[0.2em]">Verified school record</span>
                                     </div>
                                     <div className="flex items-center gap-1">
                                         <div className="w-[1mm] h-[1mm] rounded-full bg-eduGreen-500 shadow-[0_0_5px_#3BD68D]" />
@@ -368,7 +368,7 @@ export function IDCardModal({ isOpen, onClose, user, type, schoolName = "LUCY AC
                                         {qrValue ? <QRCode value={qrValue} size={110} level="H" /> : <div className="w-[110px] h-[110px]" />}
                                     </div>
                                     <div className="text-center">
-                                        <p className="text-[5.5pt] font-medium uppercase tracking-[0.2em] text-slate-400 dark:text-zinc-500">Validation Protocol</p>
+                                        <p className="text-[5.5pt] font-medium uppercase tracking-[0.2em] text-slate-400 dark:text-zinc-500">Verification</p>
                                         <p className="text-[4pt] font-medium text-slate-500 dark:text-zinc-700 uppercase tracking-widest">Cloud Encrypted Access</p>
                                     </div>
                                 </div>

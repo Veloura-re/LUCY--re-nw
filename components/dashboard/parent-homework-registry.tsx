@@ -61,7 +61,7 @@ export default function ParentHomeworkRegistry({ initialAssignments, studentName
                         <span className="text-[10px] font-bold text-zinc-600 dark:text-zinc-500 uppercase tracking-[0.4em]">Academic Observatory v1.0</span>
                     </div>
                     <h2 className="text-4xl md:text-6xl font-black tracking-tighter text-zinc-900 dark:text-white italic leading-none uppercase">
-                        SCHOLASTIC <span className="text-zinc-800 dark:text-zinc-200 not-italic">REGISTRY</span>
+                        HOMEWORK <span className="text-zinc-800 dark:text-zinc-200 not-italic">LIST</span>
                     </h2>
                     <div className="flex items-center gap-3 mt-4">
                         <span className="px-4 py-1.5 bg-zinc-200 dark:bg-white/5 border border-zinc-300 dark:border-white/10 rounded-full text-[9px] font-black uppercase text-zinc-600 dark:text-zinc-400 tracking-widest">{studentName}</span>
@@ -74,7 +74,7 @@ export default function ParentHomeworkRegistry({ initialAssignments, studentName
                     <input 
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        placeholder="FILTER REGISTRY..." 
+                        placeholder="Search homework…"
                         className="w-full bg-white/40 dark:bg-[#050505]/40 backdrop-blur-xl border border-zinc-200 dark:border-white/5 rounded-[1.5rem] h-14 pl-14 text-[10px] font-black tracking-widest text-zinc-900 dark:text-white ring-0 focus:border-zinc-300 dark:border-white/20 transition-all placeholder:text-zinc-800 dark:text-zinc-200 outline-none"
                     />
                 </div>
@@ -86,7 +86,7 @@ export default function ParentHomeworkRegistry({ initialAssignments, studentName
                     <div className="space-y-1">
                         <span className="text-[9px] font-mono text-eduGreen-500 font-bold uppercase tracking-widest flex items-center gap-1.5">
                             <Sparkles className="w-3.5 h-3.5" />
-                            Parent-to-Student Uplink
+                            Student homework
                         </span>
                         <h3 className="text-xl md:text-2xl font-black uppercase text-zinc-900 dark:text-white tracking-tight">
                             Transmit Study Screenshot or Note to {studentName}
@@ -119,8 +119,8 @@ export default function ParentHomeworkRegistry({ initialAssignments, studentName
                 {filteredAssignments.length === 0 && (
                     <div className="col-span-full py-32 flex flex-col items-center justify-center bg-white/40 dark:bg-[#050505]/40 backdrop-blur-xl border border-zinc-200 dark:border-white/5 rounded-[3.5rem] text-center">
                         <Activity className="w-12 h-12 text-zinc-800 dark:text-zinc-200 mb-6 animate-pulse" />
-                        <h3 className="text-xl font-black text-zinc-700 italic uppercase">Registry Buffer Empty</h3>
-                        <p className="text-[10px] font-bold text-zinc-600 uppercase tracking-widest mt-2">No synchronized dispatches found for the current filter parameters.</p>
+                        <h3 className="text-xl font-black text-zinc-700 italic uppercase">No homework found</h3>
+                        <p className="text-[10px] font-bold text-zinc-600 uppercase tracking-widest mt-2">No homework matches these filters.</p>
                     </div>
                 )}
             </div>
@@ -260,14 +260,14 @@ export default function ParentHomeworkRegistry({ initialAssignments, studentName
                                             ) : selectedAssignment.submission ? (
                                                 <div className="p-6 sm:p-10 bg-amber-500/5 border border-amber-500/20 rounded-2xl sm:rounded-[2.5rem] space-y-4 text-center">
                                                     <Activity className="w-10 h-10 text-amber-600 dark:text-amber-500 mx-auto animate-pulse" />
-                                                    <h4 className="text-xl font-black text-amber-600 dark:text-amber-500 italic uppercase">Coursework Under Review</h4>
-                                                    <p className="text-[10px] font-bold text-zinc-600 dark:text-zinc-500 uppercase tracking-widest">Submission detected. Pending educator evaluation.</p>
+                                                    <h4 className="text-xl font-black text-amber-600 dark:text-amber-500 italic uppercase">Waiting for a grade</h4>
+                                                    <p className="text-[10px] font-bold text-zinc-600 dark:text-zinc-500 uppercase tracking-widest">The teacher has not graded this work yet.</p>
                                                 </div>
                                             ) : (
                                                 <div className="p-6 sm:p-10 bg-zinc-100/50 dark:bg-zinc-900/50 border border-zinc-300 dark:border-zinc-800 rounded-2xl sm:rounded-[2.5rem] space-y-4 text-center">
                                                     <AlertCircle className="w-10 h-10 text-zinc-700 mx-auto" />
-                                                    <h4 className="text-xl font-black text-zinc-600 italic uppercase">Dispatch Pending Submission</h4>
-                                                    <p className="text-[10px] font-bold text-zinc-700 uppercase tracking-widest">No coursework detected in registry for this task.</p>
+                                                    <h4 className="text-xl font-black text-zinc-600 italic uppercase">Not submitted yet</h4>
+                                                    <p className="text-[10px] font-bold text-zinc-700 uppercase tracking-widest">The student has not submitted this homework.</p>
                                                 </div>
                                             )}
                                         </div>

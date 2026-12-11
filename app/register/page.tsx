@@ -19,13 +19,13 @@ export default function RegisterPage() {
         {
             title: "School Director",
             icon: Building2,
-            desc: "Complete institutional management. Deploy LUCY for your entire school infrastructure.",
+            desc: "Manage your school with LUCY, from attendance and classes to billing.",
             href: "/register/director",
             color: "text-emerald-600 dark:text-emerald-400",
             bg: "bg-emerald-50 dark:bg-emerald-900/10",
             border: "border-emerald-500/30",
             glow: "from-emerald-500/40",
-            tag: "Institutional"
+            tag: "For schools"
         },
         {
             title: "Parent Portal",

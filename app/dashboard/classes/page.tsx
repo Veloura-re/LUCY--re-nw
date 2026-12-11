@@ -49,7 +49,7 @@ export default async function ClassesPage() {
     return (
         <Suspense fallback={
             <div className="min-h-[60vh] flex items-center justify-center">
-                <SpringingLoader message="Mapping Institutional Hierarchy..." />
+                <SpringingLoader message="Loading classes" />
             </div>
         }>
             <ClassesClientWrapper 

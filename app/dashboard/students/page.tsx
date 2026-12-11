@@ -39,7 +39,7 @@ export default async function StudentsPage() {
     }
 
     return (
-        <Suspense fallback={<div className="min-h-[60vh] flex items-center justify-center"><SpringingLoader message="Synthesizing Registry..." /></div>}>
+        <Suspense fallback={<div className="min-h-[60vh] flex items-center justify-center"><SpringingLoader message="Loading students" /></div>}>
             <StudentsClientWrapper 
                 initialStudents={students || []}
                 initialGrades={grades || []}

@@ -9,7 +9,7 @@ interface StudentRegistryPrintProps {
 }
 
 export const StudentRegistryPrint = React.forwardRef<HTMLDivElement, StudentRegistryPrintProps>(
-    ({ students, title = "Official Student Registry" }, ref) => {
+    ({ students, title = "Official Students" }, ref) => {
         // Group students by class
         const groupedStudents = students.reduce((acc: any, student: any) => {
             const className = student.class?.name || "Unassigned";
@@ -25,7 +25,7 @@ export const StudentRegistryPrint = React.forwardRef<HTMLDivElement, StudentRegi
                 {/* Branding / Header */}
                 <div className="flex justify-between items-start border-b-2 border-black pb-8 mb-10">
                     <div>
-                        <h1 className="text-4xl font-bold tracking-tighter uppercase italic">LUCY <span className="text-zinc-600 dark:text-zinc-400 not-italic">Institutional Network</span></h1>
+                        <h1 className="text-4xl font-bold tracking-tighter uppercase italic">LUCY <span className="text-zinc-600 dark:text-zinc-400 not-italic">School network</span></h1>
                         <p className="text-xs font-bold uppercase tracking-[0.3em] mt-2 text-zinc-600 dark:text-zinc-500">{title}</p>
                     </div>
                     <div className="text-right">
@@ -83,8 +83,8 @@ export const StudentRegistryPrint = React.forwardRef<HTMLDivElement, StudentRegi
 
                         {/* Footer for the page */}
                         <div className="mt-8 flex justify-between items-center text-[8px] font-bold text-zinc-700 dark:text-zinc-300 uppercase tracking-[0.4em]">
-                            <span>LUCY System Protocol :: Registry Export</span>
-                            <span>Institutional Verification Required</span>
+                            <span>LUCY student list</span>
+                            <span>School verification required</span>
                         </div>
                     </div>
                 ))}

@@ -202,7 +202,7 @@ export default function MarklistEntryPage() {
             });
 
             if (res.ok) {
-                toast.success("All grades secured & synced to campus ledger!");
+                toast.success("Grades saved.");
                 setInitialStudents(JSON.parse(JSON.stringify(students)));
                 // Update persistent cache
                 setClientCache(`marklist_exam_${marklistId}`, { exam, students }, 15 * 60 * 1000, true);
@@ -247,15 +247,15 @@ export default function MarklistEntryPage() {
         return { avg, passPct };
     };
 
-    if (fetching && !exam) return <div className="min-h-[60vh] flex items-center justify-center"><SpringingLoader message="Loading Grading Sheet" /></div>;
+    if (fetching && !exam) return <div className="min-h-[60vh] flex items-center justify-center"><SpringingLoader message="Loading grade sheet" /></div>;
     
     if (!exam) {
         if (isTimeoutError) {
             return (
                 <div className="min-h-[60vh] flex items-center justify-center p-6">
                     <NetworkRetryState
-                        title="Assessment Sync In Progress"
-                        description="Connection to the grading ledger is slow or interrupted. Your data is protected."
+                        title="Grade sheet unavailable"
+                        description="We couldn't load the grade sheet. Check your connection and try again."
                         retryAttempt={retryAttemptCount}
                         onRetry={() => fetchDetails(0)}
                     />
@@ -269,7 +269,7 @@ export default function MarklistEntryPage() {
                     Assessment Not Found
                 </h2>
                 <p className="text-xs text-zinc-600 dark:text-zinc-400 max-w-md">
-                    This assessment record could not be found in your school&apos;s active term ledger.
+                    We couldn&apos;t find this assessment in the current term.
                 </p>
                 <div className="flex items-center gap-3 mt-4">
                     <Button
@@ -358,7 +358,7 @@ export default function MarklistEntryPage() {
                         onClick={() => handlePrint()}
                         className="h-12 px-6 rounded-xl font-black text-[10px] uppercase tracking-widest bg-eduGreen-600 border-eduGreen-500 text-zinc-900 dark:text-white hover:bg-eduGreen-500 shadow-lg shadow-eduGreen-900/20 active:scale-95 transition-all"
                     >
-                        <Printer className="w-4 h-4 mr-2" /> Export PDF Registry
+                        <Printer className="w-4 h-4 mr-2" /> Export PDF
                     </Button>
 
                     <Button
@@ -388,7 +388,7 @@ export default function MarklistEntryPage() {
                         <table className="w-full text-left border-collapse">
                             <thead>
                                 <tr className="border-b border-slate-200 dark:border-zinc-800 text-[10px] font-black tracking-widest text-slate-500 dark:text-zinc-400 uppercase bg-slate-50/50 dark:bg-zinc-950/50">
-                                    <th className="p-4 sm:p-5">Scholar</th>
+                                    <th className="p-4 sm:p-5">Student</th>
                                     <th className="p-4 sm:p-5 text-center w-36">Score (/{exam.totalMarks})</th>
                                     <th className="p-4 sm:p-5 text-center w-28">Grade</th>
                                     <th className="p-4 sm:p-5">Feedback & Remarks</th>

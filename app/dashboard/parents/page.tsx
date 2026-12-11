@@ -225,7 +225,7 @@ export default function ParentsPage() {
                     {[
                         { title: "Universal Key Search", desc: "Easily find parents using only their child's unique student identifier." },
                         { title: "Direct Connectivity", desc: "Start conversations and share updates instantly from the management hub." },
-                        { title: "Unified Directory", desc: "Access verified institutional contacts in a secure, central location." }
+                        { title: "Unified Directory", desc: "Find school contacts in one place." }
                     ].map((feature, i) => (
                         <div key={i} className="p-8 rounded-[2rem] bg-zinc-200 dark:bg-white/50 dark:bg-zinc-950/50 border border-zinc-200 dark:border-zinc-900/50 space-y-3">
                             <div className="w-8 h-8 rounded-lg bg-eduGreen-950/20 border border-eduGreen-900/20 flex items-center justify-center">

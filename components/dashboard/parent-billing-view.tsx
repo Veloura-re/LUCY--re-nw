@@ -202,7 +202,7 @@ export function ParentBillingView({ user, students, school }: ParentBillingViewP
                     </div>
                     <div className="px-5 py-3 rounded-2xl bg-zinc-200 dark:bg-white/50 dark:bg-zinc-950/50 border border-zinc-200 dark:border-zinc-900 flex items-center gap-3">
                         <ShieldCheck className="w-4 h-4 text-eduGreen-500" />
-                        <span className="text-[10px] font-medium uppercase tracking-widest text-zinc-600 dark:text-zinc-400">Institutional Ledger</span>
+                        <span className="text-[10px] font-medium uppercase tracking-widest text-zinc-600 dark:text-zinc-400">School billing</span>
                     </div>
                 </div>
             </div>
@@ -302,7 +302,7 @@ export function ParentBillingView({ user, students, school }: ParentBillingViewP
                                                     </div>
 
                                                     <h3 className="text-lg font-medium text-zinc-900 dark:text-white tracking-tight leading-none mb-4 whitespace-nowrap overflow-hidden text-ellipsis">
-                                                        {activeTab === 'receipts' ? "Official Receipt" : "Institutional Dues"}
+                                                        {activeTab === 'receipts' ? "Official Receipt" : "School fees"}
                                                     </h3>
                                                     <div className="space-y-2">
                                                         {items.slice(0, 3).map((item: any, idx: number) => (

@@ -107,7 +107,7 @@ export default function StudentReportCardPage() {
 
             const responsePayload: any = await res.json();
             const remark = responsePayload?.remark;
-            toast.success("Faculty observation synchronized to Student Dossier.");
+            toast.success("Student note saved.");
             
             // Optimistically update remarks array in state
             setData((prev: any) => {
@@ -129,9 +129,9 @@ export default function StudentReportCardPage() {
 
     if (loading) return (
         <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 dark:bg-black">
-            <SpringingLoader message="Compiling Official Scholastic Synthesis..." />
+            <SpringingLoader message="Preparing student report" />
             <p className="text-[10px] font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-widest mt-4 animate-pulse">
-                Synthesizing Marks, Vitals & 3D Transcript
+                Loading grades and attendance…
             </p>
         </div>
     );
@@ -140,10 +140,10 @@ export default function StudentReportCardPage() {
         <div className="min-h-[60vh] flex flex-col items-center justify-center gap-4 text-center p-6">
             <GraduationCap className="w-12 h-12 text-eduGreen-500 animate-bounce" />
             <p className="text-zinc-900 dark:text-white font-black uppercase tracking-widest text-base">
-                {data?.error || "Scholastic Record Discovery Failed"}
+                {data?.error || "Student report unavailable"}
             </p>
             <p className="text-zinc-600 dark:text-zinc-400 text-xs max-w-md">
-                No matching student profile found for key "{studentId}". Please ensure a valid student profile is selected.
+                We couldn&apos;t find a student with ID &quot;{studentId}&quot;. Check the ID or select another student.
             </p>
             <div className="flex gap-3 mt-2">
                 <Button 
@@ -165,7 +165,7 @@ export default function StudentReportCardPage() {
 
     const { student, principal, term, grades = [], summary = {}, attendance = {}, remarks = [], canEditRemarks = false } = data;
     const schoolName = student?.school?.name || "LUCY Academic Institution";
-    const studentFullName = `${student?.firstName || ""} ${student?.lastName || ""}`.trim() || "Enrolled Scholar";
+    const studentFullName = `${student?.firstName || ""} ${student?.lastName || ""}`.trim() || "Enrolled Student";
     
     // Dual-Mode Cryptographically Verifiable URL:
     // Readable by public phone cameras via /verify/student/[id],
@@ -189,14 +189,14 @@ export default function StudentReportCardPage() {
                         onClick={() => router.push('/dashboard/reports/students')} 
                         className="rounded-2xl border-zinc-200 dark:border-zinc-800 bg-white/70 dark:bg-zinc-950/70 backdrop-blur-xl text-xs font-semibold uppercase tracking-widest hover:bg-zinc-100 dark:hover:bg-zinc-900 shadow-sm"
                     >
-                        <ArrowLeft className="w-4 h-4 mr-2" /> Back to Cohort
+                        <ArrowLeft className="w-4 h-4 mr-2" /> Back to class
                     </Button>
                     <Link href={`/dashboard/students/${student.id}`}>
                         <Button 
                             variant="outline" 
                             className="rounded-2xl border-zinc-200 dark:border-zinc-800 bg-white/70 dark:bg-zinc-950/70 backdrop-blur-xl text-xs font-semibold uppercase tracking-widest hover:border-eduGreen-500 hover:text-eduGreen-500 hover:bg-zinc-100 dark:hover:bg-zinc-900 shadow-sm"
                         >
-                            <User className="w-4 h-4 mr-2 text-eduGreen-500" /> Student Profile Dossier
+                            <User className="w-4 h-4 mr-2 text-eduGreen-500" /> Student profile
                         </Button>
                     </Link>
                 </div>
@@ -250,8 +250,8 @@ export default function StudentReportCardPage() {
 
                         {/* Top Margin Security Micro-Rule */}
                         <div className="relative z-10 text-center pb-2 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between text-[8px] font-mono uppercase tracking-[0.25em] text-zinc-500 dark:text-zinc-400">
-                            <span>LUCY Centralized Scholastic Ledger</span>
-                            <span className="font-bold text-eduGreen-600 dark:text-eduGreen-400">Document Page 1 of 2 • Scholastic Performance Record</span>
+                            <span>LUCY Centralized Grades</span>
+                            <span className="font-bold text-eduGreen-600 dark:text-eduGreen-400">Document Page 1 of 2 • Academic performance record</span>
                             <span>Audit Node Verified</span>
                         </div>
 
@@ -270,7 +270,7 @@ export default function StudentReportCardPage() {
                                 <div>
                                     <div className="flex items-center gap-2">
                                         <span className="text-[9px] font-mono font-bold text-eduGreen-600 dark:text-eduGreen-400 uppercase tracking-widest">
-                                            Official Scholastic Transcript
+                                            Official grade report
                                         </span>
                                         <span className="inline-block w-1.5 h-1.5 rounded-full bg-eduGreen-500 animate-pulse" />
                                     </div>
@@ -296,10 +296,10 @@ export default function StudentReportCardPage() {
                             </div>
                         </div>
 
-                        {/* Scholar Identity Dossier Card */}
+                        {/* Student Identity Dossier Card */}
                         <div className="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-4 my-6 p-5 bg-gradient-to-r from-zinc-50 via-white to-zinc-50 dark:from-zinc-900/60 dark:via-zinc-900/30 dark:to-zinc-900/60 border border-zinc-200 dark:border-zinc-800/80 rounded-2xl shadow-sm">
                             <div>
-                                <span className="text-[8px] font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400 font-bold">Scholar Name</span>
+                                <span className="text-[8px] font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400 font-bold">Student name</span>
                                 <p className="text-sm font-black text-zinc-900 dark:text-white uppercase tracking-tight mt-0.5">{studentFullName}</p>
                             </div>
                             <div>
@@ -307,9 +307,9 @@ export default function StudentReportCardPage() {
                                 <p className="text-sm font-mono font-bold text-zinc-900 dark:text-white mt-0.5">{student?.studentCode || "N/A"}</p>
                             </div>
                             <div>
-                                <span className="text-[8px] font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400 font-bold">Assigned Cohort</span>
+                                <span className="text-[8px] font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400 font-bold">Class</span>
                                 <p className="text-sm font-bold text-zinc-900 dark:text-white uppercase mt-0.5">
-                                    Grade {student?.class?.grade?.level || "—"} • {student?.class?.name || "Cohort Alpha"}
+                                    Grade {student?.class?.grade?.level || "—"} • {student?.class?.name || "Class"}
                                 </p>
                             </div>
                             <div>
@@ -438,7 +438,7 @@ export default function StudentReportCardPage() {
 
                         {/* Top Margin Security Micro-Rule */}
                         <div className="relative z-10 text-center pb-2 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between text-[8px] font-mono uppercase tracking-[0.25em] text-zinc-500 dark:text-zinc-400">
-                            <span>Institutional Verification & Credentials</span>
+                            <span>Verification</span>
                             <span className="font-bold text-eduGreen-600 dark:text-eduGreen-400">Document Page 2 of 2 • Official Academic Certificate</span>
                             <span>Cryptographic Seal Node</span>
                         </div>
@@ -450,7 +450,7 @@ export default function StudentReportCardPage() {
                                 Official Academic Credential & Standing
                             </div>
                             <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight text-zinc-900 dark:text-white">
-                                Certificate of Scholastic Standing
+                                Academic achievement certificate
                             </h2>
                             <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400 max-w-xl mx-auto mt-2">
                                 This certifies that <strong className="text-zinc-900 dark:text-white font-bold">{studentFullName}</strong> (Code: {student?.studentCode}) has completed the accredited curriculum evaluation at {schoolName} for the term of {term?.name}.
@@ -511,7 +511,7 @@ export default function StudentReportCardPage() {
                                             <Textarea 
                                                 value={remarkContent}
                                                 onChange={(e) => setRemarkContent(e.target.value)}
-                                                placeholder="Enter qualitative scholastic remarks, student growth dynamics, or homeroom observations..."
+                                                placeholder="Add comments about the student’s progress or behavior…"
                                                 className="min-h-[90px] text-xs bg-white dark:bg-zinc-950 border-eduGreen-500/40 rounded-xl"
                                             />
                                             <div className="flex items-center justify-end gap-2">
@@ -541,7 +541,7 @@ export default function StudentReportCardPage() {
                                     ) : (
                                         <div className="mt-3">
                                             <p className="text-xs text-zinc-700 dark:text-zinc-300 italic leading-relaxed">
-                                                "{latestRemark?.content || "Academic dossier audited and certified for institutional verification and official transcript synthesis."}"
+                                                "{latestRemark?.content || "No teacher comments added."}"
                                             </p>
                                         </div>
                                     )}
@@ -549,7 +549,7 @@ export default function StudentReportCardPage() {
 
                                 <div className="pt-3 mt-3 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between text-[9px] font-mono text-zinc-500">
                                     <span>Advisor: {latestRemark?.teacher?.name || "Homeroom Advisory Board"}</span>
-                                    <span className="text-eduGreen-600 dark:text-eduGreen-400 font-bold">Dossier Synced</span>
+                                    <span className="text-eduGreen-600 dark:text-eduGreen-400 font-bold">Report updated</span>
                                 </div>
                             </div>
                         </div>
@@ -568,7 +568,7 @@ export default function StudentReportCardPage() {
                                     Verified Official Academic Record
                                 </h3>
                                 <p className="text-xs text-zinc-600 dark:text-zinc-300">
-                                    Authenticity certified on the LUCY Centralized Scholastic Network.
+                                    Issued through LUCY for this school.
                                 </p>
                                 <div className="pt-1 flex flex-wrap items-center justify-center sm:justify-start gap-2 text-[8px] font-mono text-zinc-500 dark:text-zinc-400">
                                     <span className="px-2 py-0.5 rounded bg-zinc-200 dark:bg-zinc-800/80 border border-zinc-300 dark:border-zinc-700">
@@ -632,7 +632,7 @@ export default function StudentReportCardPage() {
                             className="relative z-10 w-full py-3 mt-4 bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 rounded-2xl flex items-center justify-center gap-2 cursor-pointer transition-all text-xs font-bold uppercase tracking-widest shadow-sm"
                         >
                             <RefreshCw className="w-4 h-4 text-eduGreen-500" />
-                            Return to Front Scholastic Transcript ↶
+                            Back to grade report ↶
                         </div>
 
                         {/* Document Footer Micro-Stamp */}
@@ -662,7 +662,7 @@ export default function StudentReportCardPage() {
                                 )}
                                 <div>
                                     <span className="text-[9px] font-mono font-black uppercase tracking-widest text-zinc-700 block">
-                                        Official Scholastic Performance Transcript
+                                        Official grade report
                                     </span>
                                     <h1 className="text-2xl font-black uppercase tracking-tight leading-none mt-1">{schoolName}</h1>
                                     <p className="text-xs text-zinc-600 mt-1">{student?.school?.address || "Official Academic Campus"}</p>
@@ -675,10 +675,10 @@ export default function StudentReportCardPage() {
                             </div>
                         </div>
 
-                        {/* Scholar Profile Box */}
+                        {/* Student profile Box */}
                         <div className="grid grid-cols-4 gap-4 p-4 border border-zinc-400 rounded-xl mb-6 text-xs bg-zinc-50">
                             <div>
-                                <span className="text-[9px] font-mono uppercase text-zinc-500 block">Scholar Name</span>
+                                <span className="text-[9px] font-mono uppercase text-zinc-500 block">Student name</span>
                                 <strong className="text-sm uppercase">{studentFullName}</strong>
                             </div>
                             <div>
@@ -686,7 +686,7 @@ export default function StudentReportCardPage() {
                                 <strong className="font-mono text-sm">{student?.studentCode}</strong>
                             </div>
                             <div>
-                                <span className="text-[9px] font-mono uppercase text-zinc-500 block">Class Cohort</span>
+                                <span className="text-[9px] font-mono uppercase text-zinc-500 block">Class</span>
                                 <strong>Grade {student?.class?.grade?.level} • {student?.class?.name}</strong>
                             </div>
                             <div>
@@ -743,7 +743,7 @@ export default function StudentReportCardPage() {
                     </div>
 
                     <div className="border-t border-zinc-400 pt-3 flex justify-between text-[9px] font-mono uppercase text-zinc-500">
-                        <span>LUCY OS Centralized Scholastic Network</span>
+                        <span>LUCY school reports</span>
                         <span>Continued on Page 2 for Official Certificate & Seal</span>
                         <span>Digest: {checksumHash}</span>
                     </div>
@@ -758,7 +758,7 @@ export default function StudentReportCardPage() {
                         <div className="flex items-center justify-between border-b-2 border-black pb-4 mb-6">
                             <div>
                                 <span className="text-[9px] font-mono font-black uppercase tracking-widest text-zinc-700 block">
-                                    Official Institutional Credential
+                                    Official school record
                                 </span>
                                 <h2 className="text-2xl font-black uppercase tracking-tight leading-none mt-1">{schoolName}</h2>
                             </div>
@@ -771,13 +771,13 @@ export default function StudentReportCardPage() {
                         {/* Certificate Body Text */}
                         <div className="text-center my-8 py-6 border-y-2 border-zinc-300">
                             <span className="text-xs font-mono font-bold uppercase tracking-widest text-zinc-500 block mb-2">
-                                Institutional Certificate of Academic Standing
+                                Academic achievement certificate
                             </span>
                             <h3 className="text-2xl font-black uppercase tracking-tight">
                                 {studentFullName}
                             </h3>
                             <p className="text-xs text-zinc-600 mt-2 max-w-lg mx-auto">
-                                Has demonstrated authenticated scholastic achievement during the {term?.name} academic session, earning the official standing of <strong className="font-black text-black">{summary?.standing || "SATISFACTORY"}</strong>.
+                                Completed the {term?.name} term with a standing of <strong className="font-black text-black">{summary?.standing || "SATISFACTORY"}</strong>.
                             </p>
                         </div>
 
@@ -787,7 +787,7 @@ export default function StudentReportCardPage() {
                                 Faculty Observations & Homeroom Advisory
                             </span>
                             <p className="text-xs italic text-zinc-800 leading-relaxed">
-                                "{latestRemark?.content || "Academic dossier audited and certified for institutional verification and official transcript synthesis."}"
+                                "{latestRemark?.content || "No teacher comments added."}"
                             </p>
                             <p className="text-[9px] font-mono text-zinc-500 mt-2 text-right">
                                 — {latestRemark?.teacher?.name || "Homeroom Class Advisor"}
@@ -804,7 +804,7 @@ export default function StudentReportCardPage() {
                                     Verified Official Academic Record
                                 </h4>
                                 <p className="text-xs text-zinc-600">
-                                    Authenticity certified on the LUCY Centralized Scholastic Network.
+                                    Issued through LUCY for this school.
                                 </p>
                                 <p className="text-[9px] font-mono text-zinc-500 mt-1">
                                     Cryptographic Checksum: {checksumHash}
@@ -846,7 +846,7 @@ export default function StudentReportCardPage() {
                         </div>
 
                         <div className="border-t border-zinc-400 pt-3 flex justify-between text-[8px] font-mono uppercase text-zinc-500">
-                            <span>LUCY OS Centralized Scholastic Network</span>
+                            <span>LUCY school reports</span>
                             <span>End of Document (Page 2 of 2)</span>
                             <span>Tamper-Resistant Holographic Seal Verified</span>
                         </div>

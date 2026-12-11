@@ -219,8 +219,8 @@ export default function FinishedTermsArchivePage() {
                         </h3>
                         <p className="text-xs text-zinc-500 max-w-md mx-auto">
                             {selectedTermId !== "all"
-                                ? "No marklist dossiers are linked to the selected finished term."
-                                : "No finalized or completed term marklists exist in the institutional repository."}
+                                ? "No marklists are linked to this finished term."
+                                : "No finished term marklists found."}
                         </p>
                     </CardContent>
                 </Card>
@@ -289,14 +289,14 @@ export default function FinishedTermsArchivePage() {
                                         onClick={() => router.push(`/dashboard/marklist/view?configId=${conf.id}&archived=true`)}
                                         className="flex-1 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-200 text-xs font-semibold uppercase tracking-wider h-9 rounded-xl"
                                     >
-                                        Inspect Registry <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
+                                        View marklist <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
                                     </Button>
                                     <Button
                                         onClick={() => router.push(`/dashboard/marklist/view?configId=${conf.id}&autoPrint=true`)}
                                         variant="outline"
                                         size="icon"
                                         className="h-9 w-9 bg-zinc-100 dark:bg-zinc-900 border-zinc-300 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-xl"
-                                        title="Print Registry"
+                                        title="Print student list"
                                     >
                                         <Printer className="w-3.5 h-3.5" />
                                     </Button>

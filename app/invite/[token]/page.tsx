@@ -50,7 +50,7 @@ export default async function InvitePage({ params }: { params: Promise<{ token: 
                                 </p>
                             </div>
                             <p className="text-[11px] text-zinc-600 dark:text-zinc-500 uppercase tracking-widest font-semibold">
-                                Please contact your institutional administrator to provision a new access token.
+                                Ask your school administrator for a new invitation.
                             </p>
                         </CardContent>
                     </Card>
@@ -121,7 +121,7 @@ export default async function InvitePage({ params }: { params: Promise<{ token: 
                             Account Provisioning
                         </CardTitle>
                         <CardDescription className="text-zinc-600 dark:text-zinc-500 text-sm mt-2">
-                            Please verify your identity and set a secure password to initialize your institutional access.
+                            Confirm your details and set a password to access your school account.
                         </CardDescription>
                     </CardHeader>
 

@@ -112,9 +112,9 @@ export default function EventsPage() {
                 <div>
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-eduGreen-950/20 border border-eduGreen-900/30 text-[10px] font-medium text-eduGreen-500 uppercase tracking-widest mb-4">
                         <Calendar className="w-3 h-3 text-eduGreen-500" />
-                        <span>Institutional Timeline</span>
+                        <span>School calendar</span>
                     </div>
-                    <h1 className="text-4xl font-medium text-zinc-900 dark:text-white tracking-tight">Institutional Events</h1>
+                    <h1 className="text-4xl font-medium text-zinc-900 dark:text-white tracking-tight">School events</h1>
                     <p className="text-zinc-600 dark:text-zinc-500 mt-2 font-medium text-sm leading-relaxed max-w-2xl">
                         Orchestrate school activities, academic deadlines, and community engagements in a unified timeline.
                     </p>
@@ -188,7 +188,7 @@ export default function EventsPage() {
                     </div>
                     <div>
                         <p className="text-zinc-700 font-medium uppercase tracking-[0.4em] text-xs">No Scheduled Operations</p>
-                        <p className="text-zinc-800 dark:text-zinc-200 text-[10px] font-medium uppercase tracking-widest mt-2">Institutional registry is awaiting new entries</p>
+                        <p className="text-zinc-800 dark:text-zinc-200 text-[10px] font-medium uppercase tracking-widest mt-2">No events yet</p>
                     </div>
                 </div>
             )}
@@ -226,11 +226,11 @@ export default function EventsPage() {
                 <DialogContent className="bg-white dark:bg-zinc-950 border-zinc-200 dark:border-zinc-900 rounded-[2.5rem] p-6 md:p-10 max-w-[95vw] md:max-w-xl max-h-[85vh] overflow-y-auto shadow-[0_0_100px_rgba(0,0,0,0.8)]">
                     <DialogHeader className="mb-8">
                         <DialogTitle className="text-3xl font-medium text-zinc-900 dark:text-white tracking-tight">Event System</DialogTitle>
-                        <CardDescription className="text-zinc-600 font-medium uppercase tracking-widest text-[9px] mt-1">Initialize new institutional event sequence</CardDescription>
+                        <CardDescription className="text-zinc-600 font-medium uppercase tracking-widest text-[9px] mt-1">Add a school event</CardDescription>
                     </DialogHeader>
                     {createLoading ? (
                         <div className="py-12 flex justify-center items-center scale-90">
-                            <SpringingLoader message="Deploying Event Sequence" />
+                            <SpringingLoader message="Saving event" />
                         </div>
                     ) : (
                         <form onSubmit={handleCreate} className="space-y-8">
@@ -254,7 +254,7 @@ export default function EventsPage() {
                                 />
                             </div>
                             <div className="space-y-4">
-                                <label className="text-[10px] font-medium text-zinc-700 uppercase tracking-[0.3em] ml-2">Temporal Placement</label>
+                                <label className="text-[10px] font-medium text-zinc-700 uppercase tracking-[0.3em] ml-2">Date and time</label>
                                 <Input
                                     type="datetime-local"
                                     value={newEvent.date}
@@ -277,8 +277,8 @@ export default function EventsPage() {
                 onClose={() => setDeleteId(null)}
                 onConfirm={executeDelete}
                 title="Purge Event"
-                description="Are you sure you want to expunge this event from the institutional timeline? This action will synchronize across all faculty calendars."
-                confirmText="Expunge"
+                description="Delete this event? It will also be removed from staff calendars."
+                confirmText="Delete"
                 variant="danger"
             />
         </div>

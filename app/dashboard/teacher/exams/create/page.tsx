@@ -194,7 +194,7 @@ function CreateExamContent() {
                     id: Date.now() + Math.random().toString(36).substr(2, 9)
                 }));
                 setQuestions([...questions, ...newQs]);
-                toast.success(`${newQs.length} Questions Synthesized`);
+                toast.success(`${newQs.length} questions created`);
                 setIsAiOpen(false);
                 setAiText("");
             }
@@ -263,7 +263,7 @@ function CreateExamContent() {
                             {title || "Untitled Assessment"}
                         </h1>
                         <Badge variant="outline" className="hidden md:flex border-zinc-300 dark:border-zinc-800 text-zinc-600 dark:text-zinc-500 font-medium uppercase tracking-widest text-[8px]">
-                            Draft Protocol
+                            Draft exam
                         </Badge>
                     </div>
 
@@ -279,7 +279,7 @@ function CreateExamContent() {
                                     <div>
                                         <h2 className="text-2xl font-medium italic uppercase tracking-tight">{title || "Untitled Assessment"}</h2>
                                         <div className="flex items-center gap-4 mt-2">
-                                            <Badge variant="outline" className="border-eduGreen-900/30 text-eduGreen-500 text-[8px] uppercase tracking-widest leading-none py-1">Preview Protocol</Badge>
+                                            <Badge variant="outline" className="border-eduGreen-900/30 text-eduGreen-500 text-[8px] uppercase tracking-widest leading-none py-1">Preview exam</Badge>
                                             <span className="text-zinc-600 text-[10px] uppercase tracking-widest font-medium">Est. Duration: {duration}m</span>
                                         </div>
                                     </div>
@@ -351,7 +351,7 @@ function CreateExamContent() {
                                         <div className="flex items-center justify-between">
                                             <div className="space-y-0.5">
                                                 <Label className="text-xs font-medium text-zinc-800 dark:text-zinc-200 uppercase tracking-tight">Time Allocation</Label>
-                                                <p className="text-[10px] text-zinc-600 font-medium">Minutes until protocol completion</p>
+                                                <p className="text-[10px] text-zinc-600 font-medium">Time limit in minutes</p>
                                             </div>
                                             <div className="flex items-center gap-3 bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 rounded-xl p-3">
                                                 <input
@@ -492,7 +492,7 @@ function CreateExamContent() {
                 {questions.length === 0 && !extracting && (
                     <div className="space-y-12 py-10">
                         <div className="space-y-2 text-center md:text-left">
-                            <h2 className="text-3xl font-medium text-zinc-900 dark:text-white italic uppercase tracking-tighter">Choose Your <span className="text-eduGreen-500 not-italic">Creation Protocol</span></h2>
+                            <h2 className="text-3xl font-medium text-zinc-900 dark:text-white italic uppercase tracking-tighter">Choose Your <span className="text-eduGreen-500 not-italic">Exam type</span></h2>
                             <p className="text-zinc-600 font-medium uppercase tracking-[0.2em] text-[10px]">Specify the pedagogical DNA of your assessment</p>
                         </div>
 
@@ -502,7 +502,7 @@ function CreateExamContent() {
                                 animate={{ opacity: 1, y: 0 }}
                                 className="group cursor-pointer"
                                 onClick={() => {
-                                    setTitle("MCQ Assessment Protocol");
+                                    setTitle("Multiple-choice exam");
                                     addQuestion(); // MCQ is default
                                 }}
                             >
@@ -785,7 +785,7 @@ function CreateExamContent() {
                                             <Sparkles className="w-6 h-6 text-purple-500" /> Smart Architect
                                         </DialogTitle>
                                         <DialogDescription className="text-zinc-600 font-medium uppercase tracking-widest text-[9px]">
-                                            Synthesizing Assessment Protocol from Raw Data
+                                            Creating questions from your notes
                                         </DialogDescription>
                                     </DialogHeader>
 
@@ -861,7 +861,7 @@ function CreateExamContent() {
 
                                         <div className="flex items-center justify-between pt-2">
                                             <div className="flex items-center gap-3">
-                                                <span className="text-[7px] font-medium text-zinc-700 uppercase tracking-[0.2em]">Quantum Count:</span>
+                                                <span className="text-[7px] font-medium text-zinc-700 uppercase tracking-[0.2em]">Number of questions:</span>
                                                 <div className="flex bg-white dark:bg-zinc-950 rounded-lg p-0.5 border border-zinc-200 dark:border-zinc-900">
                                                     {[3, 5, 10].map(n => (
                                                         <button
@@ -884,7 +884,7 @@ function CreateExamContent() {
                                                 className="bg-purple-600 hover:bg-purple-500 text-zinc-900 dark:text-white font-medium uppercase tracking-widest px-8 h-12 rounded-xl shadow-xl shadow-purple-900/20 transition-all active:scale-95 gap-2"
                                             >
                                                 {!extracting && <Zap className="w-4 h-4" />}
-                                                Synthesize
+                                                Create
                                             </Button>
                                         </div>
                                     </div>
@@ -899,7 +899,7 @@ function CreateExamContent() {
 
                                         <div className="space-y-6">
                                             {[
-                                                { step: "01", title: "Data Ingestion", desc: "Paste your raw notes, transcripts, or specific curriculum topics into the terminal." },
+                                                { step: "01", title: "Add source material", desc: "Paste notes, transcripts, or topics here." },
                                                 { step: "02", title: "Intent Selection", desc: "Choose a mode. 'Analytical depth' focuses on essay-style reasoning, while 'Recall' targets facts." },
                                                 { step: "03", title: "Synthesis", desc: "LUCY processes the data and generates a formal assessment schema ready for review." }
                                             ].map((s, idx) => (

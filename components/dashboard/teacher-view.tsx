@@ -83,7 +83,7 @@ export function TeacherView({ user, initialData }: {
                         const attendanceRate = data.attendanceRate || "100%";
                         const missingCount = data.missingCount || 0;
                         setAttendanceSummary([
-                            { label: "Attendance Rate", value: attendanceRate, trend: "Institutional Avg", color: "text-eduGreen-500" },
+                            { label: "Attendance Rate", value: attendanceRate, trend: "School average", color: "text-eduGreen-500" },
                             { label: "Missing Records", value: missingCount.toString(), trend: "Today", color: missingCount > 0 ? "text-red-600 dark:text-red-500" : "text-zinc-600 dark:text-zinc-500" }
                         ]);
                         setPendingEvaluations(data.pendingEvaluations || 0);
@@ -162,7 +162,7 @@ export function TeacherView({ user, initialData }: {
                     </Link>
                     <Link href="/dashboard/teacher/exams" className="w-full sm:w-auto">
                         <Button className="w-full sm:w-auto bg-gradient-to-r from-eduGreen-600 to-emerald-700 hover:from-eduGreen-500 hover:to-emerald-600 text-white h-8 sm:h-12 px-2.5 sm:px-10 rounded-lg sm:rounded-xl font-medium text-[8px] sm:text-[10px] uppercase tracking-[0.1em] sm:tracking-[0.2em] shadow-xl shadow-eduGreen-950/40 transition-all hover:scale-105 active:scale-95 border border-zinc-300 dark:border-white/10">
-                            <Plus className="mr-1.5 sm:mr-3 h-3 w-3 sm:h-5 sm:w-5" /> Exam Registry
+                            <Plus className="mr-1.5 sm:mr-3 h-3 w-3 sm:h-5 sm:w-5" /> Exams
                         </Button>
                     </Link>
                 </div>
@@ -187,7 +187,7 @@ export function TeacherView({ user, initialData }: {
                                                 <div className="p-2 sm:p-4 bg-white/15 rounded-lg sm:rounded-2xl backdrop-blur-md border border-white/20">
                                                     <Plus className="w-4 h-4 sm:w-6 sm:h-6 text-white" />
                                                 </div>
-                                                <span className="text-[7px] sm:text-[10px] font-medium text-white/50 uppercase tracking-[0.2em] sm:tracking-[0.3em]">Module Registry</span>
+                                                <span className="text-[7px] sm:text-[10px] font-medium text-white/50 uppercase tracking-[0.2em] sm:tracking-[0.3em]">Subjects</span>
                                             </div>
                                             <h3 className="text-base sm:text-3xl font-medium text-white tracking-tight">EXAM BUILDER</h3>
                                             <p className="text-eduGreen-100/70 text-[10px] sm:text-sm font-medium mt-0.5 sm:mt-3">Construct custom assessments with full control.</p>
@@ -259,7 +259,7 @@ export function TeacherView({ user, initialData }: {
                             </div>
                             <div className="text-center p-4">
                                 <p className="text-zinc-600 font-medium uppercase tracking-[0.3em] text-[10px] sm:text-xs">No Nodes Discovered</p>
-                                <p className="text-zinc-800 dark:text-zinc-200 text-[8px] sm:text-[10px] font-medium uppercase tracking-widest mt-2 sm:mt-3 max-w-sm">Institutional assignments have not been established. Contact administration for grid access.</p>
+                                <p className="text-zinc-800 dark:text-zinc-200 text-[8px] sm:text-[10px] font-medium uppercase tracking-widest mt-2 sm:mt-3 max-w-sm">No classes are assigned to you yet. Contact your school administrator.</p>
                             </div>
                         </div>
                     ) : (
@@ -286,12 +286,12 @@ export function TeacherView({ user, initialData }: {
                                             <CardTitle className="text-xl sm:text-2xl md:text-4xl font-medium text-white tracking-tight leading-none italic uppercase">
                                                 Homeroom<br />Authority
                                             </CardTitle>
-                                            <p className="text-eduGreen-100/60 font-medium text-[8px] sm:text-[10px] mt-2 sm:mt-4 uppercase tracking-[0.2em] sm:tracking-[0.3em]">Institutional Presence Registry</p>
+                                            <p className="text-eduGreen-100/60 font-medium text-[8px] sm:text-[10px] mt-2 sm:mt-4 uppercase tracking-[0.2em] sm:tracking-[0.3em]">Attendance</p>
                                         </CardHeader>
 
                                         <CardContent className="p-4 sm:p-10 pt-2 sm:pt-4 relative z-10 flex-1">
                                             <p className="text-white/80 text-xs sm:text-sm font-medium leading-relaxed">
-                                                Execute daily attendance protocols and manage human capital for your assigned cohort.
+                                                Take attendance for your assigned class.
                                             </p>
                                         </CardContent>
 
@@ -374,11 +374,11 @@ export function TeacherView({ user, initialData }: {
                     transition={{ delay: 0.3 }}
                     className="lg:col-span-4 space-y-3.5 sm:space-y-10"
                 >
-                    {/* Attendance Registry */}
+                    {/* Attendance */}
                     <Card className="bg-white/40 dark:bg-zinc-950/40 backdrop-blur-3xl border-zinc-200 dark:border-white/5 shadow-xl sm:shadow-2xl rounded-xl sm:rounded-3xl overflow-hidden border-t-white/10">
                         <CardHeader className="border-b border-zinc-200 dark:border-white/5 pb-3 sm:pb-8 p-3.5 sm:p-10">
                             <CardTitle className="text-[8px] sm:text-[10px] font-medium text-zinc-900 dark:text-white uppercase tracking-[0.2em] sm:tracking-[0.3em] flex items-center gap-2 sm:gap-3">
-                                <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-eduGreen-500" /> Attendance Registry
+                                <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-eduGreen-500" /> Attendance
                             </CardTitle>
                         </CardHeader>
                         <CardContent className="p-3.5 sm:p-10 space-y-2.5 sm:space-y-6">
@@ -463,7 +463,7 @@ export function TeacherView({ user, initialData }: {
                                     </div>
                                 ) : (
                                     <div className="py-6 sm:py-12 bg-zinc-200 dark:bg-white/5 border border-dashed border-zinc-300 dark:border-white/10 rounded-xl sm:rounded-[2rem] text-center">
-                                        <p className="text-[8px] sm:text-[9px] font-black text-zinc-700 uppercase tracking-widest italic">Smart Registry Clear</p>
+                                        <p className="text-[8px] sm:text-[9px] font-black text-zinc-700 uppercase tracking-widest italic">No attendance records yet</p>
                                     </div>
                                 )}
                             </div>
@@ -480,7 +480,7 @@ export function TeacherView({ user, initialData }: {
                     <Card className="bg-white/40 dark:bg-zinc-950/40 backdrop-blur-3xl border-zinc-200 dark:border-white/5 shadow-xl sm:shadow-2xl rounded-xl sm:rounded-3xl overflow-hidden border-t-white/10">
                         <CardHeader className="border-b border-zinc-200 dark:border-white/5 pb-3 sm:pb-8 p-3.5 sm:p-10">
                             <CardTitle className="text-[8px] sm:text-[10px] font-medium text-zinc-900 dark:text-white uppercase tracking-[0.2em] sm:tracking-[0.3em] flex items-center gap-2 sm:gap-3">
-                                <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-eduGreen-500" /> Scholastic Ledger
+                                <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-eduGreen-500" /> Grades
                             </CardTitle>
                         </CardHeader>
                         <CardContent className="p-3.5 sm:p-10 space-y-2.5 sm:space-y-5">

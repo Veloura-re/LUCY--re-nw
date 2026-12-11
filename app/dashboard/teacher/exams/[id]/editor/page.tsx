@@ -165,7 +165,7 @@ export default function ExamEditorPage() {
         }
     };
 
-    if (loading) return <SpringingLoader message="Synthesizing Assessment Data" />;
+    if (loading) return <SpringingLoader message="Loading exam" />;
 
     return (
         <div className="min-h-screen bg-white dark:bg-zinc-950 pb-40">
@@ -304,7 +304,7 @@ export default function ExamEditorPage() {
                                     {q.type === "LONG" && (
                                         <div className="space-y-4">
                                             <div className="space-y-2">
-                                                <label className="text-[9px] font-black text-zinc-600 uppercase tracking-[0.2em] ml-2">Grading Intelligence Criteria</label>
+                                                <label className="text-[9px] font-black text-zinc-600 uppercase tracking-[0.2em] ml-2">Grading criteria</label>
                                                 <Textarea
                                                     value={q.criteria}
                                                     onChange={e => updateQuestion(i, { criteria: e.target.value })}
@@ -385,7 +385,7 @@ export default function ExamEditorPage() {
                         </DialogTrigger>
                         <DialogContent className="bg-white dark:bg-zinc-950 border-zinc-200 dark:border-zinc-900 rounded-[3rem] p-12 max-w-2xl">
                             <DialogHeader>
-                                <DialogTitle className="text-4xl font-black text-zinc-900 dark:text-white italic uppercase italic mb-2">Cognitive Synthesis</DialogTitle>
+                                <DialogTitle className="text-4xl font-black text-zinc-900 dark:text-white italic uppercase italic mb-2">Question suggestions</DialogTitle>
                                 <DialogDescription className="text-zinc-600 dark:text-zinc-500 font-bold uppercase tracking-widest text-[10px]">Convert drafts into valid assessment schools</DialogDescription>
                             </DialogHeader>
                             <Textarea

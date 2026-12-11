@@ -69,7 +69,7 @@ export default function ExamRoomPage({ params }: { params: Promise<{ id: string 
 
         const handleOnline = () => {
             setIsOnline(true);
-            toast.success("Telemetry Re-established. Online mode restored.", { icon: <Wifi className="w-4 h-4 text-emerald-400" /> });
+            toast.success("Connection restored.", { icon: <Wifi className="w-4 h-4 text-emerald-400" /> });
         };
 
         const handleOffline = () => {

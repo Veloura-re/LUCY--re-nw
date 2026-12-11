@@ -215,7 +215,7 @@ function StudentProfileContent() {
             });
 
             if (res.ok) {
-                toast.success("Student Dossier Synchronized");
+                toast.success("Student profile saved.");
                 setIsEditing(false);
                 fetchStudentData();
             } else {
@@ -224,7 +224,7 @@ function StudentProfileContent() {
             }
         } catch (err) {
             console.error(err);
-            toast.error("Smart Link Failure: Request Timed Out");
+            toast.error("The request took too long. Please try again.");
         } finally {
             setSubmitting(false);
         }
@@ -239,7 +239,7 @@ function StudentProfileContent() {
                 body: JSON.stringify({ content: newRemark, term: "CURRENT" })
             });
             if (res.ok) {
-                toast.success("Institutional Remark Synchronized");
+                toast.success("Note saved.");
                 setNewRemark("");
                 setIsAddingRemark(false);
                 fetchStudentData();
@@ -272,7 +272,7 @@ function StudentProfileContent() {
             }
         } catch (e) {
             console.error(e);
-            toast.error("Smart Link Offline: Note lost");
+            toast.error("Could not save the note. Please try again.");
         } finally {
             setSubmitting(false);
         }
@@ -290,13 +290,13 @@ function StudentProfileContent() {
                 toast.error("Connection Jammed: AI Analysis Failed");
             }
         } catch (e) {
-            toast.error("Smart Link Offline: AI Server unreachable");
+            toast.error("Could not reach the AI service. Please try again.");
         } finally {
             setAnalyzing(false);
         }
     };
 
-    if (loading && !data?.student) return <div className="min-h-screen flex items-center justify-center"><SpringingLoader message="Synthesizing Student Dossier" /></div>;
+    if (loading && !data?.student) return <div className="min-h-screen flex items-center justify-center"><SpringingLoader message="Loading student details" /></div>;
     
     if (!data?.student) {
         if (isTimeoutError || data?.isTimeout) {
@@ -316,10 +316,10 @@ function StudentProfileContent() {
                     <GraduationCap className="w-8 h-8" />
                 </div>
                 <h2 className="text-xl font-bold uppercase tracking-wide text-zinc-900 dark:text-white">
-                    {data?.error || "Scholar Record Not Found"}
+                    {data?.error || "Student not found"}
                 </h2>
                 <p className="text-xs text-zinc-600 dark:text-zinc-400 max-w-md">
-                    This scholar ID could not be located in your school ledger. Please verify the enrollment code or return to registry.
+                    We couldn&apos;t find this student ID. Check the ID or return to the student list.
                 </p>
                 <div className="flex items-center gap-3 mt-4">
                     <Button
@@ -333,7 +333,7 @@ function StudentProfileContent() {
                         variant="outline"
                         className="rounded-xl px-6 font-bold uppercase text-[10px] tracking-widest h-11"
                     >
-                        Return to Registry
+                        Back to list
                     </Button>
                 </div>
             </div>
@@ -375,7 +375,7 @@ function StudentProfileContent() {
                         variant="ghost"
                         className="text-zinc-600 hover:text-zinc-900 dark:hover:text-white font-black uppercase tracking-widest text-[10px] gap-2"
                     >
-                        <ArrowLeft className="w-4 h-4" /> Return to Registry
+                        <ArrowLeft className="w-4 h-4" /> Back to list
                     </Button>
                     <CachedSyncBadge
                         isRevalidating={isRevalidating}
@@ -395,7 +395,7 @@ function StudentProfileContent() {
                         onClick={() => handleExportDossier()}
                         className="bg-eduGreen-600 hover:bg-eduGreen-500 text-white rounded-xl font-black uppercase text-[10px] tracking-widest h-12 px-6 flex items-center gap-2"
                     >
-                        Export Full Dossier
+                        Export student profile
                     </Button>
                     {isDirector && (
                         <Button
@@ -422,7 +422,7 @@ function StudentProfileContent() {
                 <DialogContent className="bg-white dark:bg-zinc-950 border-zinc-200 dark:border-zinc-900 text-zinc-900 dark:text-white max-w-[95vw] md:max-w-2xl max-h-[85vh] overflow-y-auto rounded-[2.5rem]">
                     <DialogHeader>
                         <DialogTitle className="text-xl font-black italic">Edit Student Profile</DialogTitle>
-                        <DialogDescription className="text-zinc-600 dark:text-zinc-500 font-bold uppercase tracking-widest text-[10px]">Update registry information</DialogDescription>
+                        <DialogDescription className="text-zinc-600 dark:text-zinc-500 font-bold uppercase tracking-widest text-[10px]">Update student details</DialogDescription>
                     </DialogHeader>
                     <form onSubmit={handleUpdateStudent} className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
                         <div className="md:col-span-2 flex justify-center py-4 bg-zinc-100/30 dark:bg-zinc-900/30 rounded-2xl">
@@ -613,7 +613,7 @@ function StudentProfileContent() {
                     <TabsTrigger value="academic" className="rounded-xl px-4 py-2 font-black uppercase tracking-widest text-[10px] data-[state=active]:bg-eduGreen-600 data-[state=active]:text-zinc-900 dark:text-white">Academic DNA</TabsTrigger>
                     <TabsTrigger value="terms" className="rounded-xl px-4 py-2 font-black uppercase tracking-widest text-[10px] data-[state=active]:bg-eduGreen-600 data-[state=active]:text-zinc-900 dark:text-white">Term Summary</TabsTrigger>
                     <TabsTrigger value="attendance" className="rounded-xl px-4 py-2 font-black uppercase tracking-widest text-[10px] data-[state=active]:bg-eduGreen-600 data-[state=active]:text-zinc-900 dark:text-white">Biometric Log</TabsTrigger>
-                    <TabsTrigger value="remarks" className="rounded-xl px-4 py-2 font-black uppercase tracking-widest text-[10px] data-[state=active]:bg-eduGreen-600 data-[state=active]:text-zinc-900 dark:text-white">Institutional Remarks</TabsTrigger>
+                    <TabsTrigger value="remarks" className="rounded-xl px-4 py-2 font-black uppercase tracking-widest text-[10px] data-[state=active]:bg-eduGreen-600 data-[state=active]:text-zinc-900 dark:text-white">School notes</TabsTrigger>
                     <TabsTrigger value="notes" className="rounded-xl px-4 py-2 font-black uppercase tracking-widest text-[10px] data-[state=active]:bg-eduGreen-600 data-[state=active]:text-zinc-900 dark:text-white">Faculty Notes (Secure)</TabsTrigger>
                     <TabsTrigger value="ai" className="rounded-xl px-4 py-2 font-black uppercase tracking-widest text-[10px] data-[state=active]:bg-blue-600 data-[state=active]:text-zinc-900 dark:text-white flex items-center gap-2"><Sparkles className="w-3 h-3"/> AI Insights</TabsTrigger>
                 </TabsList>
@@ -784,7 +784,7 @@ function StudentProfileContent() {
                         </div>
                         <Card className="lg:col-span-3 bg-zinc-100/30 dark:bg-zinc-900/30 backdrop-blur-md border-zinc-200 dark:border-zinc-900 rounded-[2.5rem]">
                             <CardHeader className="p-8 border-b border-zinc-300 dark:border-zinc-800/50">
-                                <CardTitle className="text-xl font-black text-zinc-900 dark:text-white italic">Temporal <span className="text-zinc-700 not-italic ml-1">Flow</span></CardTitle>
+                                <CardTitle className="text-xl font-black text-zinc-900 dark:text-white italic">Attendance <span className="text-zinc-700 not-italic ml-1">history</span></CardTitle>
                                 <CardDescription className="text-zinc-600 font-bold uppercase tracking-widest text-[9px] mt-1">Historical attendance records</CardDescription>
                             </CardHeader>
                             <CardContent className="p-0">
@@ -837,7 +837,7 @@ function StudentProfileContent() {
                     <Card className="bg-zinc-100/30 dark:bg-zinc-900/30 backdrop-blur-md border-zinc-200 dark:border-zinc-900 rounded-[2.5rem] ">
                         <CardHeader className="p-8 border-b border-zinc-300 dark:border-zinc-800/50 flex flex-row items-center justify-between">
                             <div>
-                                <CardTitle className="text-xl font-black text-zinc-900 dark:text-white tracking-tight">Institutional Narrative</CardTitle>
+                                <CardTitle className="text-xl font-black text-zinc-900 dark:text-white tracking-tight">Student notes</CardTitle>
                                 <CardDescription className="text-zinc-600 font-bold uppercase tracking-widest text-[9px] mt-1">Formal term observations for parents & students</CardDescription>
                             </div>
                             {canAddRemark && (
@@ -907,7 +907,7 @@ function StudentProfileContent() {
                             <div>
                                 <div className="flex items-center gap-3 mb-2">
                                     <ShieldAlert className="w-4 h-4 text-eduGreen-500" />
-                                    <span className="text-[10px] font-black text-eduGreen-500 uppercase tracking-[0.3em]">Confidential Protocol</span>
+                                    <span className="text-[10px] font-black text-eduGreen-500 uppercase tracking-[0.3em]">Private note</span>
                                 </div>
                                 <CardTitle className="text-xl font-black text-zinc-900 dark:text-white">Faculty Internal Data</CardTitle>
                                 <CardDescription className="text-zinc-600 font-bold uppercase tracking-widest text-[9px] mt-1">Privileged observations NOT visible to parents or students</CardDescription>
@@ -945,7 +945,7 @@ function StudentProfileContent() {
                                 {(!data.internalNotes || data.internalNotes.length === 0) ? (
                                     <div className="py-20 text-center opacity-40">
                                         <MessageSquare className="w-10 h-10 mx-auto mb-4 text-eduGreen-900" />
-                                        <p className="text-[10px] font-black uppercase tracking-widest text-eduGreen-900/50">Registry is clear of disciplinary incidents</p>
+                                        <p className="text-[10px] font-black uppercase tracking-widest text-eduGreen-900/50">No disciplinary incidents recorded</p>
                                     </div>
                                 ) : (
                                     data.internalNotes.map((n: any, i: number) => (
@@ -984,7 +984,7 @@ function StudentProfileContent() {
                                     <span className="text-[10px] font-black text-blue-500 uppercase tracking-[0.3em]">Predictive Analytics Engine</span>
                                 </div>
                                 <CardTitle className="text-xl font-black text-zinc-900 dark:text-white italic">AI Risk <span className="text-zinc-600 dark:text-zinc-500 not-italic ml-1">Assessment</span></CardTitle>
-                                <CardDescription className="text-zinc-600 font-bold uppercase tracking-widest text-[9px] mt-1">Synthesize academic and behavioral data into actionable insights</CardDescription>
+                                <CardDescription className="text-zinc-600 font-bold uppercase tracking-widest text-[9px] mt-1">View grades and behavior in one place</CardDescription>
                             </div>
                             {canAddNote && (
                                 <Button
@@ -1054,7 +1054,7 @@ export default function StudentProfilePage() {
     return (
         <Suspense fallback={
             <div className="min-h-screen flex items-center justify-center">
-                <SpringingLoader message="Accessing Identity Database" />
+                <SpringingLoader message="Loading student details" />
             </div>
         }>
             <StudentProfileContent />

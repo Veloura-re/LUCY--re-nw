@@ -114,7 +114,7 @@ export default function TeacherSchedulePage() {
                     <h1 className="text-5xl font-medium tracking-tighter text-zinc-900 dark:text-white">
                         Teaching <span className="text-eduGreen-500 italic">Duty</span>
                     </h1>
-                    <p className="text-zinc-600 font-medium uppercase tracking-[0.2em] text-xs mt-3">Personal Institutional Registry</p>
+                    <p className="text-zinc-600 font-medium uppercase tracking-[0.2em] text-xs mt-3">Your schedule</p>
                 </div>
                 <div className="flex bg-white dark:bg-zinc-950 p-1.5 rounded-2xl border border-zinc-200 dark:border-zinc-900 shadow-2xl">
                     {DAYS.map(day => (
@@ -162,10 +162,10 @@ export default function TeacherSchedulePage() {
                                         <div className="flex items-center gap-4 text-zinc-600 dark:text-zinc-500 font-medium text-xs uppercase tracking-widest">
                                             <div className="flex items-center gap-2">
                                                 <Users className="w-4 h-4 text-zinc-800 dark:text-zinc-200" />
-                                                Cohort {slot.class?.name}
+                                                Class {slot.class?.name}
                                             </div>
                                             <div className="w-1 h-1 rounded-full bg-zinc-100 dark:bg-zinc-900" />
-                                            <span>Institutional Primary Instructor</span>
+                                            <span>Teacher</span>
                                         </div>
                                     </div>
                                     <div className="flex flex-col gap-2">
@@ -200,7 +200,7 @@ export default function TeacherSchedulePage() {
                     <p className="text-3xl font-medium text-zinc-900 dark:text-white">{new Set(timetable.map(t => t.subjectId)).size} <span className="text-sm text-zinc-800 dark:text-zinc-200 uppercase">Focus Areas</span></p>
                 </Card>
                 <Card className="bg-white/20 dark:bg-zinc-950/20 border-zinc-200 dark:border-zinc-900 rounded-2xl p-6">
-                    <p className="text-[10px] font-medium uppercase tracking-widest text-zinc-700 mb-2">Active Cohorts</p>
+                    <p className="text-[10px] font-medium uppercase tracking-widest text-zinc-700 mb-2">Active classes</p>
                     <p className="text-3xl font-medium text-zinc-900 dark:text-white">{new Set(timetable.map(t => t.classId)).size} <span className="text-sm text-zinc-800 dark:text-zinc-200 uppercase">Groups</span></p>
                 </Card>
             </div>
@@ -218,7 +218,7 @@ export default function TeacherSchedulePage() {
                     </DialogHeader>
                     {isSubmitting ? (
                         <div className="py-12 flex justify-center items-center scale-90">
-                            <SpringingLoader message="Syncing Lesson to Student Hub" />
+                            <SpringingLoader message="Saving lesson" />
                         </div>
                     ) : (
                         <form onSubmit={handleLessonSync} className="p-8 space-y-6">

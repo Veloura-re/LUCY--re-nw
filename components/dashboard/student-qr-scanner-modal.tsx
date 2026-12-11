@@ -196,14 +196,14 @@ export function StudentQRScannerModal({
                     setScanResult({
                         success: false,
                         status: "NOT_FOUND",
-                        error: data.error || "Credential could not be verified in the institutional ledger."
+                        error: data.error || "Credential could not be verified in the school records."
                     });
                 }
             } catch (err: any) {
                 setScanResult({
                     success: false,
                     status: "NOT_FOUND",
-                    error: err?.message || "Communication failure with credential ledger. Please retry."
+                    error: err?.message || "Could not check this student ID. Please try again."
                 });
             } finally {
                 setVerifying(false);
@@ -405,7 +405,7 @@ export function StudentQRScannerModal({
             <DialogContent className="max-w-xl w-[95vw] bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-900 rounded-[2.5rem] p-0 overflow-hidden shadow-2xl text-zinc-900 dark:text-white">
                 <DialogTitle className="sr-only">Student ID Credential Scanner</DialogTitle>
                 <DialogDescription className="sr-only">
-                    Institutional QR code scanner for verified student credential authentication.
+                    Scan a student ID card to verify it.
                 </DialogDescription>
 
                 {/* Header Bar */}
@@ -506,7 +506,7 @@ export function StudentQRScannerModal({
                                     Verifying Credential
                                 </p>
                                 <p className="text-[10px] font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
-                                    Querying Multi-Tenant Institutional Ledger
+                                    Querying Multi-Tenant School billing
                                 </p>
                             </div>
                         </div>
@@ -594,7 +594,7 @@ export function StudentQRScannerModal({
                                     <div className="bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-900 rounded-2xl p-4 flex items-center justify-between text-xs">
                                         <div className="space-y-0.5">
                                             <p className="text-[9px] font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
-                                                Guardian Registry
+                                                Guardian details
                                             </p>
                                             <p className="font-bold text-zinc-900 dark:text-white uppercase">
                                                 {scanResult.student.guardianName || "No Guardian Assigned"}
@@ -643,7 +643,7 @@ export function StudentQRScannerModal({
                                             className="inline-flex items-center justify-center flex-1 bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 text-zinc-900 dark:text-white border border-zinc-300 dark:border-zinc-800 rounded-2xl font-bold uppercase text-[10px] tracking-widest h-12 transition-colors"
                                         >
                                             <ExternalLink className="w-3.5 h-3.5 mr-2" />
-                                            Student Dossier
+                                            Student profile
                                         </Link>
                                     </div>
                                 </div>
@@ -693,7 +693,7 @@ export function StudentQRScannerModal({
                                         </h3>
                                         <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400 leading-relaxed">
                                             {scanResult.error ||
-                                                "The scanned code was not found in this institution's ledger. Verify that the badge QR code is intact and belonging to an enrolled student."}
+                                                "We couldn't find this student ID. Check the QR code and try again."}
                                         </p>
                                     </div>
 

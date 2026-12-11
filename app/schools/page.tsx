@@ -54,7 +54,7 @@ export default function Schools() {
                         <Reveal className="flex items-center gap-3 sm:gap-4 text-slate-400 dark:text-zinc-500">
                             <School className="w-4 h-4 shrink-0" />
                             <motion.div animate={{ width: ["32px", "72px", "32px"] }} transition={{ duration: 2.8, repeat: Infinity }} className="h-px bg-slate-300 dark:bg-zinc-700" />
-                            <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.4em] font-bold">institutional_deployment // for_schools</span>
+                            <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.4em] font-bold">for_schools</span>
                         </Reveal>
                         <Reveal delay={0.1}>
                             <h1 className="text-3xl sm:text-6xl md:text-8xl font-bold uppercase tracking-tighter leading-none">
@@ -86,7 +86,7 @@ export default function Schools() {
                     <section className="space-y-8">
                         <Reveal className="flex items-center gap-4 text-slate-400 dark:text-zinc-500">
                             <div className="h-px w-12 bg-slate-300 dark:bg-zinc-800" />
-                            <span className="text-[10px] uppercase tracking-[0.4em]">deployment_types // institutional_schools</span>
+                            <span className="text-[10px] uppercase tracking-[0.4em]">school_setup</span>
                         </Reveal>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                             {schoolTypes.map((s, i) => (
@@ -147,7 +147,7 @@ export default function Schools() {
                     {/* CTA */}
                     <Reveal className="text-center space-y-8 py-12">
                         <h2 className="text-4xl font-bold uppercase tracking-tighter text-slate-900 dark:text-white">ready to provision?</h2>
-                        <p className="text-slate-500 dark:text-zinc-500 text-sm max-w-md mx-auto">schedule a demo or start your free institutional pilot. onboarding takes 3 days.</p>
+                        <p className="text-slate-500 dark:text-zinc-500 text-sm max-w-md mx-auto">Schedule a demo or start a school pilot.</p>
                         <div className="flex flex-wrap gap-4 justify-center">
                             <MagneticButton>
                                 <Link href="/deck"><Button className="h-14 px-10 bg-slate-900 text-white dark:bg-white dark:text-black hover:bg-slate-800 dark:hover:bg-zinc-200 rounded-xl dark:rounded-none text-[11px] uppercase tracking-widest font-bold">view_presentation</Button></Link>
@@ -160,7 +160,7 @@ export default function Schools() {
                 </div>
             </main>
 
-            <PageFooter id="SCHOOLS_MATRIX" links={[{ href: "/features", label: "specs" }, { href: "/pricing", label: "tiers" }, { href: "/deck", label: "deck" }]} />
+            <PageFooter id="SCHOOLS" links={[{ href: "/features", label: "specs" }, { href: "/pricing", label: "tiers" }, { href: "/deck", label: "deck" }]} />
         </div>
     );
 }

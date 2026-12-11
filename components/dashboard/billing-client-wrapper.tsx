@@ -206,7 +206,7 @@ export default function BillingClientWrapper({
 
             // Only mark connection error if we have no school info at all
             if (!schoolInfo) {
-                setConnectionError(err.message || 'Connection to institutional ledger stalled.');
+                setConnectionError(err.message || 'Could not load billing details.');
             }
             if (isManualRetry) {
                 toast.error('Unable to reconnect. Please check your network connection.');
@@ -293,7 +293,7 @@ export default function BillingClientWrapper({
                         <Loader2 className="w-6 h-6 text-eduGreen-500 animate-spin" />
                     </div>
                 </div>
-                <p className="text-zinc-900 dark:text-white font-orbitron font-bold text-sm tracking-wider uppercase">Querying Institutional Ledger...</p>
+                <p className="text-zinc-900 dark:text-white font-orbitron font-bold text-sm tracking-wider uppercase">Querying School billing...</p>
                 <p className="text-zinc-500 text-xs mt-1 max-w-sm">Establishing secure link with subscription node.</p>
             </div>
         );
@@ -314,15 +314,15 @@ export default function BillingClientWrapper({
                 </div>
 
                 <span className="px-3 py-1 bg-amber-500/10 text-amber-600 dark:text-amber-400 text-[10px] font-black uppercase tracking-widest rounded-full border border-amber-500/20 inline-block mb-3">
-                    {isOffline ? 'Network Offline' : 'Connection Latency Detected'}
+                    {isOffline ? "You're offline" : 'Connection is slow'}
                 </span>
 
                 <h1 className="text-xl font-bold uppercase tracking-tight text-zinc-900 dark:text-white mb-2 font-orbitron">
-                    Ledger Connection Stalled
+                    Billing details unavailable
                 </h1>
 
                 <p className="text-zinc-600 dark:text-zinc-400 text-xs leading-relaxed mb-6 max-w-md mx-auto">
-                    We encountered network latency or packet loss while contacting your school&apos;s subscription ledger. Your institutional records remain safely linked.
+                    We couldn&apos;t load your school&apos;s billing details. Check your connection and try again.
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -332,7 +332,7 @@ export default function BillingClientWrapper({
                         className="w-full sm:w-auto px-6 py-3 bg-eduGreen-600 hover:bg-eduGreen-500 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-2 disabled:opacity-50 shadow-lg shadow-eduGreen-600/20 active:scale-95"
                     >
                         <RefreshCw className={`w-4 h-4 ${isRetrying ? 'animate-spin' : ''}`} />
-                        {isRetrying ? 'Reconnecting...' : 'Retry Connection'}
+                        {isRetrying ? 'Trying again…' : 'Try again'}
                     </button>
                     <button
                         onClick={() => window.location.reload()}
@@ -352,9 +352,9 @@ export default function BillingClientWrapper({
                 <div className="w-14 h-14 bg-eduGreen-500/10 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-eduGreen-500/20">
                     <School className="w-7 h-7 text-eduGreen-500" />
                 </div>
-                <h1 className="text-xl font-bold uppercase tracking-tight text-zinc-900 dark:text-white mb-2 font-orbitron">No Institution Linked</h1>
+                <h1 className="text-xl font-bold uppercase tracking-tight text-zinc-900 dark:text-white mb-2 font-orbitron">No school linked</h1>
                 <p className="text-zinc-600 dark:text-zinc-400 text-xs leading-relaxed mb-6">
-                    This account is not currently linked to an active school ledger. Please refresh your session or contact your school administrator to link your account.
+                    Your account isn&apos;t linked to a school. Refresh this page or ask your school administrator for help.
                 </p>
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                     <button
@@ -403,12 +403,12 @@ export default function BillingClientWrapper({
                         <AlertTriangle className="w-5 h-5 text-amber-500 flex-shrink-0" />
                         <div className="text-xs">
                             <span className="font-bold text-zinc-900 dark:text-white uppercase tracking-wider block">
-                                {isOffline ? 'Offline Mode Active' : 'Cached Ledger Loaded'}
+                                {isOffline ? "You're offline" : 'Showing saved billing details'}
                             </span>
                             <span className="text-zinc-600 dark:text-zinc-400">
                                 {isOffline 
-                                    ? 'You are currently working offline. Reconnect to sync live payment records.'
-                                    : 'Network connection is slow. Displaying local data while syncing live updates.'}
+                                    ? 'Connect to the internet to check for updated billing details.'
+                                    : 'Your connection is slow. We are checking for updated billing details.'}
                             </span>
                         </div>
                     </div>
@@ -430,7 +430,7 @@ export default function BillingClientWrapper({
                     BILLING & SUBSCRIPTION
                 </h1>
                 <p className="text-zinc-600 dark:text-zinc-500 text-xs tracking-widest uppercase font-medium mt-1">
-                    Manage institutional access ledger for {schoolInfo.name}
+                    Manage school billing for {schoolInfo.name}
                 </p>
             </div>
 
@@ -618,7 +618,7 @@ export default function BillingClientWrapper({
                                 </div>
 
                                 <div className="space-y-2">
-                                    <h3 className="text-sm font-semibold text-zinc-900 dark:text-white uppercase tracking-tight">Institutional Subscription</h3>
+                                    <h3 className="text-sm font-semibold text-zinc-900 dark:text-white uppercase tracking-tight">School subscription</h3>
                                     <p className="text-zinc-600 dark:text-zinc-400 text-xs leading-relaxed">
                                         Authorize pre-approved credit card debits directly through Stripe&apos;s secure portal. You will be billed <strong>$49.00 per month</strong> to sustain platform operations.
                                     </p>

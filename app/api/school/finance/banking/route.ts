@@ -169,7 +169,7 @@ export async function PATCH(request: Request) {
         return NextResponse.json({
             success: true,
             accounts: updatedSchool.bankingConfig,
-            message: "Institutional banking channels updated successfully."
+            message: "School bank accounts updated."
         });
     } catch (e: any) {
         console.error("PATCH /api/school/finance/banking error:", e);

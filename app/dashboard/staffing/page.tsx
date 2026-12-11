@@ -149,7 +149,7 @@ export default function StaffingPage() {
     if (loading) {
         return (
             <div className="min-h-[60vh] flex items-center justify-center">
-                <SpringingLoader message="Orchestrating Faculty Allocations" />
+                <SpringingLoader message="Loading staff assignments" />
             </div>
         );
     }
@@ -180,7 +180,7 @@ export default function StaffingPage() {
                 </div>
 
                 <div className="hidden md:block">
-                    <p className="text-zinc-600 font-medium uppercase tracking-[0.2em] text-[10px] mb-1">Institutional Resource Allocation</p>
+                    <p className="text-zinc-600 font-medium uppercase tracking-[0.2em] text-[10px] mb-1">Staff assignments</p>
                     <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-100/50 dark:bg-zinc-900/50 border border-zinc-300 dark:border-zinc-800">
                         <ShieldCheck className="w-3.5 h-3.5 text-eduGreen-500" />
                         <span className="text-[9px] font-medium text-zinc-600 dark:text-zinc-400 uppercase tracking-widest">Final Authorization required</span>
@@ -193,7 +193,7 @@ export default function StaffingPage() {
                     <div className="space-y-6">
                         <Card className="bg-white/40 dark:bg-zinc-950/40 backdrop-blur-xl border-zinc-200 dark:border-zinc-900/50 rounded-[2.5rem]  border-t-zinc-800/20 shadow-2xl">
                             <CardHeader className="p-8 border-b border-zinc-200 dark:border-zinc-900/50">
-                                <CardTitle className="text-lg font-medium text-zinc-900 dark:text-white tracking-tight uppercase tracking-[0.2em] text-[10px]">Active Cohorts</CardTitle>
+                                <CardTitle className="text-lg font-medium text-zinc-900 dark:text-white tracking-tight uppercase tracking-[0.2em] text-[10px]">Active classes</CardTitle>
                             </CardHeader>
                             <CardContent className="p-4 flex flex-wrap gap-3">
                                 {classes.map((cls) => (
@@ -337,7 +337,7 @@ export default function StaffingPage() {
                                 </div>
                                 <div>
                                     <CardTitle className="text-2xl font-medium text-zinc-900 dark:text-white tracking-tight">Homeroom Authority</CardTitle>
-                                    <CardDescription className="text-zinc-600 font-medium uppercase tracking-widest text-[9px] mt-1">Institutional presence management by cohort</CardDescription>
+                                    <CardDescription className="text-zinc-600 font-medium uppercase tracking-widest text-[9px] mt-1">Attendance by class</CardDescription>
                                 </div>
                             </div>
                         </CardHeader>

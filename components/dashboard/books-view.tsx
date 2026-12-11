@@ -107,7 +107,7 @@ export function BooksView({ user, school, children = [] }: BooksViewProps) {
                 fetchBooks();
             }
         } catch (e) {
-            toast.error("Status update protocol synchronization failure");
+            toast.error("Could not update the status.");
         } finally {
             setStatusLoading(null);
         }
@@ -118,11 +118,11 @@ export function BooksView({ user, school, children = [] }: BooksViewProps) {
         try {
             const res = await fetch(`/api/school/books/units/${id}`, { method: 'DELETE' });
             if (res.ok) {
-                toast.success("Unit pack decommissioned");
+                toast.success("Lesson pack deleted");
                 fetchBooks();
             }
         } catch (e) {
-            toast.error("Decommissioning protocol error");
+            toast.error("Could not delete this item.");
         } finally {
             setDeletingUnit(null);
         }
@@ -224,7 +224,7 @@ export function BooksView({ user, school, children = [] }: BooksViewProps) {
                 toast.success(!currentStatus ? "Mastery recorded" : "Progress reset");
             }
         } catch (e) {
-            toast.error("Failed to update progress protocol");
+            toast.error("Could not update progress.");
         } finally {
             setTogglingProgress(null);
         }
@@ -236,11 +236,11 @@ export function BooksView({ user, school, children = [] }: BooksViewProps) {
         try {
             const res = await fetch(`/api/school/books/${deleteId}`, { method: 'DELETE' });
             if (res.ok) {
-                toast.success("Resource decommissioned successfully");
+                toast.success("Material deleted");
                 fetchBooks();
             }
         } catch (e) {
-            toast.error("Decommissioning failed");
+            toast.error("Could not delete material.");
         } finally {
             setLoading(false);
             setDeleteId(null);
@@ -259,7 +259,7 @@ export function BooksView({ user, school, children = [] }: BooksViewProps) {
 
     if (loading) return (
         <div className="min-h-[60vh] flex items-center justify-center">
-            <SpringingLoader message="Accessing Institutional Library" />
+            <SpringingLoader message="Loading books" />
         </div>
     );
 
@@ -348,7 +348,7 @@ export function BooksView({ user, school, children = [] }: BooksViewProps) {
             {/* Sub-Hub Navigation */}
             <div className="flex items-center gap-4 sm:gap-8 border-b border-zinc-200 dark:border-zinc-900/50 pb-3 sm:pb-6 overflow-x-auto scrollbar-hide">
                 {[
-                    { id: 'library', label: 'Institutional Library', icon: Book },
+                    { id: 'library', label: 'School library', icon: Book },
                     { id: 'units', label: 'Unit Bundles', icon: Layers },
                     { id: 'requests', label: 'Resource Wishes', icon: FileText }
                 ].map((tab) => (
@@ -494,7 +494,7 @@ export function BooksView({ user, school, children = [] }: BooksViewProps) {
 
                                         <CardContent className="px-3.5 sm:px-6 md:px-8 flex-1 relative z-10">
                                             <p className="text-[10px] sm:text-xs text-zinc-600 dark:text-zinc-400 font-medium line-clamp-2 leading-relaxed">
-                                                {parseBookMeta(book.description).text || "Comprehensive academic resource for institutional mastery."}
+                                                {parseBookMeta(book.description).text || "School learning material."}
                                             </p>
 
                                             {book.teacherNote && (
@@ -568,9 +568,9 @@ export function BooksView({ user, school, children = [] }: BooksViewProps) {
                         onClose={() => setDeleteId(null)}
                         onConfirm={handleDelete}
                         isLoading={loading}
-                        title="Resource Decommissioning"
-                        description="Are you sure you want to permanently remove this scholar resource from the institutional library? This action cannot be reversed."
-                        confirmText="Decommission"
+                        title="Delete material"
+                        description="Delete this library item? Students will no longer be able to access it. This cannot be undone."
+                        confirmText="Delete"
                         variant="danger"
                     />
 
@@ -580,7 +580,7 @@ export function BooksView({ user, school, children = [] }: BooksViewProps) {
                                 <Book className="w-8 h-8 sm:w-12 sm:h-12 text-zinc-600 dark:text-zinc-500" />
                             </div>
                             <h3 className="text-zinc-600 font-medium uppercase tracking-[0.2em] sm:tracking-[0.4em] text-[10px] sm:text-xs">Library records not found</h3>
-                            <p className="text-zinc-800 dark:text-zinc-200 text-[8px] sm:text-[10px] font-medium uppercase mt-1 sm:mt-2">No scholarly resources available for selected parameters</p>
+                            <p className="text-zinc-800 dark:text-zinc-200 text-[8px] sm:text-[10px] font-medium uppercase mt-1 sm:mt-2">No materials match your filters</p>
                         </div>
                     )}
                 </div>
@@ -625,7 +625,7 @@ export function BooksView({ user, school, children = [] }: BooksViewProps) {
                                 onClick={() => setUnitModal(true)}
                                 className="bg-eduGreen-600 hover:bg-eduGreen-500 text-white h-8 sm:h-12 px-3 sm:px-6 rounded-lg sm:rounded-xl font-medium text-[8px] sm:text-[10px] uppercase tracking-widest shadow-md transition-all"
                             >
-                                <Plus className="mr-1 sm:mr-2 h-3.5 w-3.5 sm:h-4 sm:w-4" /> Synthesize Unit Pack
+                                <Plus className="mr-1 sm:mr-2 h-3.5 w-3.5 sm:h-4 sm:w-4" /> Create lesson pack
                             </Button>
                         </div>
                     )}
@@ -650,13 +650,13 @@ export function BooksView({ user, school, children = [] }: BooksViewProps) {
                                         </div>
                                         <div>
                                             <h3 className="text-xl font-medium text-zinc-900 dark:text-white group-hover:text-eduGreen-500 transition-colors uppercase">{unit.title}</h3>
-                                            <p className="text-[10px] font-medium text-zinc-600 uppercase tracking-widest mt-1">Institutional Learning Bundle</p>
+                                            <p className="text-[10px] font-medium text-zinc-600 uppercase tracking-widest mt-1">Lesson pack</p>
                                         </div>
                                     </div>
                                     <span className="text-[8px] font-medium text-zinc-800 dark:text-zinc-200 uppercase px-3 py-1 bg-zinc-100 dark:bg-zinc-900 rounded-lg">{unit.resources.length} Materials</span>
                                 </div>
 
-                                <p className="text-xs text-zinc-600 dark:text-zinc-500 font-medium leading-relaxed italic">{unit.description || "Synthesized academic pathway for streamlined mastery."}</p>
+                                <p className="text-xs text-zinc-600 dark:text-zinc-500 font-medium leading-relaxed italic">{unit.description || "A collection of learning materials."}</p>
 
                                 <div className="space-y-3">
                                     {unit.resources.map((res: any, idx: number) => (
@@ -782,9 +782,9 @@ export function BooksView({ user, school, children = [] }: BooksViewProps) {
                 isOpen={!!deleteId}
                 onClose={() => setDeleteId(null)}
                 onConfirm={handleDelete}
-                title="Decommission Resource"
-                description="This action will permanently remove this material from the institutional library. Scholars will lose instant access."
-                confirmText="Decommission"
+                title="Delete material"
+                description="Delete this material from the school library? Students will no longer be able to access it."
+                confirmText="Delete"
                 variant="danger"
             />
 
@@ -829,11 +829,11 @@ function UnitPackModal({ onClose, onSuccess, books }: any) {
                 body: JSON.stringify(formData)
             });
             if (res.ok) {
-                toast.success("Learning Unit synthesized and deployed");
+                toast.success("Lesson pack created");
                 onSuccess();
             }
         } catch (e) {
-            toast.error("Synthesis protocol failure");
+            toast.error("Could not create the lesson pack.");
         } finally {
             setLoading(false);
         }
@@ -863,8 +863,8 @@ function UnitPackModal({ onClose, onSuccess, books }: any) {
             >
                 <div className="p-8 sm:p-10 border-b border-zinc-200 dark:border-zinc-900 flex justify-between items-center bg-zinc-50 dark:bg-zinc-900/40">
                     <div>
-                        <h2 className="text-2xl sm:text-3xl font-medium text-zinc-900 dark:text-white tracking-tighter uppercase">Unit Synthesizer</h2>
-                        <p className="text-[10px] font-medium text-zinc-600 dark:text-zinc-400 uppercase tracking-widest mt-1 italic">Bundling institutional intelligence packs</p>
+                        <h2 className="text-2xl sm:text-3xl font-medium text-zinc-900 dark:text-white tracking-tighter uppercase">Lesson pack builder</h2>
+                        <p className="text-[10px] font-medium text-zinc-600 dark:text-zinc-400 uppercase tracking-widest mt-1 italic">Group books and materials into a lesson pack.</p>
                     </div>
                     <Button variant="ghost" onClick={onClose} size="icon" className="text-zinc-600 hover:text-zinc-900 dark:hover:text-white rounded-full">
                         <X className="w-6 h-6" />
@@ -915,7 +915,7 @@ function UnitPackModal({ onClose, onSuccess, books }: any) {
                                             <p className="text-[8px] font-medium uppercase tracking-widest text-zinc-600 dark:text-zinc-400 mt-1">{book.subject.name} • Grade {book.grade.level}</p>
                                         </div>
                                     </div>
-                                    <span className="text-[8px] font-medium uppercase text-zinc-700 dark:text-zinc-300 italic">{book.author || "Institutional"}</span>
+                                    <span className="text-[8px] font-medium uppercase text-zinc-700 dark:text-zinc-300 italic">{book.author || "Unknown author"}</span>
                                 </button>
                             ))}
                         </div>
@@ -927,7 +927,7 @@ function UnitPackModal({ onClose, onSuccess, books }: any) {
                         className="w-full h-14 sm:h-18 bg-zinc-900 text-white hover:bg-eduGreen-600 dark:bg-white dark:text-zinc-950 dark:hover:bg-eduGreen-500 dark:hover:text-white rounded-2xl sm:rounded-[2rem] font-medium text-xs uppercase tracking-[0.3em] transition-all flex items-center justify-center gap-3 shadow-lg"
                     >
                         {loading ? (
-                            <><span className="w-5 h-5 border-2 border-white/40 border-t-white rounded-full animate-spin" /> Synthesizing Pack...</>
+                            <><span className="w-5 h-5 border-2 border-white/40 border-t-white rounded-full animate-spin" /> Creating lesson pack…</>
                         ) : (
                             "Authorize Unit Deployment"
                         )}
@@ -1153,7 +1153,7 @@ function BookUploadModal({ onClose, onSuccess, grades, subjects, books }: any) {
                         </div>
                         <div>
                             <h2 className="text-lg font-semibold text-zinc-900 dark:text-white tracking-tight">Add New Book</h2>
-                            <p className="text-[10px] font-medium text-zinc-600 uppercase tracking-widest">Deploy to institutional library</p>
+                            <p className="text-[10px] font-medium text-zinc-600 uppercase tracking-widest">Add to school library</p>
                         </div>
                     </div>
                     <button onClick={onClose} className="w-9 h-9 flex items-center justify-center rounded-xl text-zinc-600 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-300 dark:hover:bg-zinc-800 transition-all">

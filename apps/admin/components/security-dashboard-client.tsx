@@ -221,7 +221,7 @@ export function SecurityDashboardClient({
                 <div className="px-6 py-4 border-b border-zinc-800 flex justify-between items-center">
                     <div>
                         <h2 className="text-sm font-bold font-mono text-zinc-100">
-                            IMMUTABLE ACTION AUDIT LOG STREAM
+                            Admin activity log
                         </h2>
                         <span className="text-[11px] font-mono text-zinc-500">
                             Logging: Who, What, When, IP Address

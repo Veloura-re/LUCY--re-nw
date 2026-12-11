@@ -192,7 +192,7 @@ export function BankingAccountsModal({
             const data: any = await res.json();
             if (res.ok) {
                 setAccounts(newList);
-                toast.success(data.message || "Institutional banking accounts synchronized.");
+                toast.success(data.message || "School bank accounts saved.");
                 onSuccess(newList);
             } else {
                 toast.error(data.error || "Failed to update banking accounts.");
@@ -240,7 +240,7 @@ export function BankingAccountsModal({
                             </div>
                             <div>
                                 <h2 className="text-lg font-medium text-zinc-900 dark:text-white uppercase tracking-tight">
-                                    Official Institutional Banking Channels
+                                    School bank accounts
                                 </h2>
                                 <p className="text-[10px] text-zinc-600 dark:text-zinc-400 uppercase tracking-widest mt-0.5">
                                     Configure verified school accounts for parent tuition & fee settlements
@@ -263,10 +263,10 @@ export function BankingAccountsModal({
                             <ShieldCheck className="w-4 h-4 text-eduGreen-500 shrink-0 mt-0.5" />
                             <div className="space-y-1">
                                 <p className="font-semibold text-zinc-900 dark:text-white text-[11px] uppercase tracking-wider">
-                                    Direct Institutional Settlement Guarantee
+                                    Payments go to your school
                                 </p>
                                 <p className="text-zinc-600 dark:text-zinc-400 text-[10px] leading-relaxed">
-                                    Accounts added here appear directly in the Parent Settlement Portal. When families submit tuition slips, all transactions resolve straight to your school&apos;s verified institutional accounts.
+                                    Parents see these accounts when paying fees. They can submit payment receipts for the school to review.
                                 </p>
                             </div>
                         </div>
@@ -291,7 +291,7 @@ export function BankingAccountsModal({
                                     <div className="py-12 px-6 text-center border-2 border-dashed border-zinc-200 dark:border-zinc-800/80 rounded-2xl bg-zinc-100/50 dark:bg-zinc-900/20">
                                         <Building2 className="w-8 h-8 text-zinc-400 mx-auto mb-3" />
                                         <p className="text-xs font-medium text-zinc-800 dark:text-zinc-200 uppercase tracking-wider mb-1">
-                                            No Institutional Accounts Configured
+                                            No bank accounts added
                                         </p>
                                         <p className="text-[10px] text-zinc-600 dark:text-zinc-400 uppercase tracking-widest max-w-md mx-auto mb-5">
                                             Please add at least one commercial bank or mobile money account (e.g. CBE or Telebirr) so parents can settle dues.
@@ -427,7 +427,7 @@ export function BankingAccountsModal({
                             <form onSubmit={handleFormSubmit} className="space-y-5 animate-in fade-in duration-200">
                                 <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-3">
                                     <h3 className="text-xs font-bold text-zinc-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
-                                        {editingAccount ? "Edit Banking Channel" : "New Institutional Settlement Account"}
+                                        {editingAccount ? "Edit bank account" : "Add bank account"}
                                     </h3>
                                     <Button
                                         type="button"
@@ -645,7 +645,7 @@ export function BankingAccountsModal({
                     {/* Footer */}
                     <div className="p-4 px-6 border-t border-zinc-200 dark:border-zinc-800/80 bg-zinc-100/50 dark:bg-zinc-900/30 flex justify-between items-center text-[10px] text-zinc-600 dark:text-zinc-400">
                         <span className="uppercase tracking-widest">
-                            School Ledger: <strong className="text-zinc-800 dark:text-zinc-200">{schoolName || "Institutional Node"}</strong>
+                            School: <strong className="text-zinc-800 dark:text-zinc-200">{schoolName || "School"}</strong>
                         </span>
                         <Button
                             variant="outline"

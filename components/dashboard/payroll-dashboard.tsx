@@ -50,7 +50,7 @@ export function PayrollDashboard({ staff, payrollHistory, handleIssuePayment, is
                         <User className="w-2.5 h-2.5 sm:w-3 sm:h-3" /> Active Nodes
                     </h3>
                     <p className="text-xl sm:text-4xl font-semibold text-zinc-900 dark:text-white tracking-tight">{staff?.length || 0}</p>
-                    <p className="text-[7px] sm:text-[9px] font-medium text-zinc-600 uppercase tracking-widest mt-2 sm:mt-4">Synchronization Active</p>
+                    <p className="text-[7px] sm:text-[9px] font-medium text-zinc-600 uppercase tracking-widest mt-2 sm:mt-4">Up to date</p>
                 </Card>
 
                 <Card className="bg-white/40 dark:bg-zinc-950/40 border-zinc-200 dark:border-zinc-900/50 rounded-xl sm:rounded-3xl lg:rounded-[2.5rem] p-3.5 sm:p-8 backdrop-blur-xl hover:border-zinc-800 transition-colors shadow-sm">

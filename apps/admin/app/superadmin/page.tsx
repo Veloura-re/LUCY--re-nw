@@ -37,10 +37,10 @@ export default async function SuperadminPage() {
             <div className="space-y-4">
                 <div>
                     <h1 className="text-xl font-bold font-mono text-zinc-100">
-                        SUPERADMIN COMMAND CENTER // ROOT GOVERNANCE
+                        Platform administration
                     </h1>
                     <p className="text-xs font-mono text-zinc-400 mt-1">
-                        Full Platform Authority. Highest Security Clearance Level.
+                        Manage administrators and view platform activity.
                     </p>
                 </div>
 

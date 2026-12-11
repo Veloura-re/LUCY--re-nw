@@ -132,7 +132,7 @@ export function PayrollView({ user, school }: PayrollViewProps) {
     if (loading && staff.length === 0 && payrollHistory.length === 0) {
         return (
             <div className="min-h-[60vh] flex items-center justify-center">
-                <SpringingLoader message="Synthesizing Faculty Compensation & Payroll Ledger..." />
+                <SpringingLoader message="Loading payroll" />
             </div>
         );
     }
@@ -148,10 +148,10 @@ export function PayrollView({ user, school }: PayrollViewProps) {
                         </div>
                         <div>
                             <h1 className="text-xl sm:text-3xl font-black text-zinc-900 dark:text-white uppercase tracking-tight">
-                                Institutional Payroll Center
+                                Payroll
                             </h1>
                             <p className="text-[10px] sm:text-xs text-zinc-500 uppercase tracking-widest mt-0.5">
-                                Faculty Compensation, Salary Packets & Institutional Outflow
+                                Staff pay and payment history
                             </p>
                         </div>
                     </div>
@@ -173,7 +173,7 @@ export function PayrollView({ user, school }: PayrollViewProps) {
                         onClick={fetchPayrollData}
                         disabled={loading}
                         className="h-10 sm:h-11 px-3 rounded-xl border-zinc-300 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
-                        title="Sync Payroll Ledger"
+                        title="Refresh payroll"
                     >
                         <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
                     </Button>
@@ -202,7 +202,7 @@ export function PayrollView({ user, school }: PayrollViewProps) {
                         ${totalMonthlyOutflow.toLocaleString()}
                     </div>
                     <div className="text-[10px] text-zinc-400 mt-2">
-                        Institutional salary disbursements
+                        Staff salary payments
                     </div>
                 </Card>
 
@@ -214,7 +214,7 @@ export function PayrollView({ user, school }: PayrollViewProps) {
                         {payrollHistory.length}
                     </div>
                     <div className="text-[10px] text-zinc-400 mt-2">
-                        Reconciled paystubs on ledger
+                        Recorded payslips
                     </div>
                 </Card>
 
@@ -236,7 +236,7 @@ export function PayrollView({ user, school }: PayrollViewProps) {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                         <h2 className="text-lg font-black text-zinc-900 dark:text-white uppercase tracking-tight">
-                            Staff Compensation Matrix
+                            Staff pay
                         </h2>
                         <p className="text-[9px] text-zinc-500 uppercase tracking-widest">
                             Issue Monthly Packets & Reconcile Educator Hours
@@ -342,10 +342,10 @@ export function PayrollView({ user, school }: PayrollViewProps) {
                 <div className="flex items-center justify-between">
                     <div>
                         <h2 className="text-lg font-black text-zinc-900 dark:text-white uppercase tracking-tight">
-                            Historical Payroll Registry
+                            Payroll history
                         </h2>
                         <p className="text-[9px] text-zinc-500 uppercase tracking-widest">
-                            Audit Trail of All Disbursed Institutional Packets
+                            Past salary payments
                         </p>
                     </div>
                 </div>
@@ -357,7 +357,7 @@ export function PayrollView({ user, school }: PayrollViewProps) {
                                 <tr className="border-b border-zinc-100 dark:border-zinc-900 bg-zinc-50/50 dark:bg-zinc-900/30 text-[9px] font-mono font-bold text-zinc-500 uppercase tracking-widest">
                                     <th className="p-4">Staff Member</th>
                                     <th className="p-4">Reference</th>
-                                    <th className="p-4">Disbursed Quantum</th>
+                                    <th className="p-4">Amount paid</th>
                                     <th className="p-4">Timestamp</th>
                                     <th className="p-4">Status</th>
                                 </tr>
@@ -376,7 +376,7 @@ export function PayrollView({ user, school }: PayrollViewProps) {
                                 ) : payrollHistory.length === 0 ? (
                                     <tr>
                                         <td colSpan={5} className="p-8 text-center text-xs text-zinc-500 uppercase tracking-widest">
-                                            No salary disbursements recorded on ledger.
+                                            No salary payments recorded yet.
                                         </td>
                                     </tr>
                                 ) : (
@@ -490,7 +490,7 @@ export function PayrollView({ user, school }: PayrollViewProps) {
                                         >
                                             <option value="BANK_TRANSFER">Direct Bank Transfer</option>
                                             <option value="CHAPA">Chapa Electronic Gateway</option>
-                                            <option value="CASH">Institutional Cash Voucher</option>
+                                            <option value="CASH">Cash</option>
                                             <option value="CHECK">Certified Bank Check</option>
                                         </select>
                                     </div>

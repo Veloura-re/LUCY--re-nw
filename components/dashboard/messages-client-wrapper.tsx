@@ -296,7 +296,7 @@ export default function MessagesClientWrapper({
                             </div>
                             <div>
                                 <h2 className="text-xs font-black text-zinc-900 dark:text-white uppercase tracking-tight truncate">
-                                    Institutional Net
+                                    School messages
                                 </h2>
                                 <div className="flex items-center gap-1.5 text-[9px] font-mono text-eduGreen-500">
                                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -376,7 +376,7 @@ export default function MessagesClientWrapper({
                                     </div>
                                 </div>
 
-                                {/* Class Cohort Channels */}
+                                {/* Class Channels */}
                                 <div className="space-y-1">
                                     <button 
                                         onClick={() => setShowClassSection(!showClassSection)}
@@ -384,7 +384,7 @@ export default function MessagesClientWrapper({
                                     >
                                         <span className="flex items-center gap-1.5">
                                             <School className="w-3 h-3 text-emerald-500" />
-                                            Class Cohorts
+                                            Class groups
                                         </span>
                                         <ChevronDown className={cn("w-3 h-3 transition-transform", !showClassSection && "-rotate-90")} />
                                     </button>
@@ -509,7 +509,7 @@ export default function MessagesClientWrapper({
                                             {activeRoom.type === 'GROUP' ? activeRoom.name : (activeRoom.partner?.name || 'Direct Channel')}
                                         </div>
                                         <p className="text-[10px] text-zinc-500 truncate">
-                                            {activeRoom.description || (activeRoom.type === 'GROUP' ? 'Institutional channel' : 'Encrypted direct transmission')}
+                                            {activeRoom.description || (activeRoom.type === 'GROUP' ? 'School channel' : 'Direct message')}
                                         </p>
                                     </div>
                                 </div>
@@ -530,7 +530,7 @@ export default function MessagesClientWrapper({
                             <div className="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-4">
                                 {loadingMessages ? (
                                     <div className="h-full flex items-center justify-center">
-                                        <SpringingLoader message="Synthesizing Channel Transmissions..." />
+                                        <SpringingLoader message="Loading messages" />
                                     </div>
                                 ) : messages.length === 0 ? (
                                     <div className="h-full flex flex-col items-center justify-center text-center p-8 space-y-3">
@@ -604,10 +604,10 @@ export default function MessagesClientWrapper({
                         <div className="h-full flex flex-col items-center justify-center text-center p-8 space-y-3">
                             <School className="w-12 h-12 text-zinc-400 animate-pulse" />
                             <h2 className="text-xl font-black uppercase text-zinc-900 dark:text-white">
-                                Institutional Comms Hub
+                                Messages
                             </h2>
                             <p className="text-xs text-zinc-500 max-w-sm">
-                                Select a campus channel or class cohort from the rail to begin.
+                                Choose a school or class conversation to begin.
                             </p>
                         </div>
                     )}
@@ -624,7 +624,7 @@ export default function MessagesClientWrapper({
                                 {activeRoom.name}
                             </h3>
                             <p className="text-xs text-zinc-500 mt-1">
-                                {activeRoom.description || "Active institutional transmission space."}
+                                {activeRoom.description || "School conversation"}
                             </p>
                         </div>
 

@@ -61,7 +61,7 @@ export function AdminShell({ admin, children }: AdminShellProps) {
     // Navigation links permitted per role
     const navItems = [
         {
-            label: 'Superadmin Center',
+            label: 'Platform admins',
             href: '/superadmin',
             icon: Crown,
             visible: admin.role === AdminRole.SUPERADMIN,
@@ -85,13 +85,13 @@ export function AdminShell({ admin, children }: AdminShellProps) {
             visible: admin.role === AdminRole.SUPERADMIN,
         },
         {
-            label: 'System Logs & Health',
+            label: 'System logs',
             href: '/logs',
             icon: Terminal,
             visible: admin.role === AdminRole.DEVELOPER || admin.role === AdminRole.SUPERADMIN,
         },
         {
-            label: 'School Support Directory',
+            label: 'School support',
             href: '/support',
             icon: LifeBuoy,
             visible: admin.role === AdminRole.SUPPORT || admin.role === AdminRole.SUPERADMIN,

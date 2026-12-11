@@ -6,21 +6,19 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Brain, Zap, Target, Sparkles, Network } from "lucide-react";
 import { motion } from "framer-motion";
-import { ScanLines, CustomCursor, AnimatedGrid, TiltCard, ParticleField, InteractiveParticleSimulation, Reveal, PageFooter, GlitchText, SmartWeb, SystemRain, MagneticButton, Typewriter, OrbitRing, HexGrid, GlitchOverlay, Counter } from "@/components/public/animations";
+import { ScanLines, CustomCursor, AnimatedGrid, TiltCard, ParticleField, InteractiveParticleSimulation, Reveal, PageFooter, GlitchText, SmartWeb, SystemRain, MagneticButton, Typewriter, OrbitRing, HexGrid, GlitchOverlay } from "@/components/public/animations";
 import { Logo } from "@/components/ui/logo";
 
 const behaviors = [
-    { title: "Cognitive Routing", desc: "Dynamically allocates processing power based on task urgency and institutional impact. Every query reaches the right engine within milliseconds.", icon: Zap, id: "BEH_01", metric: "14ms", metricLabel: "avg_response" },
-    { title: "Tactical Response", desc: "Real-time adjustments to scheduling and resource allocation. The system detects friction points and reroutes before they compound.", icon: Target, id: "BEH_03", metric: "3s", metricLabel: "alert_latency" },
+    { title: "School records", desc: "Keep grades, attendance, and billing records in one place.", icon: Zap, id: "01" },
+    { title: "Timetables", desc: "Plan classes around teachers, subjects, rooms, and available times.", icon: Target, id: "02" },
 ];
 
 const thoughtStream = [
-    "> initializing system...",
-    "> cognitive_routing: ACTIVE",
-    "> behavioral_pattern: NOMINAL",
-    "> threat_detection: CLEAR",
-    "> enrolled_students: MONITORED",
-    "> uptime: 99.98% // 30_day_avg",
+    "> grades and reports",
+    "> attendance and timetables",
+    "> school billing",
+    "> parent requests and messages",
 ];
 
 export default function Intelligence() {
@@ -55,35 +53,22 @@ export default function Intelligence() {
                         <Reveal className="flex items-center gap-3 sm:gap-4 text-slate-400 dark:text-zinc-400">
                             <Sparkles className="w-4 h-4 shrink-0 text-emerald-400" />
                             <motion.div animate={{ width: ["32px", "72px", "32px"] }} transition={{ duration: 2.8, repeat: Infinity }} className="h-px bg-slate-300 dark:bg-zinc-600" />
-                            <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.25em] font-semibold text-emerald-500">Autonomous Intelligence & Engine Topology</span>
+                            <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.25em] font-semibold text-emerald-500">How LUCY works</span>
                             <motion.div animate={{ opacity: [1, 0, 1], scale: [1, 1.5, 1] }} transition={{ repeat: Infinity, duration: 1.3 }} className="w-1.5 h-1.5 bg-emerald-500 rounded-full" />
                         </Reveal>
 
                         <Reveal delay={0.1}>
                             <h1 className="text-3xl sm:text-6xl md:text-[6.5rem] font-bold uppercase tracking-tight leading-none text-slate-900 dark:text-white">
-                                Cognitive<br /><span className="text-slate-400 dark:text-zinc-700">Architecture.</span>
+                                School work<br /><span className="text-slate-400 dark:text-zinc-700">in one place.</span>
                             </h1>
                         </Reveal>
 
                         <Reveal delay={0.2} className="max-w-2xl">
                             <p className="text-slate-600 dark:text-zinc-400 text-base sm:text-lg leading-relaxed">
-                                The intelligence engine is the central nervous core of LUCY OS. It routes institutional workflows across academic marklists, real-time fee ledgers, parent absence authorizations, and director governance.
+                                LUCY connects grades, billing, absence requests, and school management.
                             </p>
                         </Reveal>
 
-                        {/* Animated live stats */}
-                        <Reveal delay={0.3} className="flex flex-wrap gap-10 py-8 border-t border-slate-200 dark:border-white/5">
-                            {[
-                                { label: "neurons_simulated", val: 12400, suffix: "" },
-                                { label: "context_window", val: 32, suffix: "k_tokens" },
-                                { label: "response_time", val: 340, suffix: "ms" },
-                            ].map((s, i) => (
-                                <motion.div key={i} initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false }} transition={{ delay: i * 0.1 }} className="space-y-1">
-                                    <div className="text-[9px] text-slate-400 dark:text-zinc-700 uppercase tracking-widest">{s.label}</div>
-                                    <div className="text-3xl font-bold text-slate-900 dark:text-white"><Counter to={s.val} suffix={s.suffix} /></div>
-                                </motion.div>
-                            ))}
-                        </Reveal>
                     </section>
 
                     {/* Thought stream + orbit visualization */}
@@ -92,7 +77,7 @@ export default function Intelligence() {
                             <div className="p-10 border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-zinc-950/50 space-y-6 h-full relative overflow-hidden rounded-xl dark:rounded-none">
                                 <div className="absolute inset-0 opacity-10 dark:opacity-30"><SystemRain cols={6} /></div>
                                 <div className="relative z-10 space-y-4">
-                                    <div className="text-[9px] text-slate-400 dark:text-zinc-700 uppercase tracking-widest">cognitive_stream // live</div>
+                                    <div className="text-[9px] text-slate-400 dark:text-zinc-700 uppercase tracking-widest">What you can manage</div>
                                     <motion.div animate={{ opacity: [1, 0.5, 1] }} transition={{ duration: 2.8, repeat: Infinity }} className="w-2 h-2 bg-slate-900 dark:bg-white rounded-full" />
                                     <Typewriter lines={thoughtStream} className="space-y-1.5 text-slate-600 dark:text-white" />
                                 </div>
@@ -103,11 +88,11 @@ export default function Intelligence() {
                             <div className="p-10 border border-slate-200 dark:border-white/5 bg-white dark:bg-black h-full flex flex-col items-center justify-center space-y-6 relative overflow-hidden rounded-xl dark:rounded-none">
                                 <motion.div initial={{ opacity: 0 }} whileHover={{ opacity: 1 }} className="absolute inset-0 pointer-events-none hidden dark:block" style={{ background: "radial-gradient(circle at 50% 50%, rgba(255,255,255,0.04) 0%, transparent 70%)" }} />
                                 <motion.div initial={{ opacity: 0 }} whileHover={{ opacity: 1 }} className="absolute inset-0 pointer-events-none dark:hidden" style={{ background: "radial-gradient(circle at 50% 50%, rgba(0,0,0,0.03) 0%, transparent 70%)" }} />
-                                <div className="text-[9px] text-slate-400 dark:text-zinc-700 uppercase tracking-widest">cognitive_topology</div>
+                                <div className="text-[9px] text-slate-400 dark:text-zinc-700 uppercase tracking-widest">Connected school tools</div>
                                 <div className="relative">
                                     <OrbitRing nodeCount={7} radius={72} duration={10} />
                                 </div>
-                                <div className="text-[9px] text-slate-500 dark:text-zinc-600 uppercase tracking-widest text-center">1_core_mesh</div>
+                                <div className="text-[9px] text-slate-500 dark:text-zinc-600 uppercase tracking-widest text-center">One school workspace</div>
                             </div>
                         </TiltCard>
                     </section>
@@ -116,7 +101,7 @@ export default function Intelligence() {
                     <section className="space-y-8">
                         <Reveal className="flex items-center gap-4 text-slate-400 dark:text-zinc-500">
                             <div className="h-px w-12 bg-slate-300 dark:bg-zinc-800" />
-                            <span className="text-[10px] uppercase tracking-[0.4em]">behavioral_patterns // core_directives</span>
+                            <span className="text-[10px] uppercase tracking-[0.4em]">School tools</span>
                         </Reveal>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-[1px] bg-slate-200 dark:bg-white/10 border border-slate-300 dark:border-white/10 overflow-hidden rounded-xl dark:rounded-none">
                             {behaviors.map((b, i) => (
@@ -141,15 +126,6 @@ export default function Intelligence() {
                                             <h3 className="text-xl font-bold uppercase tracking-tight text-slate-900 dark:text-white">{b.title}</h3>
                                             <p className="text-slate-500 dark:text-zinc-500 text-xs leading-relaxed">{b.desc}</p>
                                         </div>
-                                        <div className="flex items-end justify-between pt-2 relative z-10">
-                                            <div>
-                                                <div className="text-2xl font-bold text-slate-900 dark:text-white">{b.metric}</div>
-                                                <div className="text-[8px] text-slate-500 dark:text-zinc-700 uppercase tracking-widest">{b.metricLabel}</div>
-                                            </div>
-                                            <div className="h-px flex-1 mx-4 bg-slate-200 dark:bg-zinc-900 overflow-hidden">
-                                                <motion.div initial={{ width: 0 }} whileInView={{ width: "100%" }} viewport={{ once: false }} transition={{ duration: 1.3, delay: i * 0.1 }} className="h-full bg-slate-400 dark:bg-white/20" />
-                                            </div>
-                                        </div>
                                     </motion.div>
                                 </TiltCard>
                             ))}
@@ -158,7 +134,7 @@ export default function Intelligence() {
                 </div>
             </main>
 
-            <PageFooter id="INTELLIGENCE_NODE" links={[{ href: "/network", label: "network" }, { href: "/docs", label: "docs" }, { href: "/deck", label: "deck" }]} />
+            <PageFooter id="HOW_IT_WORKS" links={[{ href: "/network", label: "network" }, { href: "/docs", label: "docs" }, { href: "/deck", label: "deck" }]} />
         </div>
     );
 }

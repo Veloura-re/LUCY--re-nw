@@ -289,7 +289,7 @@ export function handleApiError(error: unknown) {
         message.includes("504")
     ) {
         void reportServerError(error, { type: 'network_error', status: 504 });
-        return secureJson({ error: "Campus ledger connection busy or timed out. Please retry.", code: "DB_TIMEOUT" }, 504);
+        return secureJson({ error: "The connection took too long. Please try again.", code: "DB_TIMEOUT" }, 504);
     }
     void reportServerError(error, { status: 500 });
     return secureJson({ error: "Internal Server Error" }, 500);

@@ -52,7 +52,7 @@ export function SmartConnectivity() {
                             <Activity className="w-4 h-4 sm:w-5 sm:h-5 text-amber-600 dark:text-amber-500" />
                             Smart Connectivity
                         </CardTitle>
-                        <p className="text-[8px] sm:text-[9px] font-medium text-zinc-600 dark:text-zinc-500 uppercase tracking-[0.15em] sm:tracking-[0.2em] mt-0.5 sm:mt-1 italic">Synchronization Diagnostic Gauge</p>
+                        <p className="text-[8px] sm:text-[9px] font-medium text-zinc-600 dark:text-zinc-500 uppercase tracking-[0.15em] sm:tracking-[0.2em] mt-0.5 sm:mt-1 italic">Connection status</p>
                     </div>
                     <Button
                         onClick={fetchDiagnostics}
@@ -69,7 +69,7 @@ export function SmartConnectivity() {
                             <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-full bg-eduGreen-500/10 border border-eduGreen-500/20 flex items-center justify-center mx-auto mb-2 sm:mb-4">
                                 <LinkIcon className="w-4 h-4 sm:w-6 sm:h-6 text-eduGreen-500" />
                             </div>
-                            <p className="text-[8px] sm:text-[10px] font-medium text-zinc-600 dark:text-zinc-400 uppercase tracking-widest leading-relaxed">All Scholarly Nodes Synchronized<br /><span className="text-eduGreen-500 italic">Institutional Integrity Verified</span></p>
+                            <p className="text-[8px] sm:text-[10px] font-medium text-zinc-600 dark:text-zinc-400 uppercase tracking-widest leading-relaxed">School data is up to date<br /><span className="text-eduGreen-500 italic">Connection is working</span></p>
                         </div>
                     ) : (
                         <div className="space-y-3 sm:space-y-6">
@@ -84,7 +84,7 @@ export function SmartConnectivity() {
                             )}
                             {data?.unmappedStudents?.length > 0 && (
                                 <GapItem
-                                    label="Unmapped Scholars"
+                                    label="Students without a class"
                                     count={data.unmappedStudents.length}
                                     icon={Link2Off}
                                     color="text-red-600 dark:text-red-500"
@@ -106,7 +106,7 @@ export function SmartConnectivity() {
                                     onClick={() => setIsModalOpen(true)}
                                     className="w-full bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-300 dark:hover:bg-zinc-800 text-zinc-900 dark:text-white border-zinc-300 dark:border-zinc-800 rounded-lg sm:rounded-xl h-8 sm:h-10 px-3 sm:px-4 text-[8px] sm:text-[9px] font-medium uppercase tracking-widest transition-all italic shadow-sm"
                                 >
-                                    Initialize Restoration Protocols
+                                    Initialize Restore data
                                 </Button>
                             </div>
                         </div>

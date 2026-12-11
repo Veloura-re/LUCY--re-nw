@@ -38,7 +38,7 @@ export default async function BillingPage() {
     }
 
     return (
-        <Suspense fallback={<div className="min-h-[60vh] flex items-center justify-center"><SpringingLoader message="Synthesizing Institutional Ledger..." /></div>}>
+        <Suspense fallback={<div className="min-h-[60vh] flex items-center justify-center"><SpringingLoader message="Loading billing records" /></div>}>
             <BillingClientWrapper 
                 initialSchool={school ? JSON.parse(JSON.stringify(school)) : null}
                 initialReceipts={receipts ? JSON.parse(JSON.stringify(receipts)) : []}

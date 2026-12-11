@@ -99,7 +99,7 @@ export default function Network() {
                             </motion.span>
                         </h1>
                         <p className="text-slate-500 dark:text-zinc-500 text-base sm:text-xl leading-relaxed max-w-2xl">
-                            lucy_os runs as a single-tenant institutional platform. each school gets its own isolated data environment. no shared infrastructure between clients.
+                            each school gets its own data environment.
                         </p>
                     </motion.section>
 
@@ -251,7 +251,7 @@ export default function Network() {
                         <p className="font-bold">© 2026 LUCY_SYS // NETWORK_OVERVIEW // LIVE_DATA</p>
                     </div>
                     <div className="flex items-center gap-8 font-bold">
-                        <Link href="/intelligence" className="hover:text-slate-900 dark:hover:text-white transition-colors">intelligence</Link>
+                        <Link href="/intelligence" className="hover:text-slate-900 dark:hover:text-white transition-colors">how it works</Link>
                         <Link href="/docs" className="hover:text-slate-900 dark:hover:text-white transition-colors">docs</Link>
                         <Link href="/security" className="hover:text-slate-900 dark:hover:text-white transition-colors">security</Link>
                     </div>

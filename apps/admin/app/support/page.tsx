@@ -44,10 +44,10 @@ export default async function SupportAdminPage({
                 <div>
                     <h1 className="text-xl font-bold font-mono text-zinc-100 flex items-center gap-2">
                         <LifeBuoy className="w-5 h-5 text-cyan-400" />
-                        INSTITUTIONAL SUPPORT & SCHOOL DIRECTORY (READ-ONLY)
+                        School support directory
                     </h1>
                     <p className="text-xs font-mono text-zinc-400 mt-1">
-                        Restricted Access: Support Administrator Clearance (Mutations Strictly Blocked)
+                        View school details. Changes are disabled for support admins.
                     </p>
                 </div>
 
@@ -59,7 +59,7 @@ export default async function SupportAdminPage({
                             type="text"
                             name="q"
                             defaultValue={query}
-                            placeholder="Search schools by name or institutional code..."
+                            placeholder="Search by school name or code…"
                             className="w-full pl-9 pr-3 py-2 text-sm bg-zinc-950 border border-zinc-800 rounded-lg text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-cyan-500 font-mono"
                         />
                     </div>
@@ -84,10 +84,10 @@ export default async function SupportAdminPage({
                     <div className="px-6 py-4 border-b border-zinc-800 flex justify-between items-center">
                         <h2 className="text-sm font-bold font-mono text-zinc-100 flex items-center gap-2">
                             <School className="w-4 h-4 text-cyan-400" />
-                            REGISTERED SCHOOL DIRECTORY ({schools.length})
+                            Schools ({schools.length})
                         </h2>
                         <span className="text-xs font-mono text-cyan-400/80 bg-cyan-500/10 border border-cyan-500/20 px-2 py-0.5 rounded">
-                            READ-ONLY MODE
+                            View only
                         </span>
                     </div>
 
@@ -108,7 +108,7 @@ export default async function SupportAdminPage({
                                 {schools.length === 0 ? (
                                     <tr>
                                         <td colSpan={7} className="py-8 text-center text-zinc-500">
-                                            No schools matched the search criteria.
+                                            No schools match your search.
                                         </td>
                                     </tr>
                                 ) : (

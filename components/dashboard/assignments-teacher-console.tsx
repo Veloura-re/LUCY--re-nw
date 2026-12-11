@@ -192,7 +192,7 @@ export default function AssignmentsTeacherConsole({ initialAssignments, classes,
                             <div className="h-full min-h-[500px] flex flex-col items-center justify-center bg-white/40 dark:bg-[#050505]/20 backdrop-blur-sm border border-zinc-200 dark:border-white/5 rounded-[3.5rem] p-20 text-center">
                                 <Loader2 className="w-16 h-16 text-emerald-500 animate-spin mb-6" />
                                 <h3 className="text-xl font-black text-zinc-600 dark:text-zinc-400 italic uppercase">SYNCHRONIZING SECURE DISPATCH</h3>
-                                <p className="text-[9px] font-bold text-zinc-600 uppercase tracking-widest mt-2">Retrieving cohort submission logs and materials...</p>
+                                <p className="text-[9px] font-bold text-zinc-600 uppercase tracking-widest mt-2">Loading submissions and materials…</p>
                             </div>
                         ) : selectedSubmissionId ? (
                             <GradingView 
@@ -363,7 +363,7 @@ function CreateAssignmentForm({ classes, subjects, data, setData, onSave, onCanc
                         />
                     </ConfigField>
  
-                    <ConfigField label="TEMPORAL DEADLINE" icon={Clock}>
+                    <ConfigField label="DUE DATE" icon={Clock}>
                         <Input 
                             type="datetime-local"
                             value={data.dueDate}
@@ -374,7 +374,7 @@ function CreateAssignmentForm({ classes, subjects, data, setData, onSave, onCanc
                 </div>
  
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-                    <ConfigField label="COHORT" icon={Users}>
+                    <ConfigField label="CLASS" icon={Users}>
                         <Select value={data.classId} onValueChange={handleClassChange}>
                             <SelectTrigger className="h-14 bg-zinc-200 dark:bg-white/5 border-zinc-300 dark:border-white/10 rounded-2xl text-zinc-900 dark:text-white font-bold text-xs uppercase">
                                 <SelectValue placeholder="CLASS" />
@@ -546,7 +546,7 @@ function AssignmentDetailsView({ assignment, classStudents = [], onSelectSubmiss
             <div className="space-y-6">
                 <div className="flex items-center gap-4 ml-2">
                     <div className="h-[1px] w-8 bg-zinc-200 dark:bg-zinc-800" />
-                    <h3 className="text-[11px] font-black text-zinc-900 dark:text-white uppercase tracking-[0.4em] italic">SUBMISSION REGISTRY</h3>
+                    <h3 className="text-[11px] font-black text-zinc-900 dark:text-white uppercase tracking-[0.4em] italic">SUBMISSIONS</h3>
                 </div>
 
                 <Card className="bg-white/40 dark:bg-[#050505]/40 backdrop-blur-xl border border-zinc-200 dark:border-white/5 rounded-[3rem] overflow-hidden">
@@ -554,7 +554,7 @@ function AssignmentDetailsView({ assignment, classStudents = [], onSelectSubmiss
                         {classStudents.length === 0 ? (
                             <div className="p-24 text-center space-y-4">
                                 <Activity className="w-10 h-10 text-zinc-800 dark:text-zinc-200 mx-auto animate-pulse" />
-                                <p className="text-[10px] font-black text-zinc-600 uppercase tracking-[0.3em]">No Students Found in Cohort</p>
+                                <p className="text-[10px] font-black text-zinc-600 uppercase tracking-[0.3em]">No students in this class</p>
                             </div>
                         ) : (
                             classStudents.map((student: any, idx: number) => {

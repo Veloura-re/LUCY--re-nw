@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { RefreshCw, Wifi, WifiOff, AlertTriangle, ShieldCheck } from 'lucide-react';
+import { RefreshCw, Wifi, WifiOff } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
@@ -29,18 +29,18 @@ export function NetworkRetryState({
 }: NetworkRetryStateProps) {
     const resolvedTitle = title || (
         isOffline 
-            ? "Campus Ledger Offline" 
+            ? "You're offline"
             : retryAttempt > 0 
-                ? `Reconnecting to Campus Ledger (Attempt ${retryAttempt}/${maxRetries})...` 
-                : "Connection Taking Longer Than Expected"
+                ? `Trying to reconnect (${retryAttempt}/${maxRetries})…`
+                : "This is taking longer than usual"
     );
 
     const resolvedDescription = description || (
         isOffline
-            ? "Your device appears to be offline. Any actions you take will be safely queued and synced once your connection is restored."
+            ? "Check your internet connection, then try again."
             : isTimeout
-                ? "A slow or high-latency network was detected. Your data is secure on the server and is currently being retrieved."
-                : "We are currently communicating with the institutional database. Please hold on a moment."
+                ? "We couldn't load the latest information yet. Please try again."
+                : "We're trying to load the latest information."
     );
 
     return (
@@ -81,15 +81,11 @@ export function NetworkRetryState({
                             className="bg-emerald-600 hover:bg-emerald-500 text-white dark:bg-emerald-500 dark:hover:bg-emerald-400 font-semibold px-5 py-2 rounded-xl shadow-md transition-all flex items-center gap-2 text-xs sm:text-sm cursor-pointer"
                         >
                             <RefreshCw className="w-3.5 h-3.5" />
-                            <span>Retry Connection Now</span>
+                            <span>Try again</span>
                         </Button>
                     </div>
                 )}
 
-                <div className="mt-6 pt-4 border-t border-slate-100 dark:border-zinc-800/60 w-full flex items-center justify-center gap-2 text-[10px] uppercase tracking-widest text-slate-400 dark:text-zinc-500 font-medium">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
-                    <span>LUCY OS // ZERO DATA LOSS PROTOCOL</span>
-                </div>
             </div>
         </motion.div>
     );

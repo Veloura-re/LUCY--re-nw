@@ -20,7 +20,7 @@ export function SuperAdminView({ user }: SuperAdminViewProps) {
         <div className="p-6 md:p-10 max-w-4xl mx-auto">
             <div className="mb-8">
                 <h1 className="text-2xl font-mono font-black text-zinc-900 dark:text-white mb-1 uppercase tracking-tighter">
-                    Platform Governance
+                    Platform administration
                 </h1>
                 <p className="text-[10px] text-zinc-500 font-mono uppercase tracking-widest">
                     {user.email} &mdash; SUPERADMIN
@@ -57,7 +57,7 @@ export function SuperAdminView({ user }: SuperAdminViewProps) {
                     className="p-6 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-eduGreen-500/50 transition-colors group"
                 >
                     <p className="text-sm font-mono font-bold text-zinc-900 dark:text-white group-hover:text-eduGreen-600 dark:group-hover:text-eduGreen-400 transition-colors uppercase tracking-widest">
-                        School Registry
+                        Schools
                     </p>
                     <p className="text-[10px] text-zinc-500 mt-2 uppercase tracking-widest">
                         Manage institutions, subscriptions and status

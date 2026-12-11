@@ -289,8 +289,8 @@ export default function SettingsPage() {
 
             if (userRes.ok) {
                 setAlertConfig({
-                    title: "Settings Synchronized",
-                    message: "Identity and institutional protocols updated successfully.",
+                    title: "Settings saved",
+                    message: "Settings saved.",
                     isOpen: true,
                     variant: "success"
                 });
@@ -374,7 +374,7 @@ export default function SettingsPage() {
             if (data.success) {
                 setAlertConfig({
                     title: "Diagnostic Pass",
-                    message: "Core database and authentication systems are synchronized and operational.",
+                    message: "Database and sign-in checks completed.",
                     isOpen: true,
                     variant: "success"
                 });
@@ -403,7 +403,7 @@ export default function SettingsPage() {
     if (loading) {
         return (
             <div className="min-h-[60vh] flex items-center justify-center">
-                <SpringingLoader message="Retrieving Institutional Configurations" />
+                <SpringingLoader message="Loading settings" />
             </div>
         );
     }
@@ -438,7 +438,7 @@ export default function SettingsPage() {
                         <h1 className="text-2xl sm:text-4xl md:text-5xl font-medium tracking-tighter text-zinc-900 dark:text-white flex items-center gap-2 sm:gap-4 truncate">
                             System <span className="text-eduGreen-500 italic">Configuration</span>
                         </h1>
-                        <p className="text-zinc-600 font-medium uppercase tracking-[0.2em] text-[10px] sm:text-xs mt-1 sm:mt-3 truncate">Advanced Institutional Protocols</p>
+                        <p className="text-zinc-600 font-medium uppercase tracking-[0.2em] text-[10px] sm:text-xs mt-1 sm:mt-3 truncate">School settings</p>
                     </div>
                 </div>
 
@@ -447,7 +447,7 @@ export default function SettingsPage() {
                     isLoading={saving}
                     className="bg-eduGreen-600 hover:bg-eduGreen-500 text-white h-11 sm:h-14 px-6 sm:px-10 rounded-xl sm:rounded-2xl font-medium text-[10px] sm:text-xs uppercase tracking-[0.2em] shadow-2xl shadow-eduGreen-900/20 transition-all active:scale-95 mb-1 w-full sm:w-auto shrink-0"
                 >
-                    {saving ? "Synchronizing..." : "Commit Protocol"}
+                    {saving ? "Saving…" : "Save settings"}
                 </Button>
             </div>
 
@@ -461,7 +461,7 @@ export default function SettingsPage() {
                             { id: 'preferences', icon: Sliders, label: "App Experience" },
                             ...(userData?.role === 'PARENT' ? [{ id: 'family', icon: Trophy, label: "Family Hub" }] : []),
                             ...(userData?.role === 'TEACHER' || userData?.role === 'HOMEROOM' ? [{ id: 'workload', icon: Briefcase, label: "Teaching Load" }] : []),
-                            { id: 'school', icon: Zap, label: "Institutional Hub" },
+                            { id: 'school', icon: Zap, label: "School" },
                             ...(isPrincipal ? [{ id: 'academic', icon: Calendar, label: "Academic Terms" }, { id: 'communications', icon: Bell, label: "Communications" }] : [])
                         ].map((item) => (
                             <button
@@ -527,7 +527,7 @@ export default function SettingsPage() {
 
                                     {isPrincipal && (
                                         <div className="space-y-3 pt-6 border-t border-zinc-200 dark:border-zinc-900/50">
-                                            <Label className="text-[10px] font-medium text-zinc-700 uppercase tracking-[0.3em] ml-2">Institutional Brand Logo</Label>
+                                            <Label className="text-[10px] font-medium text-zinc-700 uppercase tracking-[0.3em] ml-2">School logo</Label>
                                             <div className="flex items-center gap-6 p-6 bg-zinc-200 dark:bg-white/50 dark:bg-zinc-950/50 border border-zinc-200 dark:border-zinc-900 rounded-2xl">
                                                 {schoolForm.logoUrl ? (
                                                     <div className="w-16 h-16 rounded-xl bg-zinc-100 dark:bg-zinc-900 overflow-hidden border border-zinc-300 dark:border-zinc-800 p-2">
@@ -629,14 +629,14 @@ export default function SettingsPage() {
                         <Card className="bg-white/90 dark:bg-zinc-950/40 backdrop-blur-xl border-slate-200/80 dark:border-zinc-900/50 hover:border-emerald-500/30 dark:hover:border-eduGreen-900/30 transition-all rounded-[2.5rem] group shadow-xl dark:shadow-2xl border-t-slate-200 dark:border-t-zinc-800/20">
                             <CardHeader className="p-8 pb-4">
                                 <CardTitle className="text-2xl font-medium text-slate-900 dark:text-zinc-100 tracking-tight leading-tight">App Experience</CardTitle>
-                                <CardDescription className="text-slate-500 dark:text-zinc-600 font-medium uppercase tracking-widest text-[9px] mt-1">Personalization and interface protocols</CardDescription>
+                                <CardDescription className="text-slate-500 dark:text-zinc-600 font-medium uppercase tracking-widest text-[9px] mt-1">Choose how your account looks</CardDescription>
                             </CardHeader>
                             <CardContent className="p-8 pt-6 space-y-8">
                                 <div className="space-y-6">
                                     {/* Theme Protocol Selector */}
                                     <div className="p-6 bg-slate-50 dark:bg-zinc-900/20 border border-slate-200 dark:border-zinc-900 rounded-[2rem] space-y-4">
                                         <div className="space-y-1">
-                                            <h4 className="text-xs font-medium text-slate-900 dark:text-white uppercase tracking-wider">Interface Theme Protocol</h4>
+                                            <h4 className="text-xs font-medium text-slate-900 dark:text-white uppercase tracking-wider">Theme</h4>
                                             <p className="text-[10px] text-slate-500 dark:text-zinc-600 font-medium uppercase tracking-widest">Select your preferred system color aesthetics</p>
                                         </div>
                                         <div className="grid grid-cols-2 gap-4 pt-2">
@@ -850,7 +850,7 @@ export default function SettingsPage() {
                                 <CardHeader className="p-8 pb-4">
                                     <div className="flex items-center gap-3 mb-2">
                                         <Zap className="w-4 h-4 text-eduGreen-500" />
-                                        <span className="text-[10px] font-medium text-eduGreen-500 uppercase tracking-[0.3em]">Institutional Core</span>
+                                        <span className="text-[10px] font-medium text-eduGreen-500 uppercase tracking-[0.3em]">School details</span>
                                     </div>
                                     <CardTitle className="text-2xl font-medium text-zinc-900 dark:text-white dark:text-zinc-100 tracking-tight leading-tight">Workspace Identity</CardTitle>
                                     <CardDescription className="text-zinc-600 font-medium uppercase tracking-widest text-[9px] mt-1">Foundational parameters for {schoolData?.name}</CardDescription>
@@ -905,7 +905,7 @@ export default function SettingsPage() {
                                                     className={`w-full bg-zinc-100/30 dark:bg-zinc-900/30 border-zinc-300 dark:border-zinc-800 text-zinc-900 dark:text-white p-6 rounded-[2rem] transition-all border-2 font-medium text-sm min-h-[100px] resize-none outline-none ${!isPrincipal ? 'opacity-60 cursor-not-allowed' : 'focus:border-eduGreen-600'}`}
                                                     value={schoolForm.address}
                                                     onChange={(e) => setSchoolForm(prev => ({ ...prev, address: e.target.value }))}
-                                                    placeholder={isPrincipal ? "Enter institutional address or coordinates..." : "No institutional address configured"}
+                                                    placeholder={isPrincipal ? "Enter school address…" : "No school address added"}
                                                 ></textarea>
                                             </div>
 
@@ -957,7 +957,7 @@ export default function SettingsPage() {
                                     <div className="space-y-6 mt-12 pt-10 border-t border-zinc-200 dark:border-zinc-900/50">
                                         <div className="flex items-center justify-between">
                                             <div>
-                                                <h3 className="text-[10px] font-medium text-zinc-700 uppercase tracking-[0.3em] ml-2">Institutional Nodes</h3>
+                                                <h3 className="text-[10px] font-medium text-zinc-700 uppercase tracking-[0.3em] ml-2">School connections</h3>
                                                 <p className="text-[9px] text-zinc-600 font-medium uppercase tracking-widest ml-2">Manage secondary campuses and facility divisions</p>
                                             </div>
                                             {isPrincipal && (
@@ -1074,7 +1074,7 @@ export default function SettingsPage() {
                                             <div className="flex items-center justify-between">
                                                 <div>
                                                     <h4 className="text-[10px] font-medium text-zinc-600 dark:text-zinc-500 uppercase tracking-widest mb-1">Advanced Maintenance</h4>
-                                                    <p className="text-[9px] text-zinc-700 font-medium uppercase tracking-widest">Verify database integrity & auth protocols</p>
+                                                    <p className="text-[9px] text-zinc-700 font-medium uppercase tracking-widest">Check database and sign-in</p>
                                                 </div>
                                                 <Button
                                                     onClick={runDiagnostics}
@@ -1082,7 +1082,7 @@ export default function SettingsPage() {
                                                     variant="outline"
                                                     className="h-10 px-6 rounded-xl border-zinc-300 dark:border-zinc-800 hover:border-eduGreen-500/50 hover:bg-eduGreen-950/10 text-zinc-600 dark:text-zinc-500 hover:text-eduGreen-400 uppercase text-[8px] tracking-[0.2em] font-bold"
                                                 >
-                                                    <Zap className="w-3.5 h-3.5 mr-2" /> Run Diagnostic Protocol
+                                                    <Zap className="w-3.5 h-3.5 mr-2" /> Run check
                                                 </Button>
                                             </div>
 
@@ -1124,7 +1124,7 @@ export default function SettingsPage() {
                                         </div>
                                     )}
 
-                                    <h4 className="text-sm font-medium text-zinc-600 dark:text-zinc-500 uppercase tracking-widest">Institutional Branding Engine</h4>
+                                    <h4 className="text-sm font-medium text-zinc-600 dark:text-zinc-500 uppercase tracking-widest">School branding</h4>
                                     <p className="text-[10px] font-medium text-zinc-700 uppercase tracking-widest mt-2">{schoolForm.logoUrl ? "Organizational identity verified" : "Vectorized organizational branding enabled"}</p>
 
                                     {isPrincipal && !schoolForm.logoUrl && (
@@ -1146,16 +1146,16 @@ export default function SettingsPage() {
                                 <CardHeader className="p-8 pb-4">
                                     <div className="flex items-center gap-3 mb-2">
                                         <Bell className="w-4 h-4 text-eduGreen-500" />
-                                        <span className="text-[10px] font-medium text-eduGreen-500 uppercase tracking-[0.3em]">Institutional Communications</span>
+                                        <span className="text-[10px] font-medium text-eduGreen-500 uppercase tracking-[0.3em]">School messages</span>
                                     </div>
-                                    <CardTitle className="text-2xl font-medium text-zinc-900 dark:text-white dark:text-zinc-100 tracking-tight leading-tight">Digital Broadcast Protocols</CardTitle>
-                                    <CardDescription className="text-zinc-600 font-medium uppercase tracking-widest text-[9px] mt-1">Manage institutional automated messaging layers</CardDescription>
+                                    <CardTitle className="text-2xl font-medium text-zinc-900 dark:text-white dark:text-zinc-100 tracking-tight leading-tight">Automated messages</CardTitle>
+                                    <CardDescription className="text-zinc-600 font-medium uppercase tracking-widest text-[9px] mt-1">Choose which automatic messages to send.</CardDescription>
                                 </CardHeader>
                                 <CardContent className="p-8 pt-6 space-y-10">
                                     <div className="space-y-6">
                                         <div className="flex items-center justify-between p-6 bg-zinc-100/20 dark:bg-zinc-900/20 border border-zinc-200 dark:border-zinc-900 rounded-[2rem] transition-all hover:bg-zinc-200 dark:hover:bg-zinc-900/40">
                                             <div className="space-y-1">
-                                                <h4 className="text-xs font-medium text-zinc-900 dark:text-white uppercase tracking-wider">Invitation Protocols</h4>
+                                                <h4 className="text-xs font-medium text-zinc-900 dark:text-white uppercase tracking-wider">Invitations</h4>
                                                 <p className="text-[10px] text-zinc-600 font-medium uppercase tracking-widest">Send automated registration keys to new staff and teachers</p>
                                             </div>
                                             <Switch
@@ -1198,7 +1198,7 @@ export default function SettingsPage() {
 
                                     <div className="pt-8 border-t border-zinc-200 dark:border-zinc-900/50 space-y-4">
                                         <div className="space-y-3">
-                                            <Label className="text-[10px] font-medium text-zinc-700 uppercase tracking-[0.3em] ml-2">Institutional Reply-To Hub</Label>
+                                            <Label className="text-[10px] font-medium text-zinc-700 uppercase tracking-[0.3em] ml-2">Reply-to email</Label>
                                             <Input
                                                 placeholder="e.g. office@lucy-academy.edu"
                                                 value={schoolForm.communicationsConfig.replyTo}
@@ -1217,7 +1217,7 @@ export default function SettingsPage() {
                                                 isLoading={saving}
                                                 className="bg-eduGreen-600 hover:bg-eduGreen-500 text-white h-12 px-8 rounded-xl font-medium text-xs uppercase tracking-[0.2em] shadow-lg shadow-eduGreen-900/20 transition-all active:scale-95"
                                             >
-                                                {saving ? "Synchronizing..." : "Save Broadcast Protocols"}
+                                                {saving ? "Saving…" : "Save message settings"}
                                             </Button>
                                         </div>
                                     </div>
@@ -1234,7 +1234,7 @@ export default function SettingsPage() {
                                     </div>
                                     <div>
                                         <h4 className="text-sm font-medium text-zinc-700 dark:text-zinc-300 uppercase tracking-widest">Encrypted Transmission Node</h4>
-                                        <p className="text-[10px] text-zinc-600 font-medium uppercase tracking-widest mt-1 max-w-sm">All institutional broadcasts are routed through a secured SMTP connection (Gmail Service Active).</p>
+                                        <p className="text-[10px] text-zinc-600 font-medium uppercase tracking-widest mt-1 max-w-sm">Automatic emails are sent through the connected email account.</p>
                                     </div>
                                 </div>
                             </Card>

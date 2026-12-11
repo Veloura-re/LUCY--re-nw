@@ -24,13 +24,13 @@ export function PrintRegistryButton({ configs }: { configs: any[] }) {
                 onClick={triggerPrint}
                 className="bg-eduGreen-600 border-eduGreen-500 text-white hover:bg-eduGreen-500 h-14 px-8 rounded-2xl font-medium text-xs uppercase tracking-[0.2em] shadow-xl shadow-eduGreen-900/20 transition-all active:scale-95"
             >
-                <Printer className="w-4 h-4 mr-2" /> Export PDF Registry
+                <Printer className="w-4 h-4 mr-2" /> Export PDF
             </Button>
 
             {/* Hidden Print Template */}
             <div className="absolute -left-[9999px] top-0 overflow-hidden" aria-hidden="true">
                 <div ref={printRef} className="p-12 bg-white text-black min-h-screen">
-                    <h1 className="text-3xl font-bold mb-8 uppercase tracking-tighter italic">LUCY Marklist Registry</h1>
+                    <h1 className="text-3xl font-bold mb-8 uppercase tracking-tighter italic">LUCY marklists</h1>
                     <table className="w-full border-collapse">
                         <thead>
                             <tr className="border-b-2 border-black text-[10px] font-bold uppercase text-left">

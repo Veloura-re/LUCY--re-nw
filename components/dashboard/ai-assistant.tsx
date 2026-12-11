@@ -189,7 +189,7 @@ export function AIAssistant({ userName, userId }: { userName?: string; userId?: 
             console.error("[AI Assistant] Error in handleSend:", error);
             setSessions(prev => prev.map(s =>
                 s.id === activeSessionId
-                    ? { ...s, messages: [...newMessages, { role: "ai", content: "✦ **Smart Link Interrupted.**\n\nI was unable to establish a connection to the smart core. Please check your connection and try again." }], updatedAt: Date.now() }
+                    ? { ...s, messages: [...newMessages, { role: "ai", content: "✦ **Connection lost.**\n\nI could not connect. Check your internet connection and try again." }], updatedAt: Date.now() }
                     : s
             ));
         } finally {
@@ -404,7 +404,7 @@ export function AIAssistant({ userName, userId }: { userName?: string; userId?: 
                                     <div>
                                         <div className="flex items-center gap-2 md:gap-3">
                                             <h2 className="text-sm sm:text-xl md:text-2xl font-black italic uppercase tracking-[0.2em] md:tracking-[0.3em] text-zinc-900 dark:text-white">
-                                                LUCYA <span className="hidden md:inline text-zinc-900 dark:text-white/20 font-light not-italic">NEURAL WORKSPACE</span>
+                                                LUCYA <span className="hidden md:inline text-zinc-900 dark:text-white/20 font-light not-italic">ASSISTANT</span>
                                             </h2>
                                             <div className={cn("px-2 md:px-3 py-1 rounded-full text-[7px] md:text-[8px] font-black uppercase tracking-[0.2em] border shadow-lg", activeB.color, "text-black")}>
                                                 {activeB.name}

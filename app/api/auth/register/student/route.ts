@@ -156,6 +156,6 @@ export async function POST(req: Request) {
 
     } catch (e: any) {
         console.error("Student Registration System Failure:", e);
-        return NextResponse.json({ error: "Institutional Access Protocol Failed" }, { status: 500 });
+        return NextResponse.json({ error: "Could not create your account. Please try again." }, { status: 500 });
     }
 }

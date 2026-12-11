@@ -13,7 +13,7 @@ export async function POST(request: Request) {
 
         if (!currentUser.schoolId && currentUser.role !== "SUPERADMIN") {
             return NextResponse.json(
-                { error: "Institutional association required to scan student credentials." },
+                { error: "Your account must be linked to a school to scan student IDs." },
                 { status: 403 }
             );
         }
@@ -38,7 +38,7 @@ export async function POST(request: Request) {
 
         if (!candidateId && !candidateCode) {
             return NextResponse.json(
-                { error: "Unrecognized QR format. Please scan a valid institutional student badge." },
+                { error: "This QR code is not a student ID. Scan a school-issued student card." },
                 { status: 400 }
             );
         }
@@ -92,7 +92,7 @@ export async function POST(request: Request) {
                 {
                     success: false,
                     status: "NOT_FOUND",
-                    error: "Student credential could not be located in institutional ledger."
+                    error: "We couldn't find this student ID."
                 },
                 { status: 404 }
             );

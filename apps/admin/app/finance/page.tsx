@@ -56,10 +56,10 @@ export default async function FinanceAdminPage() {
                 <div>
                     <h1 className="text-xl font-bold font-mono text-zinc-100 flex items-center gap-2">
                         <DollarSign className="w-5 h-5 text-emerald-400" />
-                        FINANCIAL INTELLIGENCE & TRANSACTION LEDGER
+                        Platform payments
                     </h1>
                     <p className="text-xs font-mono text-zinc-400 mt-1">
-                        Restricted Access: Finance Administrator Clearance
+                        View payments and payroll totals.
                     </p>
                 </div>
 
@@ -72,7 +72,7 @@ export default async function FinanceAdminPage() {
                         <div className="text-2xl font-bold font-mono text-emerald-400">
                             ETB {totalRevenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </div>
-                        <span className="text-[11px] text-zinc-500 mt-1 block">Cleared institutional fees</span>
+                        <span className="text-[11px] text-zinc-500 mt-1 block">Payments received</span>
                     </div>
 
                     <div className="bg-zinc-950 border border-zinc-800/80 rounded-xl p-5">
@@ -92,17 +92,16 @@ export default async function FinanceAdminPage() {
                         <div className="text-2xl font-bold font-mono text-cyan-400">
                             ETB {totalPayroll.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </div>
-                        <span className="text-[11px] text-zinc-500 mt-1 block">Completed faculty salary disbursements</span>
+                        <span className="text-[11px] text-zinc-500 mt-1 block">Completed staff salary payments</span>
                     </div>
 
                     <div className="bg-zinc-950 border border-zinc-800/80 rounded-xl p-5">
                         <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider block mb-1">
-                            Active Gateways
+                            Payment methods
                         </span>
                         <div className="text-lg font-bold font-mono text-zinc-200 mt-1">
                             Chapa / Stripe / Telebirr
                         </div>
-                        <span className="text-[11px] text-emerald-400 mt-1 block">Operational webhook listeners</span>
                     </div>
                 </div>
 
@@ -110,7 +109,7 @@ export default async function FinanceAdminPage() {
                 <div className="bg-zinc-950 border border-zinc-800/80 rounded-xl p-6">
                     <h2 className="text-sm font-bold font-mono text-zinc-200 mb-4 flex items-center gap-2">
                         <CreditCard className="w-4 h-4 text-zinc-400" />
-                        PAYMENT GATEWAY DISTRIBUTION
+                        Payments by method
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                         {['CHAPA', 'STRIPE', 'TELEBIRR'].map((gateway) => {
@@ -136,9 +135,9 @@ export default async function FinanceAdminPage() {
                 <div className="bg-zinc-950 border border-zinc-800/80 rounded-xl overflow-hidden">
                     <div className="px-6 py-4 border-b border-zinc-800 flex items-center justify-between">
                         <h2 className="text-sm font-bold font-mono text-zinc-200">
-                            TRANSACTION LEDGER STREAM (LATEST 25)
+                            Recent payments (25)
                         </h2>
-                        <span className="text-xs font-mono text-zinc-500">Auto-updating ledger</span>
+                        <span className="text-xs font-mono text-zinc-500">Latest recorded payments</span>
                     </div>
                     <div className="overflow-x-auto">
                         <table className="w-full text-left text-xs font-mono">
@@ -156,7 +155,7 @@ export default async function FinanceAdminPage() {
                                 {payments.length === 0 ? (
                                     <tr>
                                         <td colSpan={6} className="py-8 text-center text-zinc-500">
-                                            No transactions recorded in the ledger yet.
+                                            No payments recorded yet.
                                         </td>
                                     </tr>
                                 ) : (

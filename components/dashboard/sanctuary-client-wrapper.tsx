@@ -354,7 +354,7 @@ export function SanctuaryClientWrapper({ currentUser, isEligibleStudent }: Sanct
                 <Shield className="w-12 h-12 text-zinc-400 mx-auto" />
                 <h2 className="text-xl font-bold uppercase tracking-tight text-zinc-900 dark:text-white">Sanctuary Clearance Required</h2>
                 <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                    The Sanctuary anonymous peer support network is reserved for junior and senior secondary scholars in Grades 7 through 12.
+                    Anonymous peer support is available to students in grades 7 through 12.
                 </p>
                 <Button onClick={() => router.push("/dashboard")} variant="outline" className="rounded-xl border-zinc-300 dark:border-zinc-800 text-xs text-zinc-700 dark:text-zinc-300">
                     Return to Dashboard
@@ -399,7 +399,7 @@ export function SanctuaryClientWrapper({ currentUser, isEligibleStudent }: Sanct
                             </span>
                         </div>
                         <h1 className="text-xl font-black uppercase tracking-tight text-zinc-900 dark:text-white mt-1">
-                            Peer Support &amp; Faculty Uplink
+                            Peer and teacher support
                         </h1>
                     </div>
                 </div>
@@ -467,7 +467,7 @@ export function SanctuaryClientWrapper({ currentUser, isEligibleStudent }: Sanct
                                 </div>
                                 <div className="text-[10px] font-black uppercase tracking-widest text-zinc-500">Channel 01</div>
                                 <h3 className="text-xl font-bold uppercase tracking-tight text-zinc-900 dark:text-white group-hover:text-eduGreen-600 dark:group-hover:text-eduGreen-400 transition-colors">
-                                    Peer-to-Peer Uplink
+                                    Peer chat
                                 </h3>
                                 <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
                                     Connect anonymously with a fellow student across the secondary school network. Share academic thoughts, talk through stress, or listen without judgment.
@@ -601,7 +601,7 @@ export function SanctuaryClientWrapper({ currentUser, isEligibleStudent }: Sanct
                                             {sessionData.partnerPseudo || "Anonymous Peer"}
                                         </span>
                                         <span className="text-[9px] font-black uppercase tracking-wider bg-zinc-200 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-300 px-2 py-0.5 rounded border border-zinc-300 dark:border-zinc-700">
-                                            {sessionData.partnerRole === "STUDENT" ? "Peer Scholar" : "Faculty Mentor"}
+                                            {sessionData.partnerRole === "STUDENT" ? "Student peer" : "Faculty Mentor"}
                                         </span>
                                     </div>
                                     <div className="text-[10px] text-zinc-500 dark:text-zinc-400">

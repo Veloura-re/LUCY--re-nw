@@ -82,7 +82,7 @@ const ROLE_GUIDES: Record<string, RoleGuide> = {
                 "Direct messages from parents of assigned students"
             ],
             restricted: [
-                "Tuition payments, school billing, and financial ledgers",
+                "Tuition payments and school billing",
                 "Salaries or payroll records of other teachers",
                 "Homeroom conduct remarks for unassigned classes",
                 "School-wide timetable master conflict configurations",
@@ -112,7 +112,7 @@ const ROLE_GUIDES: Record<string, RoleGuide> = {
             },
             {
                 title: "2. Entering Marks in Live Academic Term Marklists",
-                objective: "Input quiz, test, and exam scores into the centralized institutional gradebook.",
+                objective: "Add quiz, test, and exam grades.",
                 steps: [
                     "Open /dashboard/marklist. Active terms are displayed with a 'Live Term' indicator.",
                     "Select your Subject marklist card for the desired class.",
@@ -126,7 +126,7 @@ const ROLE_GUIDES: Record<string, RoleGuide> = {
             },
             {
                 title: "3. Generating & Remixing Exams with AI",
-                objective: "Quickly synthesize structured exams from curriculum topics or scanned documents.",
+                objective: "Create exams from topics or scanned documents.",
                 steps: [
                     "Navigate to /dashboard/exams and click 'Create New Exam'.",
                     "Enter the subject, target grade level, duration in minutes, and total points.",
@@ -139,7 +139,7 @@ const ROLE_GUIDES: Record<string, RoleGuide> = {
             },
             {
                 title: "4. Daily Staff Clock-In & Clock-Out",
-                objective: "Record institutional attendance for accurate payroll and administrative records.",
+                objective: "Record staff attendance for payroll and school records.",
                 steps: [
                     "Upon arriving at campus, log in to your dashboard.",
                     "Locate the 'Faculty Presence' widget on the main dashboard view.",
@@ -165,10 +165,10 @@ const ROLE_GUIDES: Record<string, RoleGuide> = {
     HOMEROOM: {
         id: "HOMEROOM",
         name: "Homeroom Teacher",
-        badge: "Cohort Shepherd",
+        badge: "Homeroom teacher",
         icon: Users,
         color: "blue",
-        summary: "Homeroom Teachers serve as the primary academic and behavioral guardian for a specific class cohort, consolidating term report cards, entering conduct remarks, and managing parent communications.",
+        summary: "Homeroom teachers manage a class, add report comments, and communicate with parents.",
         dataAccess: {
             visible: [
                 "Full student profiles, guardian contacts, and medical notes for the homeroom section",
@@ -178,7 +178,7 @@ const ROLE_GUIDES: Record<string, RoleGuide> = {
                 "Absence excuse notes and medical permits submitted by parents"
             ],
             restricted: [
-                "Institutional financial ledger and school bank accounts",
+                "School finances and bank accounts",
                 "Subject marks of students in unassigned sections",
                 "Faculty payroll disbursements",
                 "Superadmin server logs and security configurations"
@@ -188,15 +188,15 @@ const ROLE_GUIDES: Record<string, RoleGuide> = {
             "08:15 - Morning Section Check: Review homeroom morning roll call and check if absent students have submitted excuse notes.",
             "10:00 - Absence Permit Review: Review pending absence authorizations submitted by parents and verify legitimate medical/family reasons.",
             "13:00 - Student Welfare Check: Record confidential internal notes regarding student academic struggles or emotional wellbeing.",
-            "Term-End - Final Report Dossier: Write official conduct and effort remarks for each scholar, review weighted GPA rankings, and print official report cards."
+            "At term end, add student comments, review grades, and print report cards."
         ],
         tasks: [
             {
                 title: "1. Recording Homeroom Conduct & Term Remarks",
-                objective: "Add authoritative qualitative evaluations to student terminal report cards.",
+                objective: "Add comments to student term reports.",
                 steps: [
                     "Navigate to /dashboard/homeroom or select your section from /dashboard/classes.",
-                    "Select a student from your section roster and open 'Terminal Remarks'.",
+                    "Select a student from your class and open 'Term remarks'.",
                     "Select the active academic term.",
                     "Enter targeted evaluations for 'Conduct & Demeanor', 'Effort & Participation', and 'Homeroom Recommendation'.",
                     "Save remarks. These entries are embedded directly into the final PDF Report Card exported for parents."
@@ -244,7 +244,7 @@ const ROLE_GUIDES: Record<string, RoleGuide> = {
 
     STUDENT: {
         id: "STUDENT",
-        name: "Scholar / Student",
+        name: "Student / Student",
         badge: "Academic Learner",
         icon: GraduationCap,
         color: "yellow",
@@ -269,7 +269,7 @@ const ROLE_GUIDES: Record<string, RoleGuide> = {
             "Class Periods - Study Materials: Open 'Resources' to view unit packs, lecture slides, and assigned homework.",
             "Exam Windows - Digital Assessment: Enter /dashboard/student/exams during active test windows to take timed quizzes.",
             "Evening - Homework Submissions: Upload finished assignment files or drive links before the deadline.",
-            "Anytime - The Sanctuary: Enter the anonymous peer support chat if experiencing scholastic stress or seeking guidance."
+            "Use the anonymous peer support chat when you need help with school stress."
         ],
         tasks: [
             {
@@ -299,7 +299,7 @@ const ROLE_GUIDES: Record<string, RoleGuide> = {
             },
             {
                 title: "3. Using The Sanctuary Anonymous Peer Chat",
-                objective: "Safely connect with peer scholars for emotional support with zero risk of doxxing.",
+                objective: "Connect with other students for peer support.",
                 steps: [
                     "Navigate to /dashboard/sanctuary.",
                     "Select an anonymous alias or let the system assign a pseudonymous callsign.",
@@ -307,7 +307,7 @@ const ROLE_GUIDES: Record<string, RoleGuide> = {
                     "All messages are scrubbed of student IDs, real names, and contact information.",
                     "Use the 'Emergency Exit' button at any time to immediately close the view."
                 ],
-                result: "A private, safe environment with automated safety moderation protecting all scholars.",
+                result: "A private chat with safety moderation.",
                 route: "/dashboard/sanctuary"
             }
         ],
@@ -317,7 +317,7 @@ const ROLE_GUIDES: Record<string, RoleGuide> = {
                 solution: "Exams can only be taken during the official start and end time configured by the instructor. Contact your subject teacher if you missed an approved assessment window."
             },
             {
-                issue: "Cannot find your terminal report card.",
+                issue: "Cannot find your term report.",
                 solution: "Report cards are published after the Principal finalizes and locks the term marklist. Check /dashboard/student/resources or ask your parent to download the official PDF from their portal."
             }
         ]
@@ -375,7 +375,7 @@ const ROLE_GUIDES: Record<string, RoleGuide> = {
                     "Select payment method: Chapa (Telebirr, CBE Birr) or Stripe (Cards).",
                     "Complete payment. Once confirmed, the invoice status instantly updates to 'PAID' and an official PDF receipt is generated."
                 ],
-                result: "The school financial ledger is updated immediately, avoiding tuition disruption.",
+                result: "The school payment record updates after confirmation.",
                 route: "/dashboard/parent/billing"
             },
             {
@@ -411,15 +411,15 @@ const ROLE_GUIDES: Record<string, RoleGuide> = {
         badge: "Academic Leadership",
         icon: Sliders,
         color: "purple",
-        summary: "Principals govern institutional curriculum, teacher allocations, collision-free master timetables, student admissions, marklist locking, and daily faculty attendance.",
+        summary: "Principals manage curriculum, teacher assignments, timetables, admissions, grades, and staff attendance.",
         dataAccess: {
             visible: [
                 "Full school student and staff registries across all grades and sections",
                 "Master Timetable grid with automated clash and collision detection",
                 "School-wide attendance analytics, staff punctuality, and clock-in logs",
                 "Academic terms, marklist configurations, and term locking controls",
-                "Official terminal report card generation and certificate issuance",
-                "Disciplinary dossiers and parent excuse authorization queue"
+                "Term report cards and certificates",
+                "Disciplinary records and parent absence requests"
             ],
             restricted: [
                 "Direct bank account routing modifications (Owner authority)",
@@ -464,7 +464,7 @@ const ROLE_GUIDES: Record<string, RoleGuide> = {
             },
             {
                 title: "3. Enrolling Students & Issuing QR Badges",
-                objective: "Admit new scholars and generate student identity codes.",
+                objective: "Add students and create their ID codes.",
                 steps: [
                     "Navigate to /dashboard/students and click 'Enroll Student'.",
                     "Fill in student details: Full Name, Date of Birth, Assigned Grade, and Section.",
@@ -490,16 +490,16 @@ const ROLE_GUIDES: Record<string, RoleGuide> = {
     OWNER: {
         id: "OWNER",
         name: "School Owner / Founder",
-        badge: "Institutional Governance",
+        badge: "School management",
         icon: Building2,
         color: "amber",
-        summary: "School Owners govern high-level institutional health, banking channels, tuition fee structures, faculty payroll approvals, capital expenses, and LUCY license renewals.",
+        summary: "School owners manage billing, bank accounts, payroll approvals, expenses, and the LUCY subscription.",
         dataAccess: {
             visible: [
-                "Complete institutional financial ledger, revenue meters, and payment reconciliations",
+                "School finances, revenue, and payment records",
                 "Official school banking account configuration (CBE, Telebirr, Stripe)",
                 "Faculty payroll disbursements and operating expense vouchers",
-                "School identity branding, logos, official motto, and institutional settings",
+                "School branding, logo, motto, and settings",
                 "High-risk action request approval queue submitted by Principals",
                 "LUCY platform subscription status and Chapa renewals"
             ],
@@ -510,7 +510,7 @@ const ROLE_GUIDES: Record<string, RoleGuide> = {
             ]
         },
         dailyRoutine: [
-            "Morning - Cash Flow Telemetry: Review Owner Dashboard for real-time tuition collection numbers and bank balances.",
+            "Morning - Review tuition payments and bank balances on the owner dashboard.",
             "Mid-Day - Payment Reconciliation: Verify parent transfers against official school bank accounts.",
             "Monthly - Payroll Authorization: Review staff payroll calculations and authorize salary disbursements.",
             "Quarterly - License Management: Check LUCY OS subscription days remaining and renew via Birr checkout."
@@ -518,10 +518,10 @@ const ROLE_GUIDES: Record<string, RoleGuide> = {
         tasks: [
             {
                 title: "1. Configuring Official School Bank Accounts",
-                objective: "Route parent tuition payments directly into official institutional accounts.",
+                objective: "Set up bank accounts for parent fee payments.",
                 steps: [
                     "Navigate to /dashboard/finance.",
-                    "Under 'Institutional Banking Channels', click 'Add Bank Account'.",
+                    "Under 'School bank accounts', select 'Add bank account'.",
                     "Select Account Type (Commercial Bank of Ethiopia - CBE, Telebirr, CBE Birr, Stripe).",
                     "Enter the official School Account Holder Name, Account Number, and Branch Code.",
                     "Save and activate the channel.",
@@ -579,10 +579,10 @@ const ROLE_GUIDES: Record<string, RoleGuide> = {
             visible: [
                 "Fee structures, invoices, and payment records",
                 "Pending payments awaiting verification, with the uploaded receipts",
-                "Institutional expenses and operating costs",
+                "School expenses and operating costs",
                 "Revenue analytics and the school's banking accounts",
                 "Staff payroll and paychecks",
-                "Student names and guardians as shown on fee dossiers"
+                "Student and guardian names on fee records"
             ],
             restricted: [
                 "Student grades, marklists, remarks, and academic records",
@@ -650,13 +650,13 @@ const ROLE_GUIDES: Record<string, RoleGuide> = {
         badge: "Student Records",
         icon: FileSpreadsheet,
         color: "indigo",
-        summary: "Recorders keep the school's student registry accurate: registering and updating students, checking parent links, and reading classes and report cards. They are invited by email from the director's Finance & Records Staff page.",
+        summary: "Recorders add and update students, check parent links, and view classes and reports. They are invited by email from the director's Finance & Records Staff page.",
         dataAccess: {
             visible: [
-                "The student registry, with guardian details",
+                "Student records and guardian details",
                 "Parent accounts and which students they are linked to",
                 "Classes and grades",
-                "Student report cards and dossiers"
+                "Student report cards and profiles"
             ],
             restricted: [
                 "Deleting or archiving students (directors only)",
@@ -675,13 +675,13 @@ const ROLE_GUIDES: Record<string, RoleGuide> = {
         tasks: [
             {
                 title: "1. Registering a New Student",
-                objective: "Add a learner to the registry and generate their access code.",
+                objective: "Add a student and create their access code.",
                 steps: [
                     "Open /dashboard/students and choose to add a student.",
                     "Enter the name, date of birth, grade and class, and guardian details.",
                     "Save the record. The student's access code is generated automatically."
                 ],
-                result: "The student appears in the registry and can register with their code.",
+                result: "The student can register using their code.",
                 route: "/dashboard/students"
             },
             {
@@ -714,7 +714,7 @@ const ROLE_GUIDES: Record<string, RoleGuide> = {
             },
             {
                 issue: "I need to change a mark.",
-                solution: "Marks are entered by teachers on marklists. Recorders manage registry details only."
+                solution: "Teachers enter grades. Recorders update student details."
             }
         ]
     }

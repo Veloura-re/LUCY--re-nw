@@ -41,7 +41,7 @@ export function FinancialAnalyticsChart() {
                     <div>
                         <CardTitle className="text-base sm:text-lg md:text-2xl font-medium text-zinc-900 dark:text-white flex items-center gap-2 sm:gap-3">
                             <DollarSign className="w-4 h-4 sm:w-5 sm:h-5 text-eduGreen-500" />
-                            Revenue Ledger
+                            Revenue records
                         </CardTitle>
                         <p className="text-[8px] sm:text-[9px] font-medium text-zinc-600 uppercase tracking-[0.15em] sm:tracking-[0.2em] mt-0.5 sm:mt-1 ml-6 sm:ml-8">6-Month Fiscal Trajectory</p>
                     </div>
